@@ -2,7 +2,7 @@
 
 > Project vision.
 
-## A1: Project Name
+## A1: everyday.dev
 
 > Goals, business context and environment.  
 > Motivation.  
