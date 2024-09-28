@@ -1,13 +1,13 @@
 # everyday.dev
 
-> **everyday.dev** is a community-driven platform designed to revolutionize how developers and tech enthusiasts share, discuss, and curate industry news. It will empower developers to stay updated with industry trends, enhance their skills, and streamline their learning.
+> **everyday.dev** is a platform where developers and tech enthusiasts engage with knowledge through collaboration, discussion and learning, fostering the collective growth of the developer community. It will empower developers to stay updated with industry trends, enhance their skills, and streamline their learning.
 
 ## Project Components
 
 * [ER: Requirements Specification](er)
-* [EBD: Database Specification](ebd)
-* [EAP: Architecture Specification and Prototype](eap)
-* [PA: Product and Presentation](pa)
+* EBD: Database Specification
+* EAP: Architecture Specification and Prototype
+* PA: Product and Presentation
 
 ## Artefacts Checklist
 
