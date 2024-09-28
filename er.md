@@ -94,6 +94,10 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US0   | Contacts          | low | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
 | US0   | Top News Feed     | high    | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant happening around the world easily. |
 | US0   | Recent News Feed     | medium    | As a *User*, I want to be able to see the most recent news, so that I can see what is happening around the world right now. |
+| US0   | News Item         | high    | As a *User*, I want to be able to see an individual page for each news, so that I can know in more detail about what happened. | 
+| US0   | News Item Comments | medium    | As a *User*, I want to be able to see the comments of each individual news, so that I can be more informed about other's opinions. | 
+| US0   | Search News and Comments | medium    | As a *User*, I want to be able to search for a specific news or comment, so that I can access more easily and rapidly what I want. |
+
 
 
 <figcaption style="text-align: center;">Table 2: User user stories.</figcaption>
@@ -127,6 +131,21 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US3   | Profile Picture   | medium  | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
 | US3   | View Personal Notifications  | medium | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
 | US3   | Report User                  | low    | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
+| US3   | User News Feed  | high    | As an *Authenticated User*, I want to see the news feed of any user, so that I can know more about what is being posted and from who. |
+| US3   | News Item Details  | high    | As an *Authenticated User*, I want to see specific details for each news, so that I can interact with the author and check the integrity of it through comments and votes. |
+| US3   | News Comment Details  | medium    | As an *Authenticated User*, I want to see specific details for each comment on each news, so that I can interact with the author and check the integrity of it through votes. |
+| US3   | Create News Item  | high    | As an *Authenticated User*, I want to post a new news item, so that I can share information to other people and contribute to global information. |
+| US3   | Vote News Item  | medium    | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on the liability of it. |
+| US3   | Vote News Comment  | medium    | As an *Authenticated User*, I want to vote on a specific news item comment, so that I can express my opinion on the liability of it. |
+| US3   | Comment News Item  | medium    | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
+| US3   | View Other Profiles  | high    | As an *Authenticated User*, I want to see other users' profiles, so that I can see what a specific user is posting and interact with him. |
+| US3   | View Other Reputations  | medium    | As an *Authenticated User*, I want to see the reputation of each other user, so that I can trust check their news. |
+| US3   | View News' Tags  | medium    | As an *Authenticated User*, I want to see the tags of each individual news, so that I can understand in which category it fits in. |
+| US3   | Follow/Unfollow Users  | medium    | As an *Authenticated User*, I want to follow and unfollow other users, so that I can track/untrack their news more easily. |
+| US3   | Follow/Unfollow Tags  | medium    | As an *Authenticated User*, I want to follow and unfollow news' tags, so that I can track/untrack news that fit on them more easily. |
+| US3   | Propose New Topic  | low    | As an *Authenticated User*, I want to propose new news topics, so that the diversity of the news feed it higher. |
+| US3   | Favorite News  | low    | As an *Authenticated User*, I want to add/remove news items from favorites, so that I can be able to access more easily the news that I like the most. |
+| US3   | User Report  | low    | As an *Authenticated User*, I want to report users/content, so that I can be able to see a news feed without inapropriate news and comments. |
 
 
 <figcaption style="text-align: center;">Table 5: Authenticated User user stories.</figcaption>
@@ -139,6 +158,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US4        | Delete News Item | high     | As a *News Author*,  I want to delete a news item, so that I can remove outdated or incorrect information from the platform. |
 | US4        | Receive Comment Notifications  | medium | As a *News Author*, I want to be notified when someone comments on my news item, so that I won't miss information. | 
 | US4        | Receive Vote Notifications   | medium | As a *News Author*, I want to be notified when someone votes on my news item, so that I can understand how my content is being received by the community. |
+
 
 <figcaption style="text-align: center;">Table 6: News Author user stories.</figcaption>
 
@@ -166,6 +186,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US6   | Edit User Accounts    | low  | As an *Administrator*, I want to edit user account inforamtion, so that I can maintain records. |
 | US6   | Search User Accounts  | low  | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
 | US6   | View Unblock Appeals  | low  | As an *Administrator*, I want to view all appeals for unblock and accept or not, so that I can review them and decide on appropriate actions. | 
+| US6   | Manage Topic Proposals  | medium  | As an *Administrator*, I want to view all appeals for a topic creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
