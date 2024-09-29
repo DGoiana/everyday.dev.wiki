@@ -178,7 +178,6 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-
 | US6   | Create User Accounts  | high | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
 | US6   | Edit User Accounts    | high | As an *Administrator*, I want to edit user account inforamtion, so that I can maintain records. |
 | US6   | Search User Accounts  | high | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
