@@ -15,11 +15,11 @@ The website has three categories of users: Visitors (non-authenticated), Authent
 
 New users are set as **Visitors** until they create an account, login with an existing account or authenticate in one click via OAuth.
 
-Visitors or non-authenticated users can see other people's news items and explore different feeds of news items. They can also filter news items based on their interests, use advanced search (full-text and exact search) for news and browse lists of posts.
+**Visitors** or **non-authenticated** users can see other people's news items and explore different feeds of news items. They can also filter news items based on their interests, use advanced search (full-text and exact search) for news and browse lists of posts.
 
 **Authenticated users** can create or delete their own news items, comment or vote on existing news items and follow users or tags. Each authenticated user has a profile page where their news items and personal information are available. Users have a reputation which is calculated based on the votes in their posts.
 
-**Administrators** are responsible for posts, users and tags. They can ban accounts, create or remove tags and remove undesirable or offensive posts. There is also a dashboard with useful information, graphics and statistics about the website which is accessible only by administrators.
+**Administrators** are responsible for posts, users and tags. They can ban accounts (User becomes **Blocked User**), create or remove tags and remove undesirable or offensive posts. There is also a dashboard with useful information, graphics and statistics about the website which is accessible only by administrators.
 
 A given news item has comments, publication date, author and votes.
 
@@ -81,23 +81,22 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US0   | Exact Match Search    | high  | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
-| US0   | Full-text Search      | high  | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query whithin its content.|
-| US0   | Search Filters        | high | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
-| US0   | Contextual Error Messages         | high | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why did they happen. |
+| US0   | Exact Match Search        | high | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
+| US0   | Full-text Search          | high | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query whithin its content.|
+| US0   | Search Filters            | high | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
+| US0   | Contextual Error Messages | high | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why did they happen. |
+| US0   | News Item                 | high | As a *User*, I want to be able to access a single news item page, so that I can read a given news item's content. | 
+| US0   | News Item Comments        | high | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
+| US0   | Top News Feed             | high | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
+| US0   | Recent News Feed                  | medium    | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. |
 | US0   | Search over Multiple Attributes   | medium | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields (e.g., title, tags, author, and content). |
 | US0   | Placeholders in Form Inputs       | medium | As a *User*, I want to have placeholders in form input, so that I can be certain on how to fill a given form input. |
+| US0   | Zen Mode                          | medium | Aa a *User*, I want to open a news item in Zen mode, so that I can focus entirely on reading the body of the news without any distractions, such as comments, tags, or other page elements. |
 | US0   | Ordering Results  | low | As a *User*, I want to order results based on different attributes, so that I can prioritize the information that is relevant to me. |
 | US0   | Contextual Help   | low | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
 | US0   | About Us          | low | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
 | US0   | Main Features     | low | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
 | US0   | Contacts          | low | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
-| US0   | Top News Feed     | high    | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant happening around the world easily. |
-| US0   | Recent News Feed     | medium    | As a *User*, I want to be able to see the most recent news, so that I can see what is happening around the world right now. |
-| US0   | News Item         | high    | As a *User*, I want to be able to see an individual page for each news, so that I can know in more detail about what happened. | 
-| US0   | News Item Comments | medium    | As a *User*, I want to be able to see the comments of each individual news, so that I can be more informed about other's opinions. | 
-| US0   | Search News and Comments | medium    | As a *User*, I want to be able to search for a specific news or comment, so that I can access more easily and rapidly what I want. |
-
 
 
 <figcaption style="text-align: center;">Table 2: User user stories.</figcaption>
@@ -123,30 +122,32 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US3   | Logout            | high    | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. |
-| US3   | Delete Account    | high    | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
-| US3   | View Profile      | high    | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
-| US3   | Edit Profile      | high    | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
-| US3   | Recover Password  | medium  | As an *Authenticated User*, I want to recover forgotten password, so that I can regain access to my account. |
-| US3   | Profile Picture   | medium  | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
-| US3   | View Personal Notifications  | medium | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
-| US3   | Report User                  | low    | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
-| US3   | User News Feed  | high    | As an *Authenticated User*, I want to see the news feed of any user, so that I can know more about what is being posted and from who. |
-| US3   | News Item Details  | high    | As an *Authenticated User*, I want to see specific details for each news, so that I can interact with the author and check the integrity of it through comments and votes. |
-| US3   | News Comment Details  | medium    | As an *Authenticated User*, I want to see specific details for each comment on each news, so that I can interact with the author and check the integrity of it through votes. |
-| US3   | Create News Item  | high    | As an *Authenticated User*, I want to post a new news item, so that I can share information to other people and contribute to global information. |
-| US3   | Vote News Item  | medium    | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on the liability of it. |
-| US3   | Vote News Comment  | medium    | As an *Authenticated User*, I want to vote on a specific news item comment, so that I can express my opinion on the liability of it. |
-| US3   | Comment News Item  | medium    | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
-| US3   | View Other Profiles  | high    | As an *Authenticated User*, I want to see other users' profiles, so that I can see what a specific user is posting and interact with him. |
-| US3   | View Other Reputations  | medium    | As an *Authenticated User*, I want to see the reputation of each other user, so that I can trust check their news. |
-| US3   | View News' Tags  | medium    | As an *Authenticated User*, I want to see the tags of each individual news, so that I can understand in which category it fits in. |
-| US3   | Follow/Unfollow Users  | medium    | As an *Authenticated User*, I want to follow and unfollow other users, so that I can track/untrack their news more easily. |
-| US3   | Follow/Unfollow Tags  | medium    | As an *Authenticated User*, I want to follow and unfollow news' tags, so that I can track/untrack news that fit on them more easily. |
-| US3   | Propose New Topic  | low    | As an *Authenticated User*, I want to propose new news topics, so that the diversity of the news feed it higher. |
-| US3   | Favorite News  | low    | As an *Authenticated User*, I want to add/remove news items from favorites, so that I can be able to access more easily the news that I like the most. |
-| US3   | User Report  | low    | As an *Authenticated User*, I want to report users/content, so that I can be able to see a news feed without inapropriate news and comments. |
-
+| US3   | Logout                | high | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. |
+| US3   | Delete Account        | high | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
+| US3   | View Profile          | high | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
+| US3   | Edit Profile          | high | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
+| US3   | User News Feed        | high | As a *Authenticated User*, I want to have a personalized news feed tailored for me, so that I can have easy access to news that interests me. |
+| US3   | News Item Details     | high | As an *Authenticated User*, I want to see author, publication date, votes for each news, so that I can evaluate the credibility and relevance of the content. |   
+| US3   | News Comment Details  | high | As an *Authenticated User*, I want to see author, publication date, votes for each comment in a news item, so that I can assess the relevance and trustworthiness of the comments. |
+| US3   | Create News Item      | high | As an *Authenticated User*, I want to post news, so that I can share information with other people and contribute to the dev's news community. |
+| US3   | Vote on News Item     | high | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
+| US3   | Comment News Item     | high | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
+| US3   | View Other Profiles   | high | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
+| US3   | Recover Password      | medium  | As an *Authenticated User*, I want to recover forgotten password, so that I can regain access to my account. |
+| US3   | Profile Picture       | medium  | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
+| US3   | View Personal Notifications | medium | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
+| US3   | Vote on News Comment  | medium | As an *Authenticated User*, I want to vote on a comment, so that I can express my opinion on its relevance or quality. |
+| US3   | View Other Users' Reputation| medium | As an *Authenticated User*, I want to see the reputation of other users, so that I can know how reliable are their news. |
+| US3   | View News' Tags       | medium | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand the main topics of it. |
+| US3   | Follow Users          | medium | As an *Authenticated User*, I want to follow other users, so that I can see the user's posts on my feed. |
+| US3   | Unfollow Users        | medium | As an *Authenticated User*, I want to unfollow users that I have followed, so that I can adjust my preferences. |
+| US3   | Follow Tags           | medium | As an *Authenticated User*, I want to follow tags, so that I can see posts with that tag on my feed. |
+| US3   | Unfollow Tags         | medium | As an *Authenticated User*, I want to unfollow tags that I have followed, so that I can adjust my preferences. |
+| US3   | Report User           | low    | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
+| US3   | Propose New Tag       | low    | As an *Authenticated User*, I want to propose new news tag, so that increase the diversity of news in the plataform. |
+| US3   | Favorite News         | low    | As an *Authenticated User*, I want to add/remove news items from favorites, so that I can be able to access more easily the news that I like the most. |
+| US3   | Bookmarks             | low    | As an *Authenticated User*, I want to add/remove bookmarks on posts, so that I can easily save interesting news items for future reading. |
+| US3   | See Bookmarks         | low    | As an *Authenticated User*, I want to see posts with my bookmarks, so that I can easily revisit and manage the content I’ve saved. |
 
 <figcaption style="text-align: center;">Table 5: Authenticated User user stories.</figcaption>
 
@@ -154,11 +155,12 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US4        | Edit News Item   | high     | As a *News Author*,  I want to edit an already existing news item, so that I can update the information being displayed to users. |
-| US4        | Delete News Item | high     | As a *News Author*,  I want to delete a news item, so that I can remove outdated or incorrect information from the platform. |
-| US4        | Receive Comment Notifications  | medium | As a *News Author*, I want to be notified when someone comments on my news item, so that I won't miss information. | 
-| US4        | Receive Vote Notifications   | medium | As a *News Author*, I want to be notified when someone votes on my news item, so that I can understand how my content is being received by the community. |
-
+| US4        | Edit News Item                | high   | As a *News Author*, I want to edit an already existing news item, so that I can update the information being displayed to users. |
+| US4        | Delete News Item              | high   | As a *News Author*, I want to delete a news item, so that I can remove outdated or incorrect information from the platform. |
+| US4        | Receive Comment Notifications | medium | As a *News Author*, I want to be notified when someone comments on my news item, so that I won't miss information. | 
+| US4        | Receive Vote Notifications    | medium | As a *News Author*, I want to be notified when someone votes on my news item, so that I can understand how my content is being received by the community. |
+| US4        | Support for Markdown in Posts | medium | As a *News Author*, I want to write news in Markdown, so that I can structure my news' body in a more elegant and personalized way. |
+| US4        | Create News Item for Followers| low    | As a *News Author*, I want to create news only available to my followers, so that I incentivize people to follow me. | 
 
 <figcaption style="text-align: center;">Table 6: News Author user stories.</figcaption>
 
@@ -166,10 +168,10 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US5        | Edit Comment     | high     | As a *Comment Author*,  I want to edit a comment I previously posted, so that I can correct mistakes or update the content of my comment. |
-| US5        | Delete Comment   | high     | As a *Comment Author*,  I want to remove a comment I previously posted, so that I can delete unwanted content from the platform. |
-| US5        | Receive Comment Notifications    | medium | As a *Comment Author*, I want to be notified when someone comments on my comment, so that I won't miss information. | 
-| US5        | Receive Vote Notifications       | medium | As a *Comment Author*, I want to be notified when someone votes on my comment, so that I can understand how my content is being received by the community. |
+| US5        | Edit Comment                  | high   | As a *Comment Author*, I want to edit a comment I previously posted, so that I can correct mistakes or update the content of my comment. |
+| US5        | Delete Comment                | high   | As a *Comment Author*, I want to remove a comment I previously posted, so that I can delete unwanted content from the platform. |
+| US5        | Receive Comment Notifications | medium | As a *Comment Author*, I want to be notified when someone reply on my comment, so that I won't miss information. | 
+| US5        | Receive Vote Notifications    | medium | As a *Comment Author*, I want to be notified when someone votes on my comment, so that I can understand how my content is being received by the community. |
 
 <figcaption style="text-align: center;">Table 7: Comment Author user stories.</figcaption>
 
@@ -180,13 +182,13 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US6   | Block User Accounts   | high | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
 | US6   | Unblock User Accounts | high | As an Administrator, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
 | US6   | Delete User Accounts  | medium | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
+| US6   | Manage Tag Proposals  | medium | As an *Administrator*, I want to view all appeals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
 | US6   | View All Reports      | low | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
 | US6   | Take Action on Reports| low | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
-| US6   | Create User Accounts  | low  | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
-| US6   | Edit User Accounts    | low  | As an *Administrator*, I want to edit user account inforamtion, so that I can maintain records. |
-| US6   | Search User Accounts  | low  | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
-| US6   | View Unblock Appeals  | low  | As an *Administrator*, I want to view all appeals for unblock and accept or not, so that I can review them and decide on appropriate actions. | 
-| US6   | Manage Topic Proposals  | medium  | As an *Administrator*, I want to view all appeals for a topic creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
+| US6   | Create User Accounts  | low | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
+| US6   | Edit User Accounts    | low | As an *Administrator*, I want to edit user account inforamtion, so that I can maintain records. |
+| US6   | Search User Accounts  | low | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
+| US6   | View Unblock Appeals  | low | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
@@ -198,13 +200,22 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
-| BR01 | Deleted Accounts | Upon account deletion, user-shared information must be anonymized. |
-| BR02 | User Reputation | Each user has a reputation score, calculated based on likes or dislikes on their posts. |
-| BR03 | Delete Posts or Comments | A post or comment cannot be deleted by its author if it has received votes or comments. |
-| BR04 | Unique Username | Each user must have a unique username across the platform to avoid identity confusion. | 
+| BR01 | Deleted Accounts           | Upon account deletion, user-shared information must be anonymized. |
+| BR02 | User Reputation            | Each user has a reputation score, calculated based on likes or dislikes on their posts. |
+| BR03 | Delete Posts or Comments   | A post or comment cannot be deleted by its author if it has received votes or comments. |
+| BR04 | Own Posts                  | Users can vote,comment and review their own posts. |
+| BR05 | Post  and Commments Date   | The timestamp displayed for posts and comments must always show a time that is greater than or equal to the actual time when the content was published. |
+| BR06 | Unique Username            | Each user must have a unique username across the platform to avoid identity confusion. | 
+| BR07 | Reputation Requirements    | A user has to have at least 10 votes for their reputation to be calculated and displayed. | 
+| BR08 | Posts Limit                | Each user cannot make more than 10 posts per day. | 
+| BR09 | Likes per Post             | A given user can only like or dislike a post once. | 
+| BR10 | Omit Posts                 | After a post gets 10 reports, the post is ommitted from the top news feed and user's feed. | 
+| BR11 | Minimum Age                | To use the plataform, Users must be at least 13 years old. | 
+| BR12 | Unique News Items          | User cannot have 2 equal posts on the plataform at the time. |
+| BR13 | Reports per day            | Users can only make 3 reports per day. |
+| BR14 | Unique Report per Item     | Users cannot report a post or comment more than once. |
 
 <figcaption style="text-align: center;">Table 9: Business Rules.</figcaption>
-
 
 #### 3.2. Technical requirements
 
@@ -212,18 +223,27 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
-| TR01 | Perfomance | The system must respond to a user request within 2 seconds. |
-| TR02 | Robustness | The system must continue functioning in the event of a runtime error. |
-| TR03 | Scalability | The system must be able to scale according to an increase in the number of users and their actions. |
-| TR04 | Accessibility | The system must ensure accessibility for all users, regardless of disabilities. |
+| TR01 | Perfomance     | The system must respond to a user request within 2 seconds. |
+| TR02 | Robustness     | The system must continue functioning in the event of a runtime error. |
+| **TR03** | **Scalability**    | **The system must be able to scale according to an increase in the number of users and their actions.<br><br> everyday.dev is designed to uphold a high number of posts and comments for any given user, therefore having a good scalability is critical.** |
+| TR04 | Accessibility  | The system must ensure accessibility for all users, regardless of disabilities. |
+| **TR05** | **Web Application** | **The system must be a web application implemented using dynamic and responsive pages(HTML,CSS,JS,PHP). There should be no external dependecies for the system to work.<br><br> Since one of the main focuses of the application is to provide a easy to access to information, it must be accessible without any external installations.** |
+| TR06 | Database       | The system must be implemented using PostgreSQL datababase management system. |
+| TR07 | Security | The system must secure all users' data from malicious attacks. |
+| **TR08** | **Usability**| **The system must be designed in a way that the user experience is intuive and easy to understand.<br><br> everyday.dev is designed for users to spend some time reading posts, so the system must have in consideration the user experience at all times, so that the user does can focus on the news content.** |
+| TR09 | Portability    | The system must be accessible by different devices(Mobile,Linux,MacOS,etc...). |
+
 
 <figcaption style="text-align: center;">Table 10: Technical Requirements.</figcaption>
 
 #### 3.3. Restrictions
 
+<!-- A restriction on the design limits the degree of freedom in the search for a solution -->
+
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
 | C01        | Project Timeline | The project must be presented by mid-December. |
+| C02        | Frameworks       | The use of client-side frameworks is restricted. |
 
 <figcaption style="text-align: center;">Table 11: Restrictions.</figcaption>
 
