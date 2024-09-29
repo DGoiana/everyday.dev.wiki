@@ -83,21 +83,20 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | ---------- | ---- | -------- | ----------- |
 | US0   | Exact Match Search        | high | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
 | US0   | Full-text Search          | high | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query whithin its content.|
-| US0   | Search Filters            | high | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
-| US0   | Contextual Error Messages | high | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why did they happen. |
 | US0   | News Item                 | high | As a *User*, I want to be able to access a single news item page, so that I can read a given news item's content. | 
 | US0   | News Item Comments        | high | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
 | US0   | Top News Feed             | high | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
 | US0   | Recent News Feed                  | medium    | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. |
 | US0   | Search over Multiple Attributes   | medium | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields (e.g., title, tags, author, and content). |
+| US0   | Contextual Error Messages | medium | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why did they happen. |
 | US0   | Placeholders in Form Inputs       | medium | As a *User*, I want to have placeholders in form input, so that I can be certain on how to fill a given form input. |
+| US0   | Search Filters            | medium | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
 | US0   | Zen Mode                          | medium | Aa a *User*, I want to open a news item in Zen mode, so that I can focus entirely on reading the body of the news without any distractions, such as comments, tags, or other page elements. |
+| US0   | Contextual Help   | medium | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
+| US0   | About Us          | medium | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
+| US0   | Main Features     | medium | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
+| US0   | Contacts          | medium | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
 | US0   | Ordering Results  | low | As a *User*, I want to order results based on different attributes, so that I can prioritize the information that is relevant to me. |
-| US0   | Contextual Help   | low | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
-| US0   | About Us          | low | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
-| US0   | Main Features     | low | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
-| US0   | Contacts          | low | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
-
 
 <figcaption style="text-align: center;">Table 2: User user stories.</figcaption>
 
@@ -123,7 +122,6 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
 | US3   | Logout                | high | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. |
-| US3   | Delete Account        | high | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
 | US3   | View Profile          | high | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
 | US3   | Edit Profile          | high | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
 | US3   | User News Feed        | high | As a *Authenticated User*, I want to have a personalized news feed tailored for me, so that I can have easy access to news that interests me. |
@@ -134,6 +132,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US3   | Comment News Item     | high | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
 | US3   | View Other Profiles   | high | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
 | US3   | Recover Password      | medium  | As an *Authenticated User*, I want to recover forgotten password, so that I can regain access to my account. |
+| US3   | Delete Account        | medium | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
 | US3   | Profile Picture       | medium  | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
 | US3   | View Personal Notifications | medium | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
 | US3   | Vote on News Comment  | medium | As an *Authenticated User*, I want to vote on a comment, so that I can express my opinion on its relevance or quality. |
@@ -179,16 +178,17 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US6   | Block User Accounts   | high | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
-| US6   | Unblock User Accounts | high | As an Administrator, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
+
+| US6   | Create User Accounts  | high | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
+| US6   | Edit User Accounts    | high | As an *Administrator*, I want to edit user account inforamtion, so that I can maintain records. |
+| US6   | Search User Accounts  | high | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
+| US6   | View Unblock Appeals  | high | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
 | US6   | Delete User Accounts  | medium | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
+| US6   | Block User Accounts   | medium | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
+| US6   | Unblock User Accounts | medium | As an Administrator, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
 | US6   | Manage Tag Proposals  | medium | As an *Administrator*, I want to view all appeals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
 | US6   | View All Reports      | low | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
 | US6   | Take Action on Reports| low | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
-| US6   | Create User Accounts  | low | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
-| US6   | Edit User Accounts    | low | As an *Administrator*, I want to edit user account inforamtion, so that I can maintain records. |
-| US6   | Search User Accounts  | low | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
-| US6   | View Unblock Appeals  | low | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
