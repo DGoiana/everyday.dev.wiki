@@ -264,7 +264,7 @@ A Sitemap can be seen as a visual representation of a website structure. Its mai
 > Each page must be identified in the sitemap.  
 > Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks. -->
 
-<img src="uploads/ade621ef35378078c54bbc1f0800e09f/LBAW_Sitemap.png" alt="Sitemap diagram">
+<img src="uploads/36f6c050de92de95771a31fb2d5a4f23/LBAW_Sitemap__1_.png" alt="Sitemap diagram">
 <figcaption style="text-align: center;">Figure 2: everyday.dev sitemap.</figcaption>
 
 ### 2. Wireframes
