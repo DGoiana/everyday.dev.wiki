@@ -78,34 +78,34 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 #### 2.1. User
 
-| Identifier | Name | Priority | Description |
-| ---------- | ---- | -------- | ----------- |
-| US0   | Exact Match Search        | high | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
-| US0   | Full-text Search          | high | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query within its content.|
-| US0   | News Item                 | high | As a *User*, I want to be able to access a single news item page, so that I can read a given news item's content. | 
-| US0   | News Item Comments        | high | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
-| US0   | Top News Feed             | high | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
-| US0   | Recent News Feed                  | medium    | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. |
-| US0   | Search over Multiple Attributes   | medium | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields (e.g., title, tags, author, and content). |
-| US0   | Contextual Error Messages | medium | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why they happened. |
-| US0   | Placeholders in Form Inputs       | medium | As a *User*, I want to have placeholders in form input, so that I can be certain on how to fill out a given form input. |
-| US0   | Search Filters            | medium | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
-| US0   | Zen Mode                          | medium | As a *User*, I want to open a news item in Zen mode, so that I can focus entirely on reading the body of the news without any distractions, such as comments, tags, or other page elements. |
-| US0   | Contextual Help   | medium | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
-| US0   | About Us          | medium | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
-| US0   | Main Features     | medium | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
-| US0   | Contacts          | medium | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
-| US0   | Ordering Results  | low | As a *User*, I want to order results based on different attributes, so that I can prioritize the information that is relevant to me. |
+| Identifier | Name | Priority | Responsible | Description |
+| ---------- | ---- | -------- | ----------- | ----------- |
+| US0   | Exact Match Search        | high | Diogo Goiana | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
+| US0   | Full-text Search          | high | Diogo Goiana | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query within its content.|
+| US0   | News Item                 | high | Mansur Mustafin | As a *User*, I want to be able to access a single news item page, so that I can read a given news item's content. | 
+| US0   | News Item Comments        | high | Mansur Mustafin | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
+| US0   | Top News Feed             | high | Rubem Neto | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
+| US0   | Recent News Feed                  | medium    | Rubem Neto | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. |
+| US0   | Search over Multiple Attributes   | medium | Rubem Neto | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields (e.g., title, tags, author, and content). |
+| US0   | Contextual Error Messages | medium | Afonso Moura | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why they happened. |
+| US0   | Placeholders in Form Inputs       | medium | Rubem Neto | As a *User*, I want to have placeholders in form input, so that I can be certain on how to fill out a given form input. |
+| US0   | Search Filters            | medium | Afonso Moura | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
+| US0   | Zen Mode                          | medium | Diogo Goiana | As a *User*, I want to open a news item in Zen mode, so that I can focus entirely on reading the body of the news without any distractions, such as comments, tags, or other page elements. |
+| US0   | Contextual Help   | medium | Mansur Mustafin | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
+| US0   | About Us          | medium | Rubem Neto | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
+| US0   | Main Features     | medium | Afonso Moura | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
+| US0   | Contacts          | medium | Rubem Neto | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
+| US0   | Ordering Results  | low | Mansur Mustafin | As a *User*, I want to order results based on different attributes, so that I can prioritize the information that is relevant to me. |
 
 <figcaption style="text-align: center;">Table 2: User user stories.</figcaption>
 
 #### 2.2. Visitor
 
-| Identifier | Name | Priority | Description |
-| ---------- | ---- | -------- | ----------- |
-| US1   | Login             | high    | As a *Visitor*, I want to log in to the platform, so that I can access personalized features and interact with the content. |
-| US1   | Registration      | high    | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. |
-| US1   | Recover Password      | medium  | As a *Visitor*, I want to recover my forgotten password, so that I can regain access to my account. |
+| Identifier | Name | Priority | Responsible | Description |
+| ---------- | ---- | -------- | ----------- | ----------- |
+| US1   | Login             | high    | Diogo Goiana | As a *Visitor*, I want to log in to the platform, so that I can access personalized features and interact with the content. |
+| US1   | Registration      | high    | Registration | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. |
+| US1   | Recover Password      | medium  | Afonso Moura | As a *Visitor*, I want to recover my forgotten password, so that I can regain access to my account. |
 
 <figcaption style="text-align: center;">Table 3: Visitor user stories.</figcaption>
 
@@ -113,40 +113,40 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US2   | Appeal for Unblock | low  | As a Blocked User, I want to submit an appeal to have my account unblocked, so that I can request to regain access to the platform. |
+| US2   | Appeal for Unblock | low  | Rubem Neto | As a Blocked User, I want to submit an appeal to have my account unblocked, so that I can request to regain access to the platform. |
 
 <figcaption style="text-align: center;">Table 4: Blocked User user stories.</figcaption>
 
 #### 2.4. Authenticated User
 
-| Identifier | Name | Priority | Description |
-| ---------- | ---- | -------- | ----------- |
-| US3   | Logout                | high | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. |
-| US3   | View Profile          | high | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
-| US3   | Edit Profile          | high | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
-| US3   | User News Feed        | high | As a *Authenticated User*, I want to have a personalized news feed tailored for me, so that I can have easy access to news that interests me. |
-| US3   | News Item Details     | high | As an *Authenticated User*, I want to see author, publication date, votes for each news, so that I can evaluate the credibility and relevance of the content. |   
-| US3   | News Comment Details  | high | As an *Authenticated User*, I want to see author, publication date, votes for each comment in a news item, so that I can assess the relevance and trustworthiness of the comments. |
-| US3   | Create News Item      | high | As an *Authenticated User*, I want to post news, so that I can share information with other people and contribute to the dev's news community. |
-| US3   | Vote on News Item     | high | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
-| US3   | Comment News Item     | high | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
-| US3   | View Other Profiles   | high | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
-| US3   | Delete Account        | medium | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
-| US3   | Profile Picture       | medium  | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
-| US3   | View Personal Notifications | medium | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
-| US3   | Vote on News Comment  | medium | As an *Authenticated User*, I want to vote on a comment, so that I can express my opinion on its relevance or quality. |
-| US3   | View Other Users' Reputation| medium | As an *Authenticated User*, I want to see the reputation of other users, so that I can know how reliable their news is. |
-| US3   | View News' Tags       | medium | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand the main topics of it. |
-| US3   | Follow Users          | medium | As an *Authenticated User*, I want to follow other users, so that I can see the user's posts on my feed. |
-| US3   | Unfollow Users        | medium | As an *Authenticated User*, I want to unfollow users that I have followed, so that I can adjust my preferences. |
-| US3   | Follow Tags           | medium | As an *Authenticated User*, I want to follow tags, so that I can see posts with that tag on my feed. |
-| US3   | Unfollow Tags         | medium | As an *Authenticated User*, I want to unfollow tags that I have followed, so that I can adjust my preferences. |
-| US3   | Report User           | low    | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
-| US3   | Propose New Tag       | low    | As an *Authenticated User*, I want to propose new news tag, so that increase the diversity of news in the platform. |
-| US3   | Bookmarks             | low    | As an *Authenticated User*, I want to add/remove bookmarks on posts, so that I can easily save interesting news items for future reading. |
-| US3   | See Bookmarks         | low    | As an *Authenticated User*, I want to see posts with my bookmarks, so that I can easily revisit and manage the content I've saved. |
-| US3   | Toggle notifications  | low    | As an *Authenticated User*, I want to toggle notifications, so that I can control whether I receive alerts or updates. |
-<!-- | US3   | Favorite News         | low    | As an *Authenticated User*, I want to add/remove news items from favorites, so that I can be able to access more easily the news that I like the most. | -->
+| Identifier | Name | Priority | Responsible | Description |
+| ---------- | ---- | -------- | ----------- | ----------- |
+| US3   | Logout                | high | Mansur Mustafin | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. |
+| US3   | View Profile          | high | Diogo Goiana | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
+| US3   | Edit Profile          | high | Afonso Moura | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
+| US3   | User News Feed        | high | Rubem Neto | As a *Authenticated User*, I want to have a personalized news feed tailored for me, so that I can have easy access to news that interests me. |
+| US3   | News Item Details     | high | Diogo Goiana | As an *Authenticated User*, I want to see author, publication date, votes for each news, so that I can evaluate the credibility and relevance of the content. |   
+| US3   | News Comment Details  | high | Afonso Moura | As an *Authenticated User*, I want to see author, publication date, votes for each comment in a news item, so that I can assess the relevance and trustworthiness of the comments. |
+| US3   | Create News Item      | high | Mansur Mustafin | As an *Authenticated User*, I want to post news, so that I can share information with other people and contribute to the dev's news community. |
+| US3   | Vote on News Item     | high | Afonso Moura | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
+| US3   | Comment News Item     | high | Rubem Neto | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
+| US3   | View Other Profiles   | high | Diogo Goiana | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
+| US3   | Delete Account        | medium | Mansur Mustafin | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
+| US3   | Profile Picture       | medium  | Afonso Moura | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
+| US3   | View Personal Notifications | medium | Rubem Neto | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
+| US3   | Vote on News Comment  | medium | Diogo Goiana | As an *Authenticated User*, I want to vote on a comment, so that I can express my opinion on its relevance or quality. |
+| US3   | View Other Users' Reputation| medium | Afonso Moura | As an *Authenticated User*, I want to see the reputation of other users, so that I can know how reliable their news is. |
+| US3   | View News' Tags       | medium | Mansur Mustafin | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand the main topics of it. |
+| US3   | Follow Users          | medium | Diogo Goiana | As an *Authenticated User*, I want to follow other users, so that I can see the user's posts on my feed. |
+| US3   | Unfollow Users        | medium | Diogo Goiana | As an *Authenticated User*, I want to unfollow users that I have followed, so that I can adjust my preferences. |
+| US3   | Follow Tags           | medium | Rubem Neto | As an *Authenticated User*, I want to follow tags, so that I can see posts with that tag on my feed. |
+| US3   | Unfollow Tags         | medium | Rubem Neto | As an *Authenticated User*, I want to unfollow tags that I have followed, so that I can adjust my preferences. |
+| US3   | Report User           | low    | Afonso Moura | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
+| US3   | Propose New Tag       | low    | Rubem Neto | As an *Authenticated User*, I want to propose new news tag, so that increase the diversity of news in the platform. |
+| US3   | Bookmarks             | low    | Mansur Mustafin | As an *Authenticated User*, I want to add/remove bookmarks on posts, so that I can easily save interesting news items for future reading. |
+| US3   | See Bookmarks         | low    | Mansur Mustafin | As an *Authenticated User*, I want to see posts with my bookmarks, so that I can easily revisit and manage the content I've saved. |
+| US3   | Toggle notifications  | low    | Diogo Goiana | As an *Authenticated User*, I want to toggle notifications, so that I can control whether I receive alerts or updates. |
+<!-- | US3   | Favorite News         | low    | Rubem Neto | As an *Authenticated User*, I want to add/remove news items from favorites, so that I can be able to access more easily the news that I like the most. | -->
 
 <figcaption style="text-align: center;">Table 5: Authenticated User user stories.</figcaption>
 
@@ -269,7 +269,7 @@ A Sitemap can be seen as a visual representation of a website structure. Its mai
 
 ### 2. Wireframes
 
-A wireframe is a visual guide used in web and app design to outline the basic structure and layout of a page or screen. It serves as a blueprint, showing where elements would be and like without including detailed design elements.
+A wireframe is a visual guide used in web and app design to outline the basic structure and layout of a page or screen. It serves as a blueprint, showing where elements would be and how would they look like without including detailed design elements.
 
 For **everyday.dev** webapp system, the wireframes for the homepage (UI01), single news item page (UI20) and profile page (UI07) are presented in Figures 3, 4 and 5, respectively.
 
