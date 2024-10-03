@@ -269,7 +269,9 @@ A Sitemap can be seen as a visual representation of a website structure. Its mai
 
 ### 2. Wireframes
 
-Wireframes are visual representation of how a page structure would look like. 
+A wireframe is a visual guide used in web and app design to outline the basic structure and layout of a page or screen. It serves as a blueprint, showing where elements would be and like without including detailed design elements.
+
+For **everyday.dev** webapp system, the wireframes for the homepage (UI01), single news item page (UI20) and profile page (UI07) are presented in Figures 3, 4 and 5, respectively.
 
 
 #### UI01: Home Page
@@ -280,12 +282,12 @@ Wireframes are visual representation of how a page structure would look like.
 #### UI20: News Item Page
 
 <img src="uploads/1f56277a3d2c1d3a4c79910caa2c7254/item_page.png" alt="Item page wireframe">
-<figcaption style="text-align: center;">Figure 3: everyday.dev news item page(UI20) wireframe.</figcaption>
+<figcaption style="text-align: center;">Figure 4: everyday.dev news item page(UI20) wireframe.</figcaption>
 
 #### UI07: User Profile Page
 
 <img src="uploads/3ae2af25dbac27712a435d72364157ac/profile_page.png" alt="Profile page wireframe">
-<figcaption style="text-align: center;">Figure 3: everyday.dev profile page(UI07) wireframe.</figcaption>
+<figcaption style="text-align: center;">Figure 5: everyday.dev profile page(UI07) wireframe.</figcaption>
 
 
 ---
