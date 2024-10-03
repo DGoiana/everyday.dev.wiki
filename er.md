@@ -80,22 +80,22 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Responsible | Description |
 | ---------- | ---- | -------- | ----------- | ----------- |
-| US0   | Exact Match Search        | high | Diogo Goiana | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
-| US0   | Full-text Search          | high | Diogo Goiana | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query within its content.|
-| US0   | News Item                 | high | Mansur Mustafin | As a *User*, I want to be able to access a single news item page, so that I can read a given news item's content. | 
-| US0   | News Item Comments        | high | Mansur Mustafin | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
-| US0   | Top News Feed             | high | Rubem Neto | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
-| US0   | Recent News Feed                  | medium    | Rubem Neto | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. |
-| US0   | Search over Multiple Attributes   | medium | Rubem Neto | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields (e.g., title, tags, author, and content). |
-| US0   | Contextual Error Messages | medium | Afonso Moura | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why they happened. |
-| US0   | Placeholders in Form Inputs       | medium | Rubem Neto | As a *User*, I want to have placeholders in form input, so that I can be certain on how to fill out a given form input. |
-| US0   | Search Filters            | medium | Afonso Moura | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
-| US0   | Zen Mode                          | medium | Diogo Goiana | As a *User*, I want to open a news item in Zen mode, so that I can focus entirely on reading the body of the news without any distractions, such as comments, tags, or other page elements. |
-| US0   | Contextual Help   | medium | Mansur Mustafin | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
-| US0   | About Us          | medium | Rubem Neto | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
-| US0   | Main Features     | medium | Afonso Moura | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
-| US0   | Contacts          | medium | Rubem Neto | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
-| US0   | Ordering Results  | low | Mansur Mustafin | As a *User*, I want to order results based on different attributes, so that I can prioritize the information that is relevant to me. |
+| US001   | Exact Match Search        | high | Diogo Goiana | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
+| US002   | Full-text Search          | high | Diogo Goiana | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query within its content.|
+| US003   | News Item                 | high | Mansur Mustafin | As a *User*, I want to be able to access a single news item page, so that I can read a given news item's content. | 
+| US004   | News Item Comments        | high | Mansur Mustafin | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
+| US005   | Top News Feed             | high | Rubem Neto | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
+| US006   | Recent News Feed                  | medium    | Rubem Neto | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. |
+| US007   | Search over Multiple Attributes   | medium | Rubem Neto | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields (e.g., title, tags, author, and content). |
+| US008   | Contextual Error Messages | medium | Afonso Moura | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why they happened. |
+| US009   | Placeholders in Form Inputs       | medium | Rubem Neto | As a *User*, I want to have placeholders in form input, so that I can be certain on how to fill out a given form input. |
+| US010   | Search Filters            | medium | Afonso Moura | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
+| US011   | Zen Mode                          | medium | Diogo Goiana | As a *User*, I want to open a news item in Zen mode, so that I can focus entirely on reading the body of the news without any distractions, such as comments, tags, or other page elements. |
+| US012   | Contextual Help   | medium | Mansur Mustafin | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
+| US013   | About Us          | medium | Rubem Neto | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
+| US014   | Main Features     | medium | Afonso Moura | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
+| US015   | Contacts          | medium | Rubem Neto | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
+| US016   | Ordering Results  | low | Mansur Mustafin | As a *User*, I want to order results based on different attributes, so that I can prioritize the information that is relevant to me. |
 
 <figcaption style="text-align: center;">Table 2: User user stories.</figcaption>
 
@@ -103,17 +103,17 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Responsible | Description |
 | ---------- | ---- | -------- | ----------- | ----------- |
-| US1   | Login             | high    | Diogo Goiana | As a *Visitor*, I want to log in to the platform, so that I can access personalized features and interact with the content. |
-| US1   | Registration      | high    | Registration | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. |
-| US1   | Recover Password      | medium  | Afonso Moura | As a *Visitor*, I want to recover my forgotten password, so that I can regain access to my account. |
+| US101   | Login             | high    | Diogo Goiana | As a *Visitor*, I want to log in to the platform, so that I can access personalized features and interact with the content. |
+| US102   | Registration      | high    | Registration | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. |
+| US103   | Recover Password      | medium  | Afonso Moura | As a *Visitor*, I want to recover my forgotten password, so that I can regain access to my account. |
 
 <figcaption style="text-align: center;">Table 3: Visitor user stories.</figcaption>
 
 #### 2.3. Blocked User
 
-| Identifier | Name | Priority | Description |
-| ---------- | ---- | -------- | ----------- |
-| US2   | Appeal for Unblock | low  | Rubem Neto | As a Blocked User, I want to submit an appeal to have my account unblocked, so that I can request to regain access to the platform. |
+| Identifier | Name | Priority | Responsible | Description |
+| ---------- | ---- | -------- | ----------- | ----------- |
+| US201   | Appeal for Unblock | low  | Rubem Neto | As a Blocked User, I want to submit an appeal to have my account unblocked, so that I can request to regain access to the platform. |
 
 <figcaption style="text-align: center;">Table 4: Blocked User user stories.</figcaption>
 
@@ -121,75 +121,75 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 | Identifier | Name | Priority | Responsible | Description |
 | ---------- | ---- | -------- | ----------- | ----------- |
-| US3   | Logout                | high | Mansur Mustafin | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. |
-| US3   | View Profile          | high | Diogo Goiana | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
-| US3   | Edit Profile          | high | Afonso Moura | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
-| US3   | User News Feed        | high | Rubem Neto | As a *Authenticated User*, I want to have a personalized news feed tailored for me, so that I can have easy access to news that interests me. |
-| US3   | News Item Details     | high | Diogo Goiana | As an *Authenticated User*, I want to see author, publication date, votes for each news, so that I can evaluate the credibility and relevance of the content. |   
-| US3   | News Comment Details  | high | Afonso Moura | As an *Authenticated User*, I want to see author, publication date, votes for each comment in a news item, so that I can assess the relevance and trustworthiness of the comments. |
-| US3   | Create News Item      | high | Mansur Mustafin | As an *Authenticated User*, I want to post news, so that I can share information with other people and contribute to the dev's news community. |
-| US3   | Vote on News Item     | high | Afonso Moura | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
-| US3   | Comment News Item     | high | Rubem Neto | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
-| US3   | View Other Profiles   | high | Diogo Goiana | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
-| US3   | Delete Account        | medium | Mansur Mustafin | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
-| US3   | Profile Picture       | medium  | Afonso Moura | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
-| US3   | View Personal Notifications | medium | Rubem Neto | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
-| US3   | Vote on News Comment  | medium | Diogo Goiana | As an *Authenticated User*, I want to vote on a comment, so that I can express my opinion on its relevance or quality. |
-| US3   | View Other Users' Reputation| medium | Afonso Moura | As an *Authenticated User*, I want to see the reputation of other users, so that I can know how reliable their news is. |
-| US3   | View News' Tags       | medium | Mansur Mustafin | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand the main topics of it. |
-| US3   | Follow Users          | medium | Diogo Goiana | As an *Authenticated User*, I want to follow other users, so that I can see the user's posts on my feed. |
-| US3   | Unfollow Users        | medium | Diogo Goiana | As an *Authenticated User*, I want to unfollow users that I have followed, so that I can adjust my preferences. |
-| US3   | Follow Tags           | medium | Rubem Neto | As an *Authenticated User*, I want to follow tags, so that I can see posts with that tag on my feed. |
-| US3   | Unfollow Tags         | medium | Rubem Neto | As an *Authenticated User*, I want to unfollow tags that I have followed, so that I can adjust my preferences. |
-| US3   | Report User           | low    | Afonso Moura | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
-| US3   | Propose New Tag       | low    | Rubem Neto | As an *Authenticated User*, I want to propose new news tag, so that increase the diversity of news in the platform. |
-| US3   | Bookmarks             | low    | Mansur Mustafin | As an *Authenticated User*, I want to add/remove bookmarks on posts, so that I can easily save interesting news items for future reading. |
-| US3   | See Bookmarks         | low    | Mansur Mustafin | As an *Authenticated User*, I want to see posts with my bookmarks, so that I can easily revisit and manage the content I've saved. |
-| US3   | Toggle notifications  | low    | Diogo Goiana | As an *Authenticated User*, I want to toggle notifications, so that I can control whether I receive alerts or updates. |
+| US301   | Logout                | high | Mansur Mustafin | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. |
+| US302   | View Profile          | high | Diogo Goiana | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
+| US303   | Edit Profile          | high | Afonso Moura | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
+| US304   | User News Feed        | high | Rubem Neto | As a *Authenticated User*, I want to have a personalized news feed tailored for me, so that I can have easy access to news that interests me. |
+| US305   | News Item Details     | high | Diogo Goiana | As an *Authenticated User*, I want to see author, publication date, votes for each news, so that I can evaluate the credibility and relevance of the content. |   
+| US306   | News Comment Details  | high | Afonso Moura | As an *Authenticated User*, I want to see author, publication date, votes for each comment in a news item, so that I can assess the relevance and trustworthiness of the comments. |
+| US307   | Create News Item      | high | Mansur Mustafin | As an *Authenticated User*, I want to post news, so that I can share information with other people and contribute to the dev's news community. |
+| US308   | Vote on News Item     | high | Afonso Moura | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
+| US309   | Comment News Item     | high | Rubem Neto | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
+| US310   | View Other Profiles   | high | Diogo Goiana | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
+| US311   | Delete Account        | medium | Mansur Mustafin | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
+| US312   | Profile Picture       | medium  | Afonso Moura | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
+| US313   | View Personal Notifications | medium | Rubem Neto | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
+| US314   | Vote on News Comment  | medium | Diogo Goiana | As an *Authenticated User*, I want to vote on a comment, so that I can express my opinion on its relevance or quality. |
+| US315   | View Other Users' Reputation| medium | Afonso Moura | As an *Authenticated User*, I want to see the reputation of other users, so that I can know how reliable their news is. |
+| US316   | View News' Tags       | medium | Mansur Mustafin | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand the main topics of it. |
+| US317   | Follow Users          | medium | Diogo Goiana | As an *Authenticated User*, I want to follow other users, so that I can see the user's posts on my feed. |
+| US318   | Unfollow Users        | medium | Diogo Goiana | As an *Authenticated User*, I want to unfollow users that I have followed, so that I can adjust my preferences. |
+| US319   | Follow Tags           | medium | Rubem Neto | As an *Authenticated User*, I want to follow tags, so that I can see posts with that tag on my feed. |
+| US320   | Unfollow Tags         | medium | Rubem Neto | As an *Authenticated User*, I want to unfollow tags that I have followed, so that I can adjust my preferences. |
+| US321   | Report User           | low    | Afonso Moura | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
+| US322   | Propose New Tag       | low    | Afonso Moura | As an *Authenticated User*, I want to propose new news tag, so that increase the diversity of news in the platform. |
+| US323   | Bookmarks             | low    | Mansur Mustafin | As an *Authenticated User*, I want to add/remove bookmarks on posts, so that I can easily save interesting news items for future reading. |
+| US324   | See Bookmarks         | low    | Mansur Mustafin | As an *Authenticated User*, I want to see posts with my bookmarks, so that I can easily revisit and manage the content I've saved. |
+| US325   | Toggle notifications  | low    | Diogo Goiana | As an *Authenticated User*, I want to toggle notifications, so that I can control whether I receive alerts or updates. |
 <!-- | US3   | Favorite News         | low    | Rubem Neto | As an *Authenticated User*, I want to add/remove news items from favorites, so that I can be able to access more easily the news that I like the most. | -->
 
 <figcaption style="text-align: center;">Table 5: Authenticated User user stories.</figcaption>
 
 #### 2.5. News Author
 
-| Identifier | Name | Priority | Description |
-| ---------- | ---- | -------- | ----------- |
-| US4        | Edit News Item                | high   | As a *News Author*, I want to edit an already existing news item, so that I can update the information being displayed to users. |
-| US4        | Delete News Item              | high   | As a *News Author*, I want to delete a news item, so that I can remove outdated or incorrect information from the platform. |
-| US4        | Receive Comment Notifications | medium | As a *News Author*, I want to be notified when someone comments on my news item, so that I won't miss information. | 
-| US4        | Receive Vote Notifications    | medium | As a *News Author*, I want to be notified when someone votes on my news item, so that I can understand how my content is being received by the community. |
-| US4        | Support for Markdown in Posts | medium | As a *News Author*, I want to write news in Markdown, so that I can structure my news' body in a more elegant and personalized way. |
-| US4        | Set News Item for Followers| low    | As a *News Author*, I want to create news only available to my followers, so that I incentivize people to follow me. | 
+| Identifier | Name | Priority | Responsible | Description |
+| ---------- | ---- | -------- | ----------- | ----------- |
+| US401        | Edit News Item                | high   | Diogo Goiana | As a *News Author*, I want to edit an already existing news item, so that I can update the information being displayed to users. |
+| US402        | Delete News Item              | high   | Rubem Neto | As a *News Author*, I want to delete a news item, so that I can remove outdated or incorrect information from the platform. |
+| US403        | Receive Comment Notifications | medium | Mansur Mustafin | As a *News Author*, I want to be notified when someone comments on my news item, so that I won't miss information. | 
+| US404        | Receive Vote Notifications    | medium | Afonso Moura | As a *News Author*, I want to be notified when someone votes on my news item, so that I can understand how my content is being received by the community. |
+| US405        | Support for Markdown in Posts | medium | Mansur Mustafin | As a *News Author*, I want to write news in Markdown, so that I can structure my news' body in a more elegant and personalized way. |
+| US406        | Set News Item for Followers| low    | Afonso Moura | As a *News Author*, I want to create news only available to my followers, so that I incentivize people to follow me. | 
 
 <figcaption style="text-align: center;">Table 6: News Author user stories.</figcaption>
 
 #### 2.6. Comment Author
 
-| Identifier | Name | Priority | Description |
-| ---------- | ---- | -------- | ----------- |
-| US5        | Edit Comment                  | high   | As a *Comment Author*, I want to edit a comment I previously posted, so that I can correct mistakes or update the content of my comment. |
-| US5        | Delete Comment                | high   | As a *Comment Author*, I want to remove a comment I previously posted, so that I can delete unwanted content from the platform. |
-| US5        | Receive Comment Notifications | medium | As a *Comment Author*, I want to be notified when someone reply on my comment, so that I won't miss information. | 
-| US5        | Receive Vote Notifications    | medium | As a *Comment Author*, I want to be notified when someone votes on my comment, so that I can understand how my content is being received by the community. |
+| Identifier | Name | Priority | Responsible | Description |
+| ---------- | ---- | -------- | ----------- | ----------- |
+| US501        | Edit Comment                  | high   | Mansur | As a *Comment Author*, I want to edit a comment I previously posted, so that I can correct mistakes or update the content of my comment. |
+| US502        | Delete Comment                | high   | Rubem Neto | As a *Comment Author*, I want to remove a comment I previously posted, so that I can delete unwanted content from the platform. |
+| US503        | Receive Comment Notifications | medium | Diogo Goiana | As a *Comment Author*, I want to be notified when someone reply on my comment, so that I won't miss information. | 
+| US504        | Receive Vote Notifications    | medium | Afonso Moura |As a *Comment Author*, I want to be notified when someone votes on my comment, so that I can understand how my content is being received by the community. |
 
 <figcaption style="text-align: center;">Table 7: Comment Author user stories.</figcaption>
 
 #### 2.7. Administrator
 
-| Identifier | Name | Priority | Description |
-| ---------- | ---- | -------- | ----------- |
-| US6   | Create User Accounts  | high | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
-| US6   | Edit User Accounts    | high | As an *Administrator*, I want to edit user account information, so that I can maintain records. |
-| US6   | Search User Accounts  | high | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
-| US6   | View Unblock Appeals  | high | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
-| US6   | Delete User Accounts  | medium | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
-| US6   | Block User Accounts   | medium | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
-| US6   | Unblock User Accounts | medium | As an Administrator, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
-| US6   | Manage Tag Proposals  | medium | As an *Administrator*, I want to view all proposals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
-| US6   | View All Reports      | low | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
-| US6   | Take Action on Reports| low | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
-| US6   | Create Tag            | low | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
-| US6   | Elevate User            | low | As an *Administrator*, I want to elevate user up to a admin privelleges, so that I can add more admins to the platform. |
+| Identifier | Name | Priority | Responsible | Description |
+| ---------- | ---- | -------- | ----------- | ----------- |
+| US601   | Create User Accounts  | high | Rubem Neto | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
+| US602   | Edit User Accounts    | high | Afonso Moura | As an *Administrator*, I want to edit user account information, so that I can maintain records. |
+| US603   | Search User Accounts  | high | Diogo Goiana | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
+| US604   | View Unblock Appeals  | high | Mansur Mustafin | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
+| US605   | Delete User Accounts  | medium | Mansur Mustafin | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
+| US606   | Block User Accounts   | medium | Afonso Moura | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
+| US607   | Unblock User Accounts | medium | Diogo Goiana |  As an Administrator, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
+| US608   | Manage Tag Proposals  | medium | Mansur Mustafin | As an *Administrator*, I want to view all proposals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
+| US609   | View All Reports      | low | Afonso Moura | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
+| US610   | Take Action on Reports| low | Diogo Goiana | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
+| US611   | Create Tag            | low | Rubem Neto | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
+| US612   | Elevate User            | low | Mansur Mustafinf | As an *Administrator*, I want to elevate user up to a admin privelleges, so that I can add more admins to the platform. |
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
