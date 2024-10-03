@@ -185,9 +185,10 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US6   | Delete User Accounts  | medium | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
 | US6   | Block User Accounts   | medium | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
 | US6   | Unblock User Accounts | medium | As an Administrator, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
-| US6   | Manage Tag Proposals  | medium | As an *Administrator*, I want to view all appeals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
+| US6   | Manage Tag Proposals  | medium | As an *Administrator*, I want to view all proposals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
 | US6   | View All Reports      | low | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
 | US6   | Take Action on Reports| low | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
+| US6   | Create Tag            | low | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
