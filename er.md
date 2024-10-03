@@ -105,6 +105,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | ---------- | ---- | -------- | ----------- |
 | US1   | Login             | high    | As a *Visitor*, I want to log in to the platform, so that I can access personalized features and interact with the content. |
 | US1   | Registration      | high    | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. |
+| US1   | Recover Password      | medium  | As a *Visitor*, I want to recover my forgotten password, so that I can regain access to my account. |
 
 <figcaption style="text-align: center;">Table 3: Visitor user stories.</figcaption>
 
@@ -130,7 +131,6 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US3   | Vote on News Item     | high | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
 | US3   | Comment News Item     | high | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
 | US3   | View Other Profiles   | high | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
-| US3   | Recover Password      | medium  | As an *Authenticated User*, I want to recover my forgotten password, so that I can regain access to my account. |
 | US3   | Delete Account        | medium | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
 | US3   | Profile Picture       | medium  | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
 | US3   | View Personal Notifications | medium | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
@@ -189,6 +189,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US6   | View All Reports      | low | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
 | US6   | Take Action on Reports| low | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
 | US6   | Create Tag            | low | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
+| US6   | Elevate User            | low | As an *Administrator*, I want to elevate user up to a admin privelleges, so that I can add more admins to the platform. |
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
@@ -243,8 +244,6 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
 | C01        | Project Timeline | The project must be presented by mid-December. |
-| C02        | Frameworks       | The use of client-side frameworks is restricted. |
-
 <figcaption style="text-align: center;">Table 11: Restrictions.</figcaption>
 
 ---
@@ -270,13 +269,23 @@ A Sitemap can be seen as a visual representation of a website structure. Its mai
 
 ### 2. Wireframes
 
-> Wireframes for, at least, two main pages of the web application.
-> Do not include trivial use cases (e.g. about page, contacts).
+Wireframes are visual representation of how a page structure would look like. 
 
 
-#### UIxx: Page Name
+#### UI01: Home Page
 
-#### UIxx: Page Name
+<img src="uploads/eb4a326ae0e05dbbd4dc34c3ffb4cf0d/landing_page.png" alt="Landing page diagram">
+<figcaption style="text-align: center;">Figure 3: everyday.dev home page(UI01) wireframe.</figcaption>
+
+#### UI20: News Item Page
+
+<img src="uploads/1f56277a3d2c1d3a4c79910caa2c7254/item_page.png" alt="Item page wireframe">
+<figcaption style="text-align: center;">Figure 3: everyday.dev news item page(UI20) wireframe.</figcaption>
+
+#### UI07: User Profile Page
+
+<img src="uploads/3ae2af25dbac27712a435d72364157ac/profile_page.png" alt="Profile page wireframe">
+<figcaption style="text-align: center;">Figure 3: everyday.dev profile page(UI07) wireframe.</figcaption>
 
 
 ---
@@ -293,7 +302,7 @@ No changes have been made yet.
 ***
 GROUP24041, 03/10/2024
 
-* Afonso Moura, up202207931@fe.up.pt (Editor)
+* Afonso Moura, up202207931@fe.up.pt 
 * Diogo Goiana, up202207944@fe.up.pt
 * Mansur Mustafin, up202102355@fe.up.pt
-* Rubem Neto, up202207086@fe.up.pt
+* Rubem Neto, up202207086@fe.up.pt (Editor)
