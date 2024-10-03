@@ -104,7 +104,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | Identifier | Name | Priority | Responsible | Description |
 | ---------- | ---- | -------- | ----------- | ----------- |
 | US101   | Login             | high    | Diogo Goiana | As a *Visitor*, I want to log in to the platform, so that I can access personalized features and interact with the content. |
-| US102   | Registration      | high    | Registration | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. |
+| US102   | Registration      | high    | Mansur Mustafin | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. |
 | US103   | Recover Password      | medium  | Afonso Moura | As a *Visitor*, I want to recover my forgotten password, so that I can regain access to my account. |
 
 <figcaption style="text-align: center;">Table 3: Visitor user stories.</figcaption>
@@ -189,7 +189,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US609   | View All Reports      | low | Afonso Moura | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
 | US610   | Take Action on Reports| low | Diogo Goiana | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
 | US611   | Create Tag            | low | Rubem Neto | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
-| US612   | Elevate User            | low | Mansur Mustafinf | As an *Administrator*, I want to elevate user up to a admin privelleges, so that I can add more admins to the platform. |
+| US612   | Elevate User            | low | Mansur Mustafin | As an *Administrator*, I want to elevate user up to a admin privileges, so that I can add more admins to the platform. |
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
@@ -276,17 +276,17 @@ For **everyday.dev** webapp system, the wireframes for the homepage (UI01), sing
 
 #### UI01: Home Page
 
-<img src="uploads/eb4a326ae0e05dbbd4dc34c3ffb4cf0d/landing_page.png" alt="Landing page diagram">
-<figcaption style="text-align: center;">Figure 3: everyday.dev home page(UI01) wireframe.</figcaption>
+<img src="uploads/91936bc6bcf1cd7d1fd32e0965efe6ed/landing.png" alt="Landing page diagram">
+<figcaption style="text-align:center;">Figure 3: everyday.dev home page(UI01) wireframe.</figcaption>
 
 #### UI20: News Item Page
 
-<img src="uploads/1f56277a3d2c1d3a4c79910caa2c7254/item_page.png" alt="Item page wireframe">
+<img src="uploads/bb754e6398fbb536034adc2e6e135b72/item_page.png" alt="Item page wireframe">
 <figcaption style="text-align: center;">Figure 4: everyday.dev news item page(UI20) wireframe.</figcaption>
 
 #### UI07: User Profile Page
 
-<img src="uploads/3ae2af25dbac27712a435d72364157ac/profile_page.png" alt="Profile page wireframe">
+<img src="uploads/4ab7761ed66a51fdb7a61d37a9422306/profile.png" alt="Profile page wireframe">
 <figcaption style="text-align: center;">Figure 5: everyday.dev profile page(UI07) wireframe.</figcaption>
 
 
