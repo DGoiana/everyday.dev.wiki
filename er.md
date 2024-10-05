@@ -16,9 +16,11 @@ New users are set as **Visitors** until they create an account, log in with an e
 
 **Visitors** or **non-authenticated** users can see other people's news items and explore different feeds of news items. They can also filter news items based on their interests, use advanced search (full-text and exact search) for news and browse lists of posts.
 
-**Authenticated users** can create or delete their own news items, comment or vote on existing news items and follow users or tags. Each authenticated user has a profile page where their news items and personal information are available. Users have a reputation, which is calculated based on the votes in their posts.
+**Authenticated users** can create or delete their own news items, comment or vote on existing news items, follow users or tags and logout from their account. Each authenticated user has a profile page where their news items and personal information are available. Users have a reputation, which is calculated based on the votes in their posts.
 
-**Administrators** are responsible for posts, users and tags. They can ban accounts (User becomes **Blocked User**), create or remove tags and remove undesirable or offensive posts. There is also a dashboard with useful information, graphics and statistics about the website which is accessible only by administrators.
+**Administrators** are responsible for posts, users and tags. They can ban accounts (User becomes **Blocked User**), create, edit or remove tags,users and posts and delete undesirable or offensive posts. There is also a dashboard with useful information, graphics and statistics about the website which is accessible only by administrators.
+
+**Blocked Users** are users which have their account blocked. They can't access their personal information, and have to appeal for their account to be unblocked.
 
 A given news item has comments, publication date, author, and votes.
 
