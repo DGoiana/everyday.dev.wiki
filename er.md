@@ -92,8 +92,8 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US010   | Search Filters            | medium | Afonso Moura | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
 | US011   | Zen Mode                          | medium | Diogo Goiana | As a *User*, I want to open a news item in Zen mode, so that I can focus entirely on reading the body of the news without any distractions, such as comments, tags, or other page elements. |
 | US012   | Contextual Help   | medium | Mansur Mustafin | As a *User*, I want to see hints based on the page context, so that I can avoid getting lost or not knowing what to do. |
-| US013   | About Us          | medium | Rubem Neto | As a *User*, I want to able to see an about us page, so that I can know about some information about the project and the development team. |
-| US014   | Main Features     | medium | Afonso Moura | As a *User*, I want to see the website's main features, so that I can see what can I do on the website. |
+| US013   | About Us          | medium | Rubem Neto | As a *User*, I want to be able to see an about us page, so that I can know about some information about the project and the development team. |
+| US014   | Main Features     | medium | Afonso Moura | As a *User*, I want to see the website's main features, so that I can see what I can do on the website. |
 | US015   | Contacts          | medium | Rubem Neto | As a *User*, I want to be able to see a contact's page, so that I can access the contact information of the website's team. |
 | US016   | Ordering Results  | low | Mansur Mustafin | As a *User*, I want to order results based on different attributes, so that I can prioritize the information that is relevant to me. |
 
@@ -130,19 +130,19 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US307   | Create News Item      | high | Mansur Mustafin | As an *Authenticated User*, I want to post news, so that I can share information with other people and contribute to the dev's news community. |
 | US308   | Vote on News Item     | high | Afonso Moura | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
 | US309   | Comment News Item     | high | Rubem Neto | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
-| US310   | View Other Profiles   | high | Diogo Goiana | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about user (e.g. posts, email, etc...). |
+| US310   | View Other Profiles   | high | Diogo Goiana | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about the user (e.g. posts, email, etc...). |
 | US311   | Delete Account        | medium | Mansur Mustafin | As an *Authenticated User*, I want to delete my account, so that I can remove my personal information from the platform. |
 | US312   | Profile Picture       | medium  | Afonso Moura | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
-| US313   | View Personal Notifications | medium | Rubem Neto | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notification that I received. |
+| US313   | View Personal Notifications | medium | Rubem Neto | As an *Authenticated User*, I want to access my personal notifications history, so that I can see notifications that I have received. |
 | US314   | Vote on News Comment  | medium | Diogo Goiana | As an *Authenticated User*, I want to vote on a comment, so that I can express my opinion on its relevance or quality. |
 | US315   | View Other Users' Reputation| medium | Afonso Moura | As an *Authenticated User*, I want to see the reputation of other users, so that I can know how reliable their news is. |
-| US316   | View News' Tags       | medium | Mansur Mustafin | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand the main topics of it. |
+| US316   | View News' Tags       | medium | Mansur Mustafin | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand its main topics. |
 | US317   | Follow Users          | medium | Diogo Goiana | As an *Authenticated User*, I want to follow other users, so that I can see the user's posts on my feed. |
 | US318   | Unfollow Users        | medium | Diogo Goiana | As an *Authenticated User*, I want to unfollow users that I have followed, so that I can adjust my preferences. |
 | US319   | Follow Tags           | medium | Rubem Neto | As an *Authenticated User*, I want to follow tags, so that I can see posts with that tag on my feed. |
 | US320   | Unfollow Tags         | medium | Rubem Neto | As an *Authenticated User*, I want to unfollow tags that I have followed, so that I can adjust my preferences. |
-| US321   | Report User           | low    | Afonso Moura | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep safe and respectful platform environment. |
-| US322   | Propose New Tag       | low    | Afonso Moura | As an *Authenticated User*, I want to propose new news tag, so that increase the diversity of news in the platform. |
+| US321   | Report User           | low    | Afonso Moura | As an *Authenticated User*, I want to send a report about comment or news item, so that administrators can review it and keep the platform environment safe and respectful. |
+| US322   | Propose New Tag       | low    | Afonso Moura | As an *Authenticated User*, I want to propose new news tag, so that I can increase the diversity of news in the platform. |
 | US323   | Bookmarks             | low    | Mansur Mustafin | As an *Authenticated User*, I want to add/remove bookmarks on posts, so that I can easily save interesting news items for future reading. |
 | US324   | See Bookmarks         | low    | Mansur Mustafin | As an *Authenticated User*, I want to see posts with my bookmarks, so that I can easily revisit and manage the content I've saved. |
 | US325   | Toggle notifications  | low    | Diogo Goiana | As an *Authenticated User*, I want to toggle notifications, so that I can control whether I receive alerts or updates. |
@@ -169,7 +169,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | ---------- | ---- | -------- | ----------- | ----------- |
 | US501        | Edit Comment                  | high   | Mansur | As a *Comment Author*, I want to edit a comment I previously posted, so that I can correct mistakes or update the content of my comment. |
 | US502        | Delete Comment                | high   | Rubem Neto | As a *Comment Author*, I want to remove a comment I previously posted, so that I can delete unwanted content from the platform. |
-| US503        | Receive Comment Notifications | medium | Diogo Goiana | As a *Comment Author*, I want to be notified when someone reply on my comment, so that I won't miss information. | 
+| US503        | Receive Comment Notifications | medium | Diogo Goiana | As a *Comment Author*, I want to be notified when someone replies on my comment, so that I won't miss information. | 
 | US504        | Receive Vote Notifications    | medium | Afonso Moura |As a *Comment Author*, I want to be notified when someone votes on my comment, so that I can understand how my content is being received by the community. |
 
 <figcaption style="text-align: center;">Table 7: Comment Author user stories.</figcaption>
@@ -184,12 +184,12 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US604   | View Unblock Appeals  | high | Mansur Mustafin | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
 | US605   | Delete User Accounts  | medium | Mansur Mustafin | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
 | US606   | Block User Accounts   | medium | Afonso Moura | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
-| US607   | Unblock User Accounts | medium | Diogo Goiana |  As an Administrator, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
+| US607   | Unblock User Accounts | medium | Diogo Goiana |  As an *Administrator*, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
 | US608   | Manage Tag Proposals  | medium | Mansur Mustafin | As an *Administrator*, I want to view all proposals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
-| US609   | View All Reports      | low | Afonso Moura | As an *Administrator*, I want to view all reports submitted by users, so that I can review user's reported content and take appropriate action. |
+| US609   | View All Reports      | low | Afonso Moura | As an *Administrator*, I want to view all reports submitted by users, so that I can review users' reported content and take appropriate action. |
 | US610   | Take Action on Reports| low | Diogo Goiana | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
 | US611   | Create Tag            | low | Rubem Neto | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
-| US612   | Elevate User            | low | Mansur Mustafin | As an *Administrator*, I want to elevate user up to a admin privileges, so that I can add more admins to the platform. |
+| US612   | Elevate User          | low | Mansur Mustafin | As an *Administrator*, I want to elevate a user up to admin privileges, so that I can add more admins to the platform. |
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
@@ -212,7 +212,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | BR09 | Likes per Post             | A given user can only like or dislike a post once. | 
 | BR10 | Omit Posts                 | After a post gets 10 reports, the post is omitted from the top news feed and user's feed. | 
 | BR11 | Minimum Age                | To use the platform, Users must be at least 13 years old. | 
-| BR12 | Unique News Items          | User cannot have 2 equal posts on the platform at the time. |
+| BR12 | Unique News Items          | Users cannot have two identical posts on the platform at the same time. |
 | BR13 | Reports per day            | Users can only make 3 reports per day. |
 | BR14 | Unique Report per Item     | Users cannot report a post or comment more than once. |
 
@@ -228,10 +228,10 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | TR02 | Robustness     | The system must continue functioning in the event of a runtime error. |
 | **TR03** | **Scalability**    | **The system must be able to scale according to an increase in the number of users and their actions.<br><br> everyday.dev is designed to uphold a high number of posts and comments for any given user, therefore having a good scalability is critical.** |
 | TR04 | Accessibility  | The system must ensure accessibility for all users, regardless of disabilities. |
-| **TR05** | **Web Application** | **The system must be a web application implemented using dynamic and responsive pages(HTML, CSS, JS, PHP). There should be no external dependencies for the system to work.<br><br> Since one of the main focuses of the application is to provide a easy to access to information, it must be accessible without any external dependencies.** |
+| **TR05** | **Web Application** | **The system must be a web application implemented using dynamic and responsive pages(HTML, CSS, JS, PHP). There should be no external dependencies for the system to work.<br><br> Since one of the main focuses of the application is to provide easy to access to information, it must be accessible without any external dependencies.** |
 | TR06 | Database       | The system must be implemented using PostgreSQL database management system. |
 | TR07 | Security | The system must secure all users' data from malicious attacks. |
-| **TR08** | **Usability**| **The system must be designed in a way that the user experience is intuitive and easy to understand.<br><br> everyday.dev is designed for users to spend some time reading posts, so the system must take user experience into consideration at all times, so that the user does can focus on the news content.** |
+| **TR08** | **Usability**| **The system must be designed in a way that the user experience is intuitive and easy to understand.<br><br> everyday.dev is designed for users to spend some time reading posts, so the system must take user experience into consideration at all times, so that the user can focus on the news content.** |
 | TR09 | Portability    | The system must be accessible by different devices(Mobile, Linux, macOS, etc...). |
 
 
