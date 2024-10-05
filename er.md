@@ -278,17 +278,17 @@ For **everyday.dev** webapp system, the wireframes for the homepage (UI01), sing
 
 #### UI01: Home Page
 
-<img src="uploads/91936bc6bcf1cd7d1fd32e0965efe6ed/landing.png" alt="Landing page diagram">
+<img src="uploads/99261a4961b7b189ebf02dfb212c5003/landing.png" alt="Landing page diagram">
 <figcaption style="text-align:center;">Figure 3: everyday.dev home page(UI01) wireframe.</figcaption>
 
 #### UI20: News Item Page
 
-<img src="uploads/bb754e6398fbb536034adc2e6e135b72/item_page.png" alt="Item page wireframe">
+<img src="uploads/4c8a0ff3ecad458a168e4ba267c68ed2/item_page.png" alt="Item page wireframe">
 <figcaption style="text-align: center;">Figure 4: everyday.dev news item page(UI20) wireframe.</figcaption>
 
 #### UI07: User Profile Page
 
-<img src="uploads/4ab7761ed66a51fdb7a61d37a9422306/profile.png" alt="Profile page wireframe">
+<img src="uploads/63c591462dd6f705acfeb90cc7580973/profile.png" alt="Profile page wireframe">
 <figcaption style="text-align: center;">Figure 5: everyday.dev profile page(UI07) wireframe.</figcaption>
 
 
