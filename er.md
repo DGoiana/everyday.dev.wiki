@@ -288,7 +288,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 #### UI07: User Profile Page
 
-<img src="uploads/1817ce5601bf3c619a2e644a19af4b48/profile_page.png" alt="Profile page wireframe">
+<img src="uploads/43123db24ac75e0285b044a9c66949a3/profile_page.png" alt="Profile page wireframe">
 <figcaption style="text-align: center;">Figure 5: everyday.dev profile page(UI07) wireframe.</figcaption>
 
 
