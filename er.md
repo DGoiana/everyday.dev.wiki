@@ -260,7 +260,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 ### 1. Sitemap
 
-A Sitemap can be seen as a visual representation of a website structure. Its main goal is to present the website's pages and how they connect.
+> A Sitemap can be seen as a visual representation of a website structure. Its main goal is to present the website's pages and how they connect.
 
 <!-- > Sitemap presenting the overall structure of the web application.  
 > Each page must be identified in the sitemap.  
@@ -271,24 +271,24 @@ A Sitemap can be seen as a visual representation of a website structure. Its mai
 
 ### 2. Wireframes
 
-A wireframe is a visual guide used in web and app design to outline the basic structure and layout of a page or screen. It serves as a blueprint, showing where elements would be and how would they look like without including detailed design elements.
+> A wireframe is a visual guide used in web and app design to outline the basic structure and layout of a page or screen. It serves as a blueprint, showing where elements would be and how would they look like without including detailed design elements.
 
-For **everyday.dev** webapp system, the wireframes for the homepage (UI01), single news item page (UI20) and profile page (UI07) are presented in Figures 3, 4 and 5, respectively.
+> For **everyday.dev** webapp system, the wireframes for the homepage (UI01), single news item page (UI20) and profile page (UI07) are presented in Figures 3, 4 and 5, respectively.
 
 
 #### UI01: Home Page
 
-<img src="uploads/99261a4961b7b189ebf02dfb212c5003/landing.png" alt="Landing page diagram">
+<img src="uploads/91936bc6bcf1cd7d1fd32e0965efe6ed/landing.png" alt="Landing page diagram">
 <figcaption style="text-align:center;">Figure 3: everyday.dev home page(UI01) wireframe.</figcaption>
 
 #### UI20: News Item Page
 
-<img src="uploads/4c8a0ff3ecad458a168e4ba267c68ed2/item_page.png" alt="Item page wireframe">
+<img src="uploads/bb754e6398fbb536034adc2e6e135b72/item_page.png" alt="Item page wireframe">
 <figcaption style="text-align: center;">Figure 4: everyday.dev news item page(UI20) wireframe.</figcaption>
 
 #### UI07: User Profile Page
 
-<img src="uploads/63c591462dd6f705acfeb90cc7580973/profile.png" alt="Profile page wireframe">
+<img src="uploads/1817ce5601bf3c619a2e644a19af4b48/profile_page.png" alt="Profile page wireframe">
 <figcaption style="text-align: center;">Figure 5: everyday.dev profile page(UI07) wireframe.</figcaption>
 
 
