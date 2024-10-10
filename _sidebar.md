@@ -1,8 +1,8 @@
 ### [Home](home)
 
 - [ER](er)
+- [EBD](edb)
 <!--
-- [EBD]()
 - [EAP]()
 - [PA]()
 -->

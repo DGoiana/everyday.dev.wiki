@@ -1,6 +1,6 @@
 # EBD: Database Specification Component
 
-> Project vision.
+> everyday.dev is a community-driven platform designed to revolutionize how developers and tech enthusiasts share, discuss, and curate industry news. It will empower developers to stay updated with industry trends, enhance their skills, and streamline their learning.
 
 ## A4: Conceptual Data Model
 
@@ -155,13 +155,12 @@
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
+No changes have been made yet.
 
 ***
-GROUPYYgg, DD/MM/20YY
- 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+GROUP24041, 10/10/2024
+
+* Afonso Moura, up202207931@fe.up.pt 
+* Diogo Goiana, up202207944@fe.up.pt
+* Mansur Mustafin, up202102355@fe.up.pt
+* Rubem Neto, up202207086@fe.up.pt (Editor)

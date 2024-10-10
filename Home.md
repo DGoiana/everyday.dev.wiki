@@ -5,7 +5,7 @@
 ## Project Components
 
 * [ER: Requirements Specification](er)
-* EBD: Database Specification
+* [EBD: Database Specification](edb)
 * EAP: Architecture Specification and Prototype
 * PA: Product and Presentation
 
