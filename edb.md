@@ -4,7 +4,7 @@
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artifact goals.
+> This artifact details the platform's data structure through a UML class diagram, illustrating the entities, their associations, and any relevant constraints or dependencies.
 
 ### 1. Class diagram
 
