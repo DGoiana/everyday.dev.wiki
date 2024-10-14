@@ -39,20 +39,19 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **CK** created_at <= Today, rank, **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reptation **NN** **DF** 0, is_admin **NN** **DF** False ) |
-| R2 |  news_post(<ins>id</ins>, title **NN**, created_at **NN** **CK** cteated_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, hash **NN**, is_public **NN** **DF** True, image_path, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** cteated_at < changed_at |
-| R3 | comment(<ins>id</ins>, created_at **NN** **CK** cteated_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
-| R4 | vote(<ins>id</ins>, created_at **NN** **CK** cteated_at <= Today, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
-| R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **CK** cteated_at <= Today, <!-- notification_type **NN** **CK** notification_type IN NotificationType, --> user_id -> user **NN**, TODO ) |
-| R6 | report( <ins>id</ins>, created_at **NN** **CK** cteated_at <= Today, description **NN**, <!-- report_type **NN** **CK** report_type IN ReportType, --> reporter_id -> user **NN**, TODO ) |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank, **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reptation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R2 |  news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, hash **NN**, is_public **NN** **DF** True, image_path, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** created_at < changed_at |
+| R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
+| R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
+| R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND news_post_id NN) ) ) |
+| R6 | report( <ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, description, report_type **NN** **CK** report_type IN ReportType, reporter_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, reported_user_id -> user, <br> **CK** ( (report_type = 'PostReport' AND news_post_id NN) <br> OR (report_type = 'CommentReport' AND comment_id NN) <br> OR (report_type = 'UserReport' AND reported_user_id NN) ) <br> AND (reporter_id <> reported_user_id) ) |
 | R7 | tag( <ins>id</ins>, name **UK** **NN** ) |
 | R8 | news_post_tag(<ins>news_post_id</ins> -> news_post, <ins>tag_id</ins> -> tag ) |
 | R9 | tag_proposal(<ins>id</ins>, description **NN**, is_resolver **NN** **DF** False, proposer_id -> user **NN**) |
 | R10 | unblock_appeal(<ins>id</ins>, description **NN**, is_resolved **NN** **DF** False, user_id -> user **NN** ) |
 | R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id != followed_id ) |
-| R12 | user_tag_follow( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
+| R12 | user_tag_subscribes( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
 | R13 | bookmarks( <ins>user_id</ins> -> user, <ins>news_post_id</ins> -> news_post ) |
-
 
 <figcaption style="text-align: center;">Table 1: Relational Schema.</figcaption>
 
@@ -80,8 +79,8 @@ Legend:
 | Ranking     | ENUM ('noobie', 'code monkey', 'spaghetti code chef', 'rock star', '10x developer', '404 error evader') |
 | UserStatus  | ENUM ('active', 'blocked', 'pending') |
 | VoteType    | ENUM ('upvote', 'downvote') |
-<!-- | NotificationType | ENUM ('PostNotification', 'VoteNotification', 'FollowNotification', 'CommentNotification') |
-| ReportType  | ENUM ('PostReport', 'UserReport', 'CommentReport') | -->
+| NotificationType | ENUM ('PostNotification', 'VoteNotification', 'FollowNotification', 'CommentNotification') |
+| ReportType  | ENUM ('PostReport', 'UserReport', 'CommentReport') |
 
 
 <figcaption style="text-align: center;">Table 2: Domains.</figcaption>
@@ -90,14 +89,108 @@ Legend:
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | User               |
-| --------------  | ---                |
-| **Keys**        | { id }, { email }  |
-| **Functional Dependencies:** |       |
-| FD0101          | id → {email, name} |
-| FD0102          | email → {id, name} |
-| ...             | ...                |
-| **NORMAL FORM** | BCNF               |
+| **TABLE R01**   | user                           |
+| --------------  | ---                            |
+| **Keys**        | { id }, { email }, {username}  |
+| **Functional Dependencies:** |                   |
+| FD0101          | id → {username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}                |
+| FD0102          | email → {id, username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}    |
+| FD0103          | username -> {id, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}                |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R02**   | news_post                       |
+| --------------  | ---                            |
+| **Keys**        | { id }                         |
+| **Functional Dependencies:** |                   |
+| FD0201          | id → {title, created_at, changed_at, content, hash, is_public, image_path, upvotes, downvotes, author_id}         |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R03**   | comment                        |
+| --------------  | ---                            |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |                   |
+| FD0301          | id → {created_at, content, author_id, news_post_id, parent_comment_id}             |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R04**   | vote                        |
+| --------------  | ---                            |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |                   |
+| FD0401          | id → {created_at, type, user_id, news_post_id, comment_id}             |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R05**   | notification                        |
+| --------------  | ---                            |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |                   |
+| FD0501          | id → {is_viewed, created_at, notification_type, user_id, news_post_id, vote_id, follower_id}             |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R06**   | report                        |
+| --------------  | ---                            |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |                   |
+| FD0601          | id → {created_at, description, report_type, reporter_id, news_post_id, comment_id, reported_user_id}             |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R07**   | tag                        |
+| --------------  | ---                            |
+| **Keys**        | { id }, { name }  |
+| **Functional Dependencies:** |                   |
+| FD0701          | id → { name }             |
+| FD0702         | name → { id }             |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R08**   | news_post_tag                       |
+| --------------  | ---                            |
+| **Keys**        | { news_post_id }, { tag_id }  |
+| **Functional Dependencies:** | *none* |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R09**   | tag_proposal                       |
+| --------------  | ---                            |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |                   |
+| FD0901          | {id} -> {description, is_resolved, proposer_id}             |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R10**   | unblock_appeal                       |
+| --------------  | ---                            |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |                   |
+| FD01001          | {id} -> {description, is_resolved, user_id}             |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R11**   | follows                       |
+| --------------  | ---                            |
+| **Keys**        | { follower_id }, { followed_id }  |
+| **Functional Dependencies:** | *none* |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R12**   | user_tag_subscribes                       |
+| --------------  | ---                            |
+| **Keys**        | { user_id }, { tag_id }  |
+| **Functional Dependencies:** | *none* |
+| **NORMAL FORM** | BCNF                           |
+
+
+| **TABLE R13**   | bookmarks                       |
+| --------------  | ---                            |
+| **Keys**        | { user_id }, { news_post_id }  |
+| **Functional Dependencies:** | *none* |
+| **NORMAL FORM** | BCNF                           |
+
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.  
 > Justification of the BCNF.  
