@@ -28,21 +28,63 @@
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:  
 
+<!--
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
 | R01                | Table1(<ins>id</ins>, attribute **NN**)                     |
 | R02                | Table2(<ins>id</ins>, attribute → Table1 **NN**)            |
 | R03                | Table3(<ins>id</ins>, id2 → Table2, attribute **UK NN**)   |
 | R04                | Table4((<ins>id1</ins>, <ins>id2</ins>) → Table3, id3, attribute **CK** attribute > 0) |
+-->
+
+| Relation reference | Relation Compact Notation                        |
+| ------------------ | ------------------------------------------------ |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **CK** created_at <= Today, rank, **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reptation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R2 |  news_post(<ins>id</ins>, title **NN**, created_at **NN** **CK** cteated_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, hash **NN**, is_public **NN** **DF** True, image_path, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** cteated_at < changed_at |
+| R3 | comment(<ins>id</ins>, created_at **NN** **CK** cteated_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
+| R4 | vote(<ins>id</ins>, created_at **NN** **CK** cteated_at <= Today, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
+| R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **CK** cteated_at <= Today, <!-- notification_type **NN** **CK** notification_type IN NotificationType, --> user_id -> user **NN**, TODO ) |
+| R6 | report( <ins>id</ins>, created_at **NN** **CK** cteated_at <= Today, description **NN**, <!-- report_type **NN** **CK** report_type IN ReportType, --> reporter_id -> user **NN**, TODO ) |
+| R7 | tag( <ins>id</ins>, name **UK** **NN** ) |
+| R8 | news_post_tag(<ins>news_post_id</ins> -> news_post, <ins>tag_id</ins> -> tag ) |
+| R9 | tag_proposal(<ins>id</ins>, description **NN**, is_resolver **NN** **DF** False, proposer_id -> user **NN**) |
+| R10 | unblock_appeal(<ins>id</ins>, description **NN**, is_resolved **NN** **DF** False, user_id -> user **NN** ) |
+| R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id != followed_id ) |
+| R12 | user_tag_follow( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
+| R13 | bookmarks( <ins>user_id</ins> -> user, <ins>news_post_id</ins> -> news_post ) |
+
+
+<figcaption style="text-align: center;">Table 1: Relational Schema.</figcaption>
+
+Legend:
+
+* **UK** - UNIQUE;
+* **NN** - NOT NULL;
+* **DF** - DEFAULT;
+* **CK** - CHECK.
 
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:  
 
+<!--
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
 | Today	      | DATE DEFAULT CURRENT_DATE      |
 | Priority    | ENUM ('High', 'Medium', 'Low') |
+-->
+
+| Domain Name | Domain Specification           |
+| ----------- | ------------------------------ |
+| Today	      | DATE DEFAULT CURRENT_DATE      |
+| Ranking     | ENUM ('noobie', 'code monkey', 'spaghetti code chef', 'rock star', '10x developer', '404 error evader') |
+| UserStatus  | ENUM ('active', 'blocked', 'pending') |
+| VoteType    | ENUM ('upvote', 'downvote') |
+<!-- | NotificationType | ENUM ('PostNotification', 'VoteNotification', 'FollowNotification', 'CommentNotification') |
+| ReportType  | ENUM ('PostReport', 'UserReport', 'CommentReport') | -->
+
+
+<figcaption style="text-align: center;">Table 2: Domains.</figcaption>
 
 ### 3. Schema validation
 
