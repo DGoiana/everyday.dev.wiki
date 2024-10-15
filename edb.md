@@ -93,9 +93,9 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }, { email }, {username}  |
 | **Functional Dependencies:** |                   |
-| FD0101          | id → {username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}                |
-| FD0102          | email → {id, username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}    |
-| FD0103          | username -> {id, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}                |
+| FD0101          | { id } → {username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}                |
+| FD0102          | { email } → {id, username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}    |
+| FD0103          | { username } -> {id, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}                |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -103,7 +103,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }                         |
 | **Functional Dependencies:** |                   |
-| FD0201          | id → {title, created_at, changed_at, content, hash, is_public, image_path, upvotes, downvotes, author_id}         |
+| FD0201          | { id } → {title, created_at, changed_at, content, hash, is_public, image_path, upvotes, downvotes, author_id}         |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -111,7 +111,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0301          | id → {created_at, content, author_id, news_post_id, parent_comment_id}             |
+| FD0301          | { id } → {created_at, content, author_id, news_post_id, parent_comment_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -119,7 +119,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0401          | id → {created_at, type, user_id, news_post_id, comment_id}             |
+| FD0401          | { id } → {created_at, type, user_id, news_post_id, comment_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -127,7 +127,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0501          | id → {is_viewed, created_at, notification_type, user_id, news_post_id, vote_id, follower_id}             |
+| FD0501          | { id } → {is_viewed, created_at, notification_type, user_id, news_post_id, vote_id, follower_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -135,7 +135,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0601          | id → {created_at, description, report_type, reporter_id, news_post_id, comment_id, reported_user_id}             |
+| FD0601          | { id } → {created_at, description, report_type, reporter_id, news_post_id, comment_id, reported_user_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -143,8 +143,8 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }, { name }  |
 | **Functional Dependencies:** |                   |
-| FD0701          | id → { name }             |
-| FD0702         | name → { id }             |
+| FD0701          | { id } → { name }             |
+| FD0702          | { name } → { id }             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -159,7 +159,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0901          | id -> {description, is_resolved, proposer_id}             |
+| FD0901          | { id } -> {description, is_resolved, proposer_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -167,7 +167,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD01001          | id -> {description, is_resolved, user_id}             |
+| FD01001         | { id } -> {description, is_resolved, user_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
