@@ -39,11 +39,11 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank, **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reptation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reptation **NN** **DF** 0, is_admin **NN** **DF** False ) |
 | R2 |  news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, hash **NN**, is_public **NN** **DF** True, image_path, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** created_at < changed_at |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
-| R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND news_post_id NN) ) ) |
+| R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, comment_id -> comment, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND comment_id NN) ) ) |
 | R6 | report( <ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, description, report_type **NN** **CK** report_type IN ReportType, reporter_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, reported_user_id -> user, <br> **CK** ( (report_type = 'PostReport' AND news_post_id NN) <br> OR (report_type = 'CommentReport' AND comment_id NN) <br> OR (report_type = 'UserReport' AND reported_user_id NN) ) <br> AND (reporter_id <> reported_user_id) ) |
 | R7 | tag( <ins>id</ins>, name **UK** **NN** ) |
 | R8 | news_post_tag(<ins>news_post_id</ins> -> news_post, <ins>tag_id</ins> -> tag ) |
@@ -127,7 +127,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0501          | { id } → {is_viewed, created_at, notification_type, user_id, news_post_id, vote_id, follower_id}             |
+| FD0501          | { id } → {is_viewed, created_at, notification_type, user_id, news_post_id, vote_id, follower_id, comment_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
