@@ -159,7 +159,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0901          | {id} -> {description, is_resolved, proposer_id}             |
+| FD0901          | id -> {description, is_resolved, proposer_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -167,7 +167,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD01001          | {id} -> {description, is_resolved, user_id}             |
+| FD01001          | id -> {description, is_resolved, user_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
