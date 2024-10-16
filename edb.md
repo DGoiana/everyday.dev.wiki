@@ -11,43 +11,47 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
+<img src="uploads/0ba5c629d083d7fbfe532169b2087060/LBAW_UML.png" alt="UML Model">
+<figcaption style="text-align: center;">Figure 1: Class diagram.</figcaption>
+
 ### 2. Additional Business Rules
  
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+> Business rules that are not represented in the UML model:
 
-
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |
+| BR15 | Self-follow         | A user cannot follow themselves. |
+| BR16 | Private Posts | Private posts can only be seen by users that follow its author. |
+| BR17 | Upvotes and Downvotes | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
+| BR18 | Notification limit | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
+| BR19 | Ranking Calculation | Rankings will be calculated based on the user's reputation. |
+| BR20 | Self-report | A user cannot report themselves. |
+| BR21 | Type of comment | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
 ---
 
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artifact goals.
+> This artifact includes the relational schema, which outlines how the data will be organized in the database and explains the structure of the tables used to store the information
 
 ### 1. Relational Schema
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
-> Relation schemas are specified in the compact notation:  
+> The Relational Schema consists of relation schemas, attributes, data types (domains), primary keys, foreign keys, and integrity constraints like UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
-<!--
-| Relation reference | Relation Compact Notation                        |
-| ------------------ | ------------------------------------------------ |
-| R01                | Table1(<ins>id</ins>, attribute **NN**)                     |
-| R02                | Table2(<ins>id</ins>, attribute → Table1 **NN**)            |
-| R03                | Table3(<ins>id</ins>, id2 → Table2, attribute **UK NN**)   |
-| R04                | Table4((<ins>id1</ins>, <ins>id2</ins>) → Table3, id3, attribute **CK** attribute > 0) |
--->
+> The relation schemas are presented in a concise format, with attributes, data types, and constraints.: 
+
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reptation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
 | R2 |  news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, hash **NN**, is_public **NN** **DF** True, image_path, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** created_at < changed_at |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
-| R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
+| R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
 | R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, comment_id -> comment, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND comment_id NN) ) ) |
 | R6 | report( <ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, description, report_type **NN** **CK** report_type IN ReportType, reporter_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, reported_user_id -> user, <br> **CK** ( (report_type = 'PostReport' AND news_post_id NN) <br> OR (report_type = 'CommentReport' AND comment_id NN) <br> OR (report_type = 'UserReport' AND reported_user_id NN) ) <br> AND (reporter_id <> reported_user_id) ) |
 | R7 | tag( <ins>id</ins>, name **UK** **NN** ) |
 | R8 | news_post_tag(<ins>news_post_id</ins> -> news_post, <ins>tag_id</ins> -> tag ) |
-| R9 | tag_proposal(<ins>id</ins>, description **NN**, is_resolver **NN** **DF** False, proposer_id -> user **NN**) |
+| R9 | tag_proposal(<ins>id</ins>, description **NN**, is_resolved **NN** **DF** False, proposer_id -> user **NN**) |
 | R10 | unblock_appeal(<ins>id</ins>, description **NN**, is_resolved **NN** **DF** False, user_id -> user **NN** ) |
 | R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id != followed_id ) |
 | R12 | user_tag_subscribes( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
@@ -62,39 +66,34 @@ Legend:
 * **DF** - DEFAULT;
 * **CK** - CHECK.
 
+---
+
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:  
-
-<!--
-| Domain Name | Domain Specification           |
-| ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
-| Priority    | ENUM ('High', 'Medium', 'Low') |
--->
+> The specification of additional domains presented in this section:
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
 | Today	      | DATE DEFAULT CURRENT_DATE      |
 | Ranking     | ENUM ('noobie', 'code monkey', 'spaghetti code chef', 'rock star', '10x developer', '404 error evader') |
 | UserStatus  | ENUM ('active', 'blocked', 'pending') |
-| VoteType    | ENUM ('upvote', 'downvote') |
+| VoteType    | ENUM ('PostVote', 'CommentVote') |
 | NotificationType | ENUM ('PostNotification', 'VoteNotification', 'FollowNotification', 'CommentNotification') |
 | ReportType  | ENUM ('PostReport', 'UserReport', 'CommentReport') |
-
 
 <figcaption style="text-align: center;">Table 2: Domains.</figcaption>
 
 ### 3. Schema validation
 
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
+> To validate the Relational Schema derived from the Conceptual Model, all functional dependencies are identified, and each relation schema is normalized.
+
 
 | **TABLE R01**   | user                           |
 | --------------  | ---                            |
 | **Keys**        | { id }, { email }, {username}  |
 | **Functional Dependencies:** |                   |
-| FD0101          | { id } → {username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}                |
-| FD0102          | { email } → {id, username, public_name, password, image_path, email, created_at, rank, statys, reputation, is_admin}    |
+| FD0101          | { id } → {username, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}                |
+| FD0102          | { email } → {id, username, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}    |
 | FD0103          | { username } -> {id, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}                |
 | **NORMAL FORM** | BCNF                           |
 
@@ -119,7 +118,7 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |                   |
-| FD0401          | { id } → {created_at, type, user_id, news_post_id, comment_id}             |
+| FD0401          | { id } → {created_at, type, user_id, is_upvote, news_post_id, comment_id}             |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -192,28 +191,38 @@ Legend:
 | **NORMAL FORM** | BCNF                           |
 
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
-> Justification of the BCNF.  
+<!-- > If necessary, description of the changes necessary to convert the schema to BCNF.  
+> Justification of the BCNF.   -->
 
+> All of the Functional Dependencies (FD) present in this section are in BCNF form, because the closure of the left side on each FD contains all the attributes in the relation, making it a superkey. (By definition.)
 
 ---
 
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artifact goals.
+> This artifact defines physical schema of the database, the proposed indices, information about the triggers and the transactions. Also, it contains the database workload, the complete database creation script, including the necessary constraints, index and triggers. Finally, a script to populate the database.
 
 ### 1. Database Workload
  
 > A study of the predicted system load (database load).
 > Estimate of tuples at each relation.
 
-| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
-| ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
+| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
+| ----------------- | ----------------- | ------| --------- |
+| R01               | User              | 10k   | 10/day    |
+| R02               | NewsPost          | 10k   | 100/day   |
+| R03               | Comment           | 100k  | 100/day   |
+| R04               | Vote              | 100k  | 1k/day    |
+| R05               | Notification      | 100k  | 1k/day    |
+| R06               | Report            | 1k    | 10/day    |
+| R07               | Tag               | 10    | 1/month   |
+| R08               | NewsPostTag       | 10k   | 200/day   |
+| R09               | TagProposal       | 10    | 10/month  |
+| R10               | UnblockAppeal     | 10    | 10/day    |
+| R11               | Follows           | 10k   | 100/day   |
+| R12               | UserTagSubscribes | 10k   | 100/day   |
+| R13               | Bookmarks         | 10k   | 100/day   |
 
 
 ### 2. Proposed Indices
@@ -253,8 +262,28 @@ Legend:
 
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
-| `SQL code`                                             ||
+| **Description**  |  |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION update_edited_time()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Delete the newly inserted user
+    DELETE FROM "user" WHERE id = NEW.id;
+    
+    -- Return NULL to ensure the deletion
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_update_edited_time
+AFTER INSERT ON "user"
+FOR EACH ROW
+EXECUTE FUNCTION update_edited_time();
+```
+
 
 ### 4. Transactions
  
@@ -297,5 +326,5 @@ GROUP24041, 10/10/2024
 
 * Afonso Moura, up202207931@fe.up.pt 
 * Diogo Goiana, up202207944@fe.up.pt
-* Mansur Mustafin, up202102355@fe.up.pt
-* Rubem Neto, up202207086@fe.up.pt (Editor)
+* Mansur Mustafin, up202102355@fe.up.pt (Editor)
+* Rubem Neto, up202207086@fe.up.pt 
