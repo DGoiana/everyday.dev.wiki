@@ -43,8 +43,8 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **CK** status IN UserStatus, reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
-| R2 |  news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, hash **NN**, is_public **NN** **DF** True, image_path, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** created_at < changed_at |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, title_image -> image, author_id -> user **NN** ) <br> **CK** created_at < changed_at |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
 | R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, comment_id -> comment, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND comment_id NN) ) ) |
@@ -56,6 +56,7 @@
 | R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id != followed_id ) |
 | R12 | user_tag_subscribes( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
 | R13 | bookmarks( <ins>user_id</ins> -> user, <ins>news_post_id</ins> -> news_post ) |
+| R14 | image(<ins>id</ins>, path **NN**, news_post_id -> news_post) |
 
 <figcaption style="text-align: center;">Table 1: Relational Schema.</figcaption>
 
@@ -98,11 +99,11 @@ Legend:
 | **NORMAL FORM** | BCNF                           |
 
 
-| **TABLE R02**   | news_post                       |
+| **TABLE R02**   | news_post                      |
 | --------------  | ---                            |
 | **Keys**        | { id }                         |
 | **Functional Dependencies:** |                   |
-| FD0201          | { id } → {title, created_at, changed_at, content, hash, is_public, image_path, upvotes, downvotes, author_id}         |
+| FD0201          | { id } → {title, created_at, changed_at, content, for_followers, title_image, upvotes, downvotes, author_id}         |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -190,6 +191,13 @@ Legend:
 | **Functional Dependencies:** | *none* |
 | **NORMAL FORM** | BCNF                           |
 
+
+| **TABLE R14**   | image                          |
+| --------------  | ---                            |
+| **Keys**        | { id }                         |
+| **Functional Dependencies:** |                   |
+| FD01001         | { id } -> {path, news_post_id} |
+| **NORMAL FORM** | BCNF                           |
 
 <!-- > If necessary, description of the changes necessary to convert the schema to BCNF.  
 > Justification of the BCNF.   -->
