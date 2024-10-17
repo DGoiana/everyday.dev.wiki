@@ -20,13 +20,14 @@
 
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
-| BR15 | Self-follow         | A user cannot follow themselves. |
-| BR16 | Private Posts | Private posts can only be seen by users that follow its author. |
-| BR17 | Upvotes and Downvotes | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
-| BR18 | Notification limit | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
-| BR19 | Ranking Calculation | Rankings will be calculated based on the user's reputation. |
-| BR20 | Self-report | A user cannot report themselves. |
-| BR21 | Type of comment | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
+| BR15 | Self-follow            | A user cannot follow themselves. |
+| BR16 | Private Posts          | Private posts can only be seen by users that follow its author. |
+| BR17 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
+| BR18 | Notification limit     | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
+| BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation. | <!-- TODO: Add formula -->
+| BR20 | Self-report            | A user cannot report themselves. |
+| BR21 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
+| BR22 | Title image            | The past can have just 1 title image. | 
 ---
 
 
@@ -44,9 +45,9 @@
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
 | R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
-| R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, title_image -> image, author_id -> user **NN** ) <br> **CK** created_at < changed_at |
+| R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
-| R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, type **NN** **CK** type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
+| R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, vote_type **NN** **CK** vote_type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (vote_type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (vote_type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
 | R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, comment_id -> comment, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND comment_id NN) ) ) |
 | R6 | report( <ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, description, report_type **NN** **CK** report_type IN ReportType, reporter_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, reported_user_id -> user, <br> **CK** ( (report_type = 'PostReport' AND news_post_id NN) <br> OR (report_type = 'CommentReport' AND comment_id NN) <br> OR (report_type = 'UserReport' AND reported_user_id NN) ) <br> AND (reporter_id <> reported_user_id) ) |
 | R7 | tag( <ins>id</ins>, name **UK** **NN** ) |
@@ -56,7 +57,7 @@
 | R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id != followed_id ) |
 | R12 | user_tag_subscribes( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
 | R13 | bookmarks( <ins>user_id</ins> -> user, <ins>news_post_id</ins> -> news_post ) |
-| R14 | image(<ins>id</ins>, path **NN**, news_post_id -> news_post) |
+| R14 | image(<ins>id</ins>, path **NN**, is_title_image **NN** **DF** False, news_post_id -> news_post) |
 
 <figcaption style="text-align: center;">Table 1: Relational Schema.</figcaption>
 
@@ -99,105 +100,105 @@ Legend:
 | **NORMAL FORM** | BCNF                           |
 
 
-| **TABLE R02**   | news_post                      |
-| --------------  | ---                            |
-| **Keys**        | { id }                         |
-| **Functional Dependencies:** |                   |
-| FD0201          | { id } → {title, created_at, changed_at, content, for_followers, title_image, upvotes, downvotes, author_id}         |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R02**   | news_post                       |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |
+| FD0201          | { id } → {title, created_at, changed_at, content, for_followers, upvotes, downvotes, author_id}         |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R03**   | comment                        |
-| --------------  | ---                            |
-| **Keys**        | { id }  |
-| **Functional Dependencies:** |                   |
+| **TABLE R03**   | comment                         |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |
 | FD0301          | { id } → {created_at, content, author_id, news_post_id, parent_comment_id}             |
-| **NORMAL FORM** | BCNF                           |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R04**   | vote                        |
-| --------------  | ---                            |
-| **Keys**        | { id }  |
-| **Functional Dependencies:** |                   |
-| FD0401          | { id } → {created_at, type, user_id, is_upvote, news_post_id, comment_id}             |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R04**   | vote                            |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |
+| FD0401          | { id } → {created_at, vote_type, user_id, is_upvote, news_post_id, comment_id}             |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R05**   | notification                        |
-| --------------  | ---                            |
-| **Keys**        | { id }  |
-| **Functional Dependencies:** |                   |
+| **TABLE R05**   | notification                    |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |
 | FD0501          | { id } → {is_viewed, created_at, notification_type, user_id, news_post_id, vote_id, follower_id, comment_id}             |
-| **NORMAL FORM** | BCNF                           |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R06**   | report                        |
-| --------------  | ---                            |
-| **Keys**        | { id }  |
-| **Functional Dependencies:** |                   |
+| **TABLE R06**   | report                          |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |
 | FD0601          | { id } → {created_at, description, report_type, reporter_id, news_post_id, comment_id, reported_user_id}             |
-| **NORMAL FORM** | BCNF                           |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R07**   | tag                        |
-| --------------  | ---                            |
-| **Keys**        | { id }, { name }  |
-| **Functional Dependencies:** |                   |
-| FD0701          | { id } → { name }             |
-| FD0702          | { name } → { id }             |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R07**   | tag                             |
+| --------------  | ---                             |
+| **Keys**        | { id }, { name }                |
+| **Functional Dependencies:** |                    |
+| FD0701          | { id } → { name }               |
+| FD0702          | { name } → { id }               |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R08**   | news_post_tag                       |
-| --------------  | ---                            |
-| **Keys**        | { news_post_id }, { tag_id }  |
-| **Functional Dependencies:** | *none* |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R08**   | news_post_tag                   |
+| --------------  | ---                             |
+| **Keys**        | { news_post_id, tag_id }        |
+| **Functional Dependencies:** | *none*             |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R09**   | tag_proposal                       |
-| --------------  | ---                            |
-| **Keys**        | { id }  |
-| **Functional Dependencies:** |                   |
+| **TABLE R09**   | tag_proposal                    |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |    
 | FD0901          | { id } -> {description, is_resolved, proposer_id}             |
-| **NORMAL FORM** | BCNF                           |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R10**   | unblock_appeal                       |
-| --------------  | ---                            |
-| **Keys**        | { id }  |
-| **Functional Dependencies:** |                   |
-| FD01001         | { id } -> {description, is_resolved, user_id}             |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R10**   | unblock_appeal                  |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |
+| FD1001         | { id } -> {description, is_resolved, user_id} |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R11**   | follows                       |
-| --------------  | ---                            |
-| **Keys**        | { follower_id }, { followed_id }  |
-| **Functional Dependencies:** | *none* |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R11**   | follows                         |
+| --------------  | ---                             |
+| **Keys**        | { follower_id, followed_id }    |
+| **Functional Dependencies:** | *none*             |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R12**   | user_tag_subscribes                       |
-| --------------  | ---                            |
-| **Keys**        | { user_id }, { tag_id }  |
-| **Functional Dependencies:** | *none* |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R12**   | user_tag_subscribes             |
+| --------------  | ---                             |
+| **Keys**        | { user_id, tag_id }             |
+| **Functional Dependencies:** | *none*             |
+| **NORMAL FORM** | BCNF                            |
 
 
 | **TABLE R13**   | bookmarks                       |
-| --------------  | ---                            |
-| **Keys**        | { user_id }, { news_post_id }  |
-| **Functional Dependencies:** | *none* |
-| **NORMAL FORM** | BCNF                           |
+| --------------  | ---                             |
+| **Keys**        | { user_id, news_post_id }       |
+| **Functional Dependencies:** | *none*             |
+| **NORMAL FORM** | BCNF                            |
 
 
-| **TABLE R14**   | image                          |
-| --------------  | ---                            |
-| **Keys**        | { id }                         |
-| **Functional Dependencies:** |                   |
-| FD01001         | { id } -> {path, news_post_id} |
-| **NORMAL FORM** | BCNF                           |
+| **TABLE R14**   | image                           |
+| --------------  | ---                             |
+| **Keys**        | { id }                          |
+| **Functional Dependencies:** |                    |
+| FD01401         | { id } -> {path, is_title_image, news_post_id}  |
+| **NORMAL FORM** | BCNF                            |
 
 <!-- > If necessary, description of the changes necessary to convert the schema to BCNF.  
 > Justification of the BCNF.   -->
@@ -217,21 +218,21 @@ Legend:
 > Estimate of tuples at each relation.
 
 | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
-| ----------------- | ----------------- | ------| --------- |
-| R01               | User              | 10k   | 10/day    |
-| R02               | NewsPost          | 10k   | 100/day   |
-| R03               | Comment           | 100k  | 100/day   |
-| R04               | Vote              | 100k  | 1k/day    |
-| R05               | Notification      | 100k  | 1k/day    |
-| R06               | Report            | 1k    | 10/day    |
-| R07               | Tag               | 10    | 1/month   |
-| R08               | NewsPostTag       | 10k   | 200/day   |
-| R09               | TagProposal       | 10    | 10/month  |
-| R10               | UnblockAppeal     | 10    | 10/day    |
-| R11               | Follows           | 10k   | 100/day   |
-| R12               | UserTagSubscribes | 10k   | 100/day   |
-| R13               | Bookmarks         | 10k   | 100/day   |
-
+| ----------------- | --------------------- | ------| --------- |
+| R01               | user                  | 10k   | 10/day    |
+| R02               | news_post             | 10k   | 100/day   |
+| R03               | comment               | 100k  | 100/day   |
+| R04               | vote                  | 100k  | 1k/day    |
+| R05               | notification          | 100k  | 1k/day    |
+| R06               | report                | 1k    | 10/day    |
+| R07               | tag                   | 10    | 1/month   |
+| R08               | news_post_tag         | 10k   | 200/day   |
+| R09               | tag_proposal          | 10    | 10/month  |
+| R10               | unblock_appeal        | 10    | 10/day    |
+| R11               | follows               | 10k   | 100/day   |
+| R12               | user_tag_subscribes   | 10k   | 100/day   |
+| R13               | bookmarks             | 10k   | 100/day   |
+| R14               | image                 | 10k   | 100/day   | 
 
 ### 2. Proposed Indices
 
