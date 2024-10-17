@@ -204,7 +204,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
 | BR01 | Deleted Accounts           | Upon account deletion, user-shared information must be anonymized. |
-| BR02 | User Reputation            | Each user has a reputation score, calculated based on likes or dislikes on their posts. |
+| BR02 | User Reputation            | The user reputation is calculated based on the following rules: <div><ul><li>Your post is upvoted [10]</li><li>Your post is downvoted [-10]</li><li>Your post is banned or removed [-100]</li><li>Your comment is upvoted [50]</li><li>Your comment is downvoted [-50]</li><li>You report a post and it got removed by a admin [100]</li></ul></div>|
 | BR03 | Delete Posts or Comments   | A post or comment cannot be deleted by its author if it has received votes or comments. |
 | BR04 | Own Posts                  | Users can vote, comment and review their own posts. |
 | BR05 | Post  and Comments Date    | The timestamp displayed for posts and comments must always show a time that is greater than or equal to the actual time when the content was published. |
@@ -297,11 +297,8 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 ## Revision history
 
-No changes have been made yet.
-
-<!-- Changes made to the first submission:
-1. Item 1
-1. ... -->
+Changes made to the first submission:
+1. BR02 -> updated the reputation calculation rules
 
 ***
 GROUP24041, 03/10/2024
