@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-<img src="uploads/537a6868a06ae6814069ee2c7c0ec8ea/UML.png" alt="UML Model">
+<img src="uploads/a4c6a4ea2b70835a744b18446b817365/UML.png" alt="UML Model">
 <figcaption style="text-align: center;">Figure 1: Class diagram.</figcaption>
 
 ### 2. Additional Business Rules
@@ -27,7 +27,7 @@
 | BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation. | <!-- TODO: Add formula -->
 | BR20 | Self-report            | A user cannot report themselves. |
 | BR21 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
-| BR22 | Title image            | The past can have just 1 title image. | 
+| BR22 | Title image            | Each news post can have at **most one image** designated as the title image. | 
 ---
 
 
