@@ -8,6 +8,7 @@
 * [EBD: Database Specification](edb)
 * EAP: Architecture Specification and Prototype
 * PA: Product and Presentation
+* [Feedback](feedback)
 
 ## Artefacts Checklist
 
