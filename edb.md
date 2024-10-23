@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-<img src="uploads/537a6868a06ae6814069ee2c7c0ec8ea/UML.png" alt="UML Model">
+<img src="uploads/99670b63e7dd748048b16b4ae4688af4/UML.png" alt="UML Model">
 <figcaption style="text-align: center;">Figure 1: Class diagram.</figcaption>
 
 ### 2. Additional Business Rules
@@ -27,7 +27,7 @@
 | BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation. | <!-- TODO: Add formula -->
 | BR20 | Self-report            | A user cannot report themselves. |
 | BR21 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
-| BR22 | Title image            | The past can have just 1 title image. | 
+| BR22 | Title image            | The post can have just 1 title image. | 
 ---
 
 
@@ -45,7 +45,7 @@
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
 | R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
-| R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
+| R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, is_omitted **NN** **DF** False,  author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, vote_type **NN** **CK** vote_type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (vote_type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (vote_type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
 | R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, comment_id -> comment, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND comment_id NN) ) ) |
@@ -104,7 +104,7 @@ Legend:
 | --------------  | ---                             |
 | **Keys**        | { id }                          |
 | **Functional Dependencies:** |                    |
-| FD0201          | { id } → {title, created_at, changed_at, content, for_followers, upvotes, downvotes, author_id}         |
+| FD0201          | { id } → {title, created_at, changed_at, content, for_followers, upvotes, downvotes, is_omitted, author_id}         |
 | **NORMAL FORM** | BCNF                            |
 
 
@@ -240,29 +240,136 @@ Legend:
  
 > Indices proposed to improve performance of the identified queries.
 
-| **Index**           | IDX01                                  |
-| ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+| **Index**           | IDX001      |
+| ---                 | ---         |
+| **Relation**        | news_post   |
+| **Attribute**       | author_id   |
+| **Type**            | B-Tree      |
+| **Cardinality**     | Medium      |
+| **Clustering**      | Yes         |
+| **Justification**   | To efficiently retrieve all news posts by a specific author and optimize profile and feed queries (such as displaying news from followed authors), a B-Tree index will be used due to its suitability for clustering. This choice is based on the low update frequency and medium cardinality of the data and the frequent use of range-based queries. |
+| `SQL code`          ||
+```sql
+CREATE INDEX idx_news_post_author_id ON news_post USING btree (author_id);
+
+CLUSTER news_post USING idx_news_post_author_id;
+```
+
+
+| **Index**           | IDX002                                  |
+| ---                 | ---                                     |
+| **Relation**        | news_post                               |
+| **Attribute**       | created_at                              |
+| **Type**            | B-Tree                                  |
+| **Cardinality**     | High                                    |
+| **Clustering**      | No                                      |
+| **Justification**   | To quickly retrieve the most recent news items, improving the performance of recent news feeds. B-Tree type will be used, because queries are ranged-based with comparation (`<`) by time. |
+| `SQL code`          ||
+
+```sql
+CREATE INDEX idx_news_post_created_at ON news_post USING btree (created_at);
+```
+
+| **Index**           | IDX003      |
+| ---                 | ---         |
+| **Relation**        | comments    |
+| **Attribute**       | news_post_id|
+| **Type**            | Hash        |
+| **Cardinality**     | Medium      |
+| **Clustering**      | No          |
+| **Justification**   | To efficiently retrieve comments associated with a specific news post, optimizing queries that filter by news_post_id. The filtering will be made by comparison (`=`), making hash indexing the most suitable choice. Clustering will not be used due to the high update frequency of comments in a given post. |
+| `SQL code`          ||
+
+```sql
+CREATE INDEX idx_comments_news_post_id ON comment USING hash (news_post_id);
+```
 
 
 #### 2.2. Full-text Search Indices 
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
 
-| **Index**           | IDX01                                  |
+| **Index**           | IDX101                                 |
 | ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
+| **Relation**        | news_post                              |
+| **Attribute**       | title, content                         |
+| **Type**            | GIN                                    |
+| **Clustering**      | No                                     |
+| **Justification**   | Enable efficient full-text search of the posts based on title and content. The index type is GIN because the indexed fields are not expected to change often and it faster then GiST. |
 | `SQL code`                                                  ||
+
+```sql
+-- Add to store computed ts_vectors.
+ALTER TABLE news_post
+ADD COLUMN tsvectors TSVECTOR;
+
+-- Function automatically update ts_vectors
+CREATE FUNCTION news_post_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+            setweight(to_tsvector('english', NEW.title), 'A') ||
+            setweight(to_tsvector('english', NEW.content), 'B')
+        );
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF (NEW.title <> OLD.title OR NEW.content <> OLD.content) THEN
+            NEW.tsvectors = (
+                setweight(to_tsvector('english', NEW.title), 'A') ||
+                setweight(to_tsvector('english', NEW.content), 'B')
+            );
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+-- Trigger before insert or update
+CREATE TRIGGER news_post_search_update
+    BEFORE INSERT OR UPDATE ON news_post
+    FOR EACH ROW
+    EXECUTE FUNCTION news_post_search_update();
+
+-- Create GIN index
+CREATE INDEX idx_news_post_search ON news_post USING GIN (tsvectors);
+```
+
+| **Index**           | IDX102                                  |
+| ---                 | ---                                     |
+| **Relation**        | comment                                 |
+| **Attribute**       | content                                 |
+| **Type**            | GIN                                     |
+| **Clustering**      | No                                      |
+| **Justification**   | Enable efficient full-text search of the post's comments based its content. The index type is GIN because the indexed fields are not expected to change often and it faster then GiST. |
+| `SQL code`                                                  ||
+
+```sql
+-- Add to store computed ts_vectors.
+ALTER TABLE comment
+ADD COLUMN tsvectors TSVECTOR;
+
+-- Function automatically update ts_vectors
+CREATE FUNCTION news_comment_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = to_tsvector('english', NEW.content);
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF (NEW.content <> OLD.content) THEN
+            NEW.tsvectors = to_tsvector('english', NEW.content);
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+-- Trigger before insert or update
+CREATE TRIGGER news_comment_search_update
+    BEFORE INSERT OR UPDATE ON comment
+    FOR EACH ROW
+    EXECUTE FUNCTION news_comment_search_update();
+
+-- Create GIN index
+CREATE INDEX idx_news_comment_search ON comment USING GIN (tsvectors);
+```
 
 
 ### 3. Triggers
@@ -295,15 +402,33 @@ EXECUTE FUNCTION update_edited_time();
 
 
 ### 4. Transactions
- 
+
 > Transactions needed to assure the integrity of the data.  
 
 | SQL Reference   | Transaction Name                    |
 | --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
+| Transaction     | TRAN01                              |
+| Description     | Unblock user and set their unblock appeal as resolved.  |
+| Justification   | If an error occurs while a user is being unblocked, a ROLLBACK would be issued. The isolation is Serializable because another transaction might update the same user or unblock_appeal records simultaneously, leading to conflicting changes. |
+| Isolation level | Serializable READ WRITE. |
 | `Complete SQL Code`                                   ||
 
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
+
+UPDATE "user"
+SET status = 'active'
+WHERE id = user_id AND status = 'blocked';
+
+UPDATE unblock_appeal
+SET is_resolved = TRUE
+WHERE id = appeal_id;
+
+END TRANSACTION;
+```
 
 ## Annex A. SQL Code
 
