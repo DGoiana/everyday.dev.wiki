@@ -379,28 +379,396 @@ CREATE INDEX idx_news_comment_search ON comment USING GIN (tsvectors);
 
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
-| **Description**  |  |
+| **Description**  |  Updates "changed_at" timestamp whenever a news_post record is modified. |
 | **SQL code** ||
 ```sql 
 -- Create the trigger function
-CREATE OR REPLACE FUNCTION update_edited_time()
+CREATE OR REPLACE FUNCTION update_changed_at()
 RETURNS TRIGGER AS $$
 BEGIN
-    -- Delete the newly inserted user
-    DELETE FROM "user" WHERE id = NEW.id;
-    
-    -- Return NULL to ensure the deletion
+    NEW.changed_at := CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_update_changed_at
+BEFORE UPDATE ON news_post
+FOR EACH ROW
+EXECUTE FUNCTION update_changed_at();
+```
+
+| **Trigger**      | TRIGGER02                              |
+| ---              | ---                                    |
+| **Description**  |  Creates a notification for the user who authored a post whenever a new vote is recorded. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION create_vote_notification()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO notification (is_viewed, created_at, notification_type, user_id, vote_id, news_post_id, comment_id)
+    VALUES (FALSE, CURRENT_TIMESTAMP, 'VoteNotification', NEW.user_id, NEW.id, NEW.news_post_id, NULL);
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_create_vote_notification
+AFTER INSERT ON vote
+FOR EACH ROW
+EXECUTE FUNCTION create_vote_notification();
+```
+
+| **Trigger**      | TRIGGER03                              |
+| ---              | ---                                    |
+| **Description**  |  Creates a notification for the user who authored a comment whenever a new vote is recorded. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION create_vote_notification_b()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO notification (is_viewed, created_at, notification_type, user_id, vote_id, news_post_id, comment_id)
+    VALUES (FALSE, CURRENT_TIMESTAMP, 'VoteNotification', NEW.user_id, NEW.id, NULL, NEW.comment_id);
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_create_vote_notification_b
+AFTER INSERT ON vote
+FOR EACH ROW
+EXECUTE FUNCTION create_vote_notification_b();
+```
+
+| **Trigger**      | TRIGGER04                              |
+| ---              | ---                                    |
+| **Description**  |  Creates a tag when a tag_proposal is marked as resolved (is_resolver = TRUE). |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION create_tag_from_proposal()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.is_resolved = TRUE THEN
+        INSERT INTO tag (name) VALUES (NEW.description);
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_create_tag_from_proposal
+AFTER UPDATE ON tag_proposal
+FOR EACH ROW
+WHEN (NEW.is_resolved = TRUE)
+EXECUTE FUNCTION create_tag_from_proposal();
+```
+
+
+| **Trigger**      | TRIGGER05                              |
+| ---              | ---                                    |
+| **Description**  |  Deletes all comments associated with a post when the post is deleted. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION delete_related_comments()
+RETURNS TRIGGER AS $$
+BEGIN
+    DELETE FROM comment WHERE news_post_id = OLD.id;
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_delete_related_comments
+AFTER DELETE ON news_post
+FOR EACH ROW
+EXECUTE FUNCTION delete_related_comments();
+```
+
+| **Trigger**      | TRIGGER06                              |
+| ---              | ---                                    |
+| **Description**  |  Anonymizes user-shared information upon account deletion. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION anonymize_user_data()
+RETURNS TRIGGER AS $$
+BEGIN
+    UPDATE news_post SET author_id = NULL WHERE author_id = OLD.id;
+    UPDATE comment SET author_id = NULL WHERE author_id = OLD.id;
+    UPDATE vote SET user_id = NULL WHERE user_id = OLD.id;
     RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
 
 -- Create the trigger
-CREATE TRIGGER trigger_update_edited_time
-AFTER INSERT ON "user"
+CREATE TRIGGER trigger_anonymize_user_data
+AFTER DELETE ON "user"
 FOR EACH ROW
-EXECUTE FUNCTION update_edited_time();
+EXECUTE FUNCTION anonymize_user_data();
 ```
 
+| **Trigger**      | TRIGGER07                              |
+| ---              | ---                                    |
+| **Description**  |  Automatically calculates and updates a user's reputation based on upvotes/downvotes on his posts. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION update_reputation_on_post_vote()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (NEW.is_upvote = TRUE) THEN
+        UPDATE "user" SET reputation = reputation + 10 WHERE id = NEW.user_id;
+    ELSIF (NEW.is_upvote = FALSE) THEN
+        UPDATE "user" SET reputation = reputation - 10 WHERE id = NEW.user_id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_reputation_post_vote
+AFTER INSERT ON vote
+FOR EACH ROW
+WHEN (NEW.vote_type = 'PostVote')
+EXECUTE FUNCTION update_reputation_on_post_vote();
+```
+
+| **Trigger**      | TRIGGER08                              |
+| ---              | ---                                    |
+| **Description**  |  Automatically calculates and updates a user's reputation based on upvotes/downvotes on his comments. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION update_reputation_on_comment_vote()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (NEW.is_upvote = TRUE) THEN
+        UPDATE "user" SET reputation = reputation + 50 WHERE id = NEW.user_id;
+    ELSIF (NEW.is_upvote = FALSE) THEN
+        UPDATE "user" SET reputation = reputation - 50 WHERE id = NEW.user_id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_reputation_comment_vote
+AFTER INSERT ON vote
+FOR EACH ROW
+WHEN (NEW.vote_type = 'CommentVote')
+EXECUTE FUNCTION update_reputation_on_comment_vote();
+```
+
+
+| **Trigger**      | TRIGGER09                              |
+| ---              | ---                                    |
+| **Description**  |  Automatically calculates and updates a user's reputation when a post is removed or omitted. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION update_reputation_on_post_removal()
+RETURNS TRIGGER AS $$
+BEGIN
+    UPDATE "user" SET reputation = reputation - 100 WHERE id = OLD.author_id;
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_reputation_post_removal
+AFTER DELETE ON news_post
+FOR EACH ROW
+EXECUTE FUNCTION update_reputation_on_post_removal();
+```
+
+| **Trigger**      | TRIGGER10                              |
+| ---              | ---                                    |
+| **Description**  |  Ensures that a user's reputation is only calculated if they have at least 10 votes. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION enforce_reputation_requirements()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT COUNT(*) FROM vote WHERE user_id = NEW.user_id) < 10 THEN
+        UPDATE "user" SET reputation = 0 WHERE id = NEW.user_id;
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_enforce_reputation_requirements
+AFTER INSERT OR DELETE ON vote
+FOR EACH ROW
+EXECUTE FUNCTION enforce_reputation_requirements();
+```
+
+| **Trigger**      | TRIGGER11                              |
+| ---              | ---                                    |
+| **Description**  |  Prevents users from creating more than 10 posts per day. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION limit_daily_posts()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT COUNT(*) FROM news_post WHERE author_id = NEW.author_id AND day(created_at::date) = day(CURRENT_DATE) AND month(created_at::date) = month(CURRENT_DATE) AND year(created_at::date) = year(CURRENT_DATE)) >= 10  THEN
+        RAISE EXCEPTION 'User cannot create more than 10 posts per day.';
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_limit_daily_posts
+BEFORE INSERT ON news_post
+FOR EACH ROW
+EXECUTE FUNCTION limit_daily_posts();
+```
+
+| **Trigger**      | TRIGGER12                              |
+| ---              | ---                                    |
+| **Description**  |  Allows a user to like or dislike a post only once. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION enforce_unique_vote()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM vote WHERE user_id = NEW.user_id AND news_post_id = NEW.news_post_id) THEN
+        RAISE EXCEPTION 'User can only like or dislike a post once.';
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_enforce_unique_vote
+BEFORE INSERT ON vote
+FOR EACH ROW
+EXECUTE FUNCTION enforce_unique_vote();
+```
+
+| **Trigger**      | TRIGGER13                              |
+| ---              | ---                                    |
+| **Description**  |  Omit posts from the news feed after receiving 10 reports. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION omit_post_after_reports()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT COUNT(*) FROM report WHERE news_post_id = NEW.news_post_id) >= 10 THEN
+        UPDATE news_post SET is_omitted = TRUE WHERE id = NEW.news_post_id;
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_omit_post_after_reports
+AFTER INSERT ON report
+FOR EACH ROW
+EXECUTE FUNCTION omit_post_after_reports();
+```
+
+| **Trigger**      | TRIGGER14                              |
+| ---              | ---                                    |
+| **Description**  |  Ensures users are at least 13 years old upon registration. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION check_user_age()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (YEAR(CURRENT_DATE) - YEAR(NEW.birthDate) < 13) THEN
+        RAISE EXCEPTION 'User must be at least 13 years old.';
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_check_user_age
+BEFORE INSERT ON "user"
+FOR EACH ROW
+EXECUTE FUNCTION check_user_age();
+```
+
+| **Trigger**      | TRIGGER15                              |
+| ---              | ---                                    |
+| **Description**  |  Prevents users from posting identical posts. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION prevent_duplicate_posts()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM news_post WHERE title = NEW.title AND content = NEW.content AND author_id = NEW.author_id) THEN
+        RAISE EXCEPTION 'Duplicate posts are not allowed.';
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_prevent_duplicate_posts
+BEFORE INSERT ON news_post
+FOR EACH ROW
+EXECUTE FUNCTION prevent_duplicate_posts();
+```
+
+| **Trigger**      | TRIGGER16                              |
+| ---              | ---                                    |
+| **Description**  |  Limits users to only making 3 reports per day. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION limit_daily_reports()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT COUNT(*) FROM report WHERE reporter_id = NEW.reporter_id AND day(created_at::date) = day(CURRENT_DATE) AND month(created_at::date) = month(CURRENT_DATE) AND year(created_at::date) = year(CURRENT_DATE)) >= 3 THEN
+        RAISE EXCEPTION 'User cannot make more than 3 reports per day.';
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_limit_daily_reports
+BEFORE INSERT ON report
+FOR EACH ROW
+EXECUTE FUNCTION limit_daily_reports();
+```
+
+| **Trigger**      | TRIGGER17                              |
+| ---              | ---                                    |
+| **Description**  |  Prevents users from reporting the same post multiple times. |
+| **SQL code** ||
+```sql 
+-- Create the trigger function
+CREATE OR REPLACE FUNCTION enforce_unique_report_per_item()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM report WHERE reporter_id = NEW.reporter_id AND 
+               news_post_id = NEW.news_post_id) THEN
+        RAISE EXCEPTION 'User cannot report the same post more than once.';
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create the trigger
+CREATE TRIGGER trigger_enforce_unique_report_per_item
+BEFORE INSERT ON report
+FOR EACH ROW
+EXECUTE FUNCTION enforce_unique_report_per_item();
+```
 
 ### 4. Transactions
 
