@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-<img src="uploads/5ab6ea987791fb80043bb0db9092943f/UML.png" alt="UML Model">
+<img src="uploads/5ffc517983998ac17f6249f65230caad/UML.png" alt="UML Model">
 <figcaption style="text-align: center;">Figure 1: Class diagram.</figcaption>
 
 ### 2. Additional Business Rules
@@ -24,7 +24,7 @@
 | BR16 | Private Posts          | Private posts can only be seen by users that follow its author. |
 | BR17 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
 | BR18 | Notification limit     | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
-| BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation. | <!-- TODO: Add formula -->
+| BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <br> * (:999] - "noobie" <br> * [1000:1999] - "code monkey" <br> * [2000:2999] - "spaghetti code chef" <br> * [3000:3999] - "rock star" <br> * [4000:4999] - "10x developer" <br> * [5000:) - "404 error evader" |
 | BR20 | Self-report            | A user cannot report themselves. |
 | BR21 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
 | BR22 | Title image            | Each news post can have at **most one image** designated as the title image. | 
@@ -45,7 +45,7 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_path, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_id -> image, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
 | R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, is_omitted **NN** **DF** False,  author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, vote_type **NN** **CK** vote_type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (vote_type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (vote_type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
@@ -77,7 +77,7 @@ Legend:
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
+| Today	      | TIMESTAMP DEFAULT CURRENT_TIMESTAMP |
 | Ranking     | ENUM ('noobie', 'code monkey', 'spaghetti code chef', 'rock star', '10x developer', '404 error evader') |
 | UserStatus  | ENUM ('active', 'blocked', 'pending') |
 | VoteType    | ENUM ('PostVote', 'CommentVote') |
@@ -95,9 +95,9 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }, { email }, {username}  |
 | **Functional Dependencies:** |                   |
-| FD0101          | { id } → {username, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}                |
-| FD0102          | { email } → {id, username, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}    |
-| FD0103          | { username } -> {id, public_name, password, image_path, email, created_at, rank, status, reputation, is_admin}                |
+| FD0101          | { id } → {username, public_name, password, image_id, email, created_at, rank, status, reputation, is_admin}                |
+| FD0102          | { email } → {id, username, public_name, password, image_id, email, created_at, rank, status, reputation, is_admin}    |
+| FD0103          | { username } -> {id, public_name, password, image_id, email, created_at, rank, status, reputation, is_admin}                |
 | **NORMAL FORM** | BCNF                           |
 
 
