@@ -24,7 +24,7 @@
 | BR16 | Private Posts          | Private posts can only be seen by users that follow its author. |
 | BR17 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
 | BR18 | Notification limit     | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
-| BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <br> * (:999] - "noobie" <br> * [1000:1999] - "code monkey" <br> * [2000:2999] - "spaghetti code chef" <br> * [3000:3999] - "rock star" <br> * [4000:4999] - "10x developer" <br> * [5000:) - "404 error evader" |
+| BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li>(:999] - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li>[5000:) - "404 error evader"</li></ul></div>|
 | BR20 | Self-report            | A user cannot report themselves. |
 | BR21 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
 | BR22 | Title image            | Each news post can have at **most one image** designated as the title image. | 
@@ -45,7 +45,7 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, image_id -> image, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
 | R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, is_omitted **NN** **DF** False,  author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, vote_type **NN** **CK** vote_type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (vote_type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (vote_type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
@@ -58,7 +58,7 @@
 | R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id != followed_id ) |
 | R12 | user_tag_subscribes( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
 | R13 | bookmarks( <ins>user_id</ins> -> user, <ins>news_post_id</ins> -> news_post ) |
-| R14 | image(<ins>id</ins>, path **NN**, is_title_image **NN** **DF** False, news_post_id -> news_post) |
+| R14 | image(<ins>id</ins>, path **NN**, type **NN** **CK** image_type in ImageType, news_post_id -> news_post, user_id -> user, <br> **CK** ( (image_type = 'Profile' AND user_id **NN**) <br> OR (image_type = 'PostTitle' AND news_post_id **NN**) <br> OR (image_type = 'PostContent' AND news_post_id **NN**) ) ) |
 
 <figcaption style="text-align: center;">Table 1: Relational Schema.</figcaption>
 
@@ -83,6 +83,7 @@ Legend:
 | VoteType    | ENUM ('PostVote', 'CommentVote') |
 | NotificationType | ENUM ('PostNotification', 'VoteNotification', 'FollowNotification', 'CommentNotification') |
 | ReportType  | ENUM ('PostReport', 'UserReport', 'CommentReport') |
+| ImageType   | ENUM ('Profile', 'PostTitle', 'PostContent') |
 
 <figcaption style="text-align: center;">Table 2: Domains.</figcaption>
 
@@ -95,9 +96,9 @@ Legend:
 | --------------  | ---                            |
 | **Keys**        | { id }, { email }, {username}  |
 | **Functional Dependencies:** |                   |
-| FD0101          | { id } → {username, public_name, password, image_id, email, created_at, rank, status, reputation, is_admin}                |
-| FD0102          | { email } → {id, username, public_name, password, image_id, email, created_at, rank, status, reputation, is_admin}    |
-| FD0103          | { username } -> {id, public_name, password, image_id, email, created_at, rank, status, reputation, is_admin}                |
+| FD0101          | { id } → {username, public_name, password, email, created_at, rank, status, reputation, is_admin}                |
+| FD0102          | { email } → {id, username, public_name, password, email, created_at, rank, status, reputation, is_admin}    |
+| FD0103          | { username } -> {id, public_name, password, email, created_at, rank, status, reputation, is_admin}                |
 | **NORMAL FORM** | BCNF                           |
 
 
@@ -122,6 +123,10 @@ Legend:
 | **Keys**        | { id }                          |
 | **Functional Dependencies:** |                    |
 | FD0401          | { id } → {created_at, vote_type, user_id, is_upvote, news_post_id, comment_id}             |
+<!-- TOOD:
+| FD0402          | { user_id, news_post_id } → {id, created_at, vote_type, is_upvote, comment_id}             |
+| FD0403          | { user_id, comment_id } → {id, created_at, vote_type, is_upvote, news_post_id}             | -->
+
 | **NORMAL FORM** | BCNF                            |
 
 
@@ -198,7 +203,7 @@ Legend:
 | --------------  | ---                             |
 | **Keys**        | { id }                          |
 | **Functional Dependencies:** |                    |
-| FD01401         | { id } -> {path, is_title_image, news_post_id}  |
+| FD01401         | { id } -> {path, image_type, news_post_id, user_id}  |
 | **NORMAL FORM** | BCNF                            |
 
 <!-- > If necessary, description of the changes necessary to convert the schema to BCNF.  
