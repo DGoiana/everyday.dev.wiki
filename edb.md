@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-<img src="uploads/5ffc517983998ac17f6249f65230caad/UML.png" alt="UML Model">
+<img src="" alt="UML Model">
 <figcaption style="text-align: center;">Figure 1: Class diagram.</figcaption>
 
 ### 2. Additional Business Rules
@@ -20,14 +20,14 @@
 
 | Identifier | Name | Description |
 | ---------- | ---- | ----------- |
-| BR15 | Self-follow            | A user cannot follow themselves. |
-| BR16 | Private Posts          | Private posts can only be seen by users that follow its author. |
-| BR17 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
-| BR18 | Notification limit     | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
-| BR19 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li>(:999] - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li>[5000:) - "404 error evader"</li></ul></div>|
-| BR20 | Self-report            | A user cannot report themselves. |
-| BR21 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
-| BR22 | Title image            | Each news post can have at **most one image** designated as the title image. | 
+| BR14 | Self-follow            | A user cannot follow themselves. |
+| BR15 | Private Posts          | Private posts can only be seen by users that follow its author. |
+| BR16 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
+| BR17 | Notification limit     | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
+| BR18 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li>(:999] - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li>[5000:) - "404 error evader"</li></ul></div>|
+| BR19 | Self-report            | A user cannot report themselves. |
+| BR20 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
+| BR21 | Title image            | Each news post can have at **most one image** designated as the title image. | 
 
 ---
 
@@ -45,7 +45,7 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **DF** 'active '**CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
 | R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, is_omitted **NN** **DF** False,  author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, vote_type **NN** **CK** vote_type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (vote_type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (vote_type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
@@ -79,7 +79,7 @@ Legend:
 | ----------- | ------------------------------ |
 | Today	      | TIMESTAMP DEFAULT CURRENT_TIMESTAMP |
 | Ranking     | ENUM ('noobie', 'code monkey', 'spaghetti code chef', 'rock star', '10x developer', '404 error evader') |
-| UserStatus  | ENUM ('active', 'blocked', 'pending') |
+| UserStatus  | ENUM ('active', 'blocked', 'pending', 'deleted') |
 | VoteType    | ENUM ('PostVote', 'CommentVote') |
 | NotificationType | ENUM ('PostNotification', 'VoteNotification', 'FollowNotification', 'CommentNotification') |
 | ReportType  | ENUM ('PostReport', 'UserReport', 'CommentReport') |
@@ -123,10 +123,6 @@ Legend:
 | **Keys**        | { id }                          |
 | **Functional Dependencies:** |                    |
 | FD0401          | { id } → {created_at, vote_type, user_id, is_upvote, news_post_id, comment_id}             |
-<!-- TOOD:
-| FD0402          | { user_id, news_post_id } → {id, created_at, vote_type, is_upvote, comment_id}             |
-| FD0403          | { user_id, comment_id } → {id, created_at, vote_type, is_upvote, news_post_id}             | -->
-
 | **NORMAL FORM** | BCNF                            |
 
 
@@ -233,8 +229,8 @@ Legend:
 | R06               | report                | 1k    | 10/day    |
 | R07               | tag                   | 10    | 1/month   |
 | R08               | news_post_tag         | 10k   | 200/day   |
-| R09               | tag_proposal          | 10    | 10/month  |
-| R10               | unblock_appeal        | 10    | 10/day    |
+| R09               | tag_proposal          | 100   | 10/month  |
+| R10               | unblock_appeal        | 100   | 10/month  |
 | R11               | follows               | 10k   | 100/day   |
 | R12               | user_tag_subscribes   | 10k   | 100/day   |
 | R13               | bookmarks             | 10k   | 100/day   |
@@ -382,12 +378,12 @@ CREATE INDEX idx_news_comment_search ON comment USING GIN (tsvectors);
  
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
+
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
 | **Description**  |  Updates "changed_at" timestamp whenever a news_post record is modified. |
 | **SQL code** ||
 ```sql 
--- Create the trigger function
 CREATE OR REPLACE FUNCTION update_changed_at()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -396,129 +392,49 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Create the trigger
 CREATE TRIGGER trigger_update_changed_at
-BEFORE UPDATE ON news_post
+AFTER UPDATE ON news_post
 FOR EACH ROW
 EXECUTE FUNCTION update_changed_at();
 ```
 
+
 | **Trigger**      | TRIGGER02                              |
-| ---              | ---                                    |
-| **Description**  |  Creates a notification for the user who authored a post whenever a new vote is recorded. |
-| **SQL code** ||
-```sql 
--- Create the trigger function
-CREATE OR REPLACE FUNCTION create_vote_notification()
-RETURNS TRIGGER AS $$
-BEGIN
-    INSERT INTO notification (is_viewed, created_at, notification_type, user_id, vote_id, news_post_id, comment_id)
-    VALUES (FALSE, CURRENT_TIMESTAMP, 'VoteNotification', NEW.user_id, NEW.id, NEW.news_post_id, NULL);
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
--- Create the trigger
-CREATE TRIGGER trigger_create_vote_notification
-AFTER INSERT ON vote
-FOR EACH ROW
-EXECUTE FUNCTION create_vote_notification();
-```
-
-| **Trigger**      | TRIGGER03                              |
-| ---              | ---                                    |
-| **Description**  |  Creates a notification for the user who authored a comment whenever a new vote is recorded. |
-| **SQL code** ||
-```sql 
--- Create the trigger function
-CREATE OR REPLACE FUNCTION create_vote_notification_b()
-RETURNS TRIGGER AS $$
-BEGIN
-    INSERT INTO notification (is_viewed, created_at, notification_type, user_id, vote_id, news_post_id, comment_id)
-    VALUES (FALSE, CURRENT_TIMESTAMP, 'VoteNotification', NEW.user_id, NEW.id, NULL, NEW.comment_id);
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
--- Create the trigger
-CREATE TRIGGER trigger_create_vote_notification_b
-AFTER INSERT ON vote
-FOR EACH ROW
-EXECUTE FUNCTION create_vote_notification_b();
-```
-
-| **Trigger**      | TRIGGER04                              |
-| ---              | ---                                    |
-| **Description**  |  Creates a tag when a tag_proposal is marked as resolved (is_resolver = TRUE). |
-| **SQL code** ||
-```sql 
--- Create the trigger function
-CREATE OR REPLACE FUNCTION create_tag_from_proposal()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF NEW.is_resolved = TRUE THEN
-        INSERT INTO tag (name) VALUES (NEW.description);
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
--- Create the trigger
-CREATE TRIGGER trigger_create_tag_from_proposal
-AFTER UPDATE ON tag_proposal
-FOR EACH ROW
-WHEN (NEW.is_resolved = TRUE)
-EXECUTE FUNCTION create_tag_from_proposal();
-```
-
-
-| **Trigger**      | TRIGGER05                              |
-| ---              | ---                                    |
-| **Description**  |  Deletes all comments associated with a post when the post is deleted. |
-| **SQL code** ||
-```sql 
--- Create the trigger function
-CREATE OR REPLACE FUNCTION delete_related_comments()
-RETURNS TRIGGER AS $$
-BEGIN
-    DELETE FROM comment WHERE news_post_id = OLD.id;
-    RETURN OLD;
-END;
-$$ LANGUAGE plpgsql;
-
--- Create the trigger
-CREATE TRIGGER trigger_delete_related_comments
-AFTER DELETE ON news_post
-FOR EACH ROW
-EXECUTE FUNCTION delete_related_comments();
-```
-
-| **Trigger**      | TRIGGER06                              |
 | ---              | ---                                    |
 | **Description**  |  Anonymizes user-shared information upon account deletion. |
 | **SQL code** ||
 ```sql 
--- Create the trigger function
 CREATE OR REPLACE FUNCTION anonymize_user_data()
 RETURNS TRIGGER AS $$
 BEGIN
-    UPDATE news_post SET author_id = NULL WHERE author_id = OLD.id;
-    UPDATE comment SET author_id = NULL WHERE author_id = OLD.id;
-    UPDATE vote SET user_id = NULL WHERE user_id = OLD.id;
+    UPDATE "user"
+    SET username = 'deleted_user_' || OLD.id,
+        public_name = 'Anonymous',
+        email = 'deleted_' || OLD.id || '@example.com',
+        password = '',
+        status = 'deleted'
+    WHERE id = OLD.id;
+    
+    DELETE FROM bookmarks WHERE user_id = OLD.id;
+    DELETE FROM user_tag_subscribes WHERE user_id = OLD.id;
+    DELETE FROM notification WHERE user_id = OLD.id;
+    DELETE FROM follows WHERE follower_id = OLD.id;
+
     RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
 
--- Create the trigger
 CREATE TRIGGER trigger_anonymize_user_data
-AFTER DELETE ON "user"
+INSTEAD OF DELETE ON "user"
 FOR EACH ROW
 EXECUTE FUNCTION anonymize_user_data();
 ```
 
-| **Trigger**      | TRIGGER07                              |
+<!-- TODO: WAIT -->
+<!-- 
+| **Trigger**      | TRIGGER03                              |
 | ---              | ---                                    |
-| **Description**  |  Automatically calculates and updates a user's reputation based on upvotes/downvotes on his posts. |
+| **Description**  |  Automatically calculates and updates a user's reputation based on upvotes/downvotes on their posts. |
 | **SQL code** ||
 ```sql 
 -- Create the trigger function
@@ -567,14 +483,13 @@ FOR EACH ROW
 WHEN (NEW.vote_type = 'CommentVote')
 EXECUTE FUNCTION update_reputation_on_comment_vote();
 ```
+ -->
 
-
-| **Trigger**      | TRIGGER09                              |
+| **Trigger**      | TRIGGER03                              |
 | ---              | ---                                    |
-| **Description**  |  Automatically calculates and updates a user's reputation when a post is removed or omitted. |
+| **Description**  |  Automatically calculates and updates a user's reputation when a post is omitted. |
 | **SQL code** ||
 ```sql 
--- Create the trigger function
 CREATE OR REPLACE FUNCTION update_reputation_on_post_removal()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -583,60 +498,36 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Create the trigger
 CREATE TRIGGER trigger_reputation_post_removal
-AFTER DELETE ON news_post
+AFTER UPDATE ON news_post
 FOR EACH ROW
+WHEN (NEW.is_omitted = TRUE)
 EXECUTE FUNCTION update_reputation_on_post_removal();
 ```
 
-| **Trigger**      | TRIGGER10                              |
-| ---              | ---                                    |
-| **Description**  |  Ensures that a user's reputation is only calculated if they have at least 10 votes. |
-| **SQL code** ||
-```sql 
--- Create the trigger function
-CREATE OR REPLACE FUNCTION enforce_reputation_requirements()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF (SELECT COUNT(*) FROM vote WHERE user_id = NEW.user_id) < 10 THEN
-        UPDATE "user" SET reputation = 0 WHERE id = NEW.user_id;
-    END IF;
-    RETURN NULL;
-END;
-$$ LANGUAGE plpgsql;
 
--- Create the trigger
-CREATE TRIGGER trigger_enforce_reputation_requirements
-AFTER INSERT OR DELETE ON vote
-FOR EACH ROW
-EXECUTE FUNCTION enforce_reputation_requirements();
-```
-
-| **Trigger**      | TRIGGER11                              |
+| **Trigger**      | TRIGGER04                              |
 | ---              | ---                                    |
 | **Description**  |  Prevents users from creating more than 10 posts per day. |
 | **SQL code** ||
 ```sql 
--- Create the trigger function
 CREATE OR REPLACE FUNCTION limit_daily_posts()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF (SELECT COUNT(*) FROM news_post WHERE author_id = NEW.author_id AND day(created_at::date) = day(CURRENT_DATE) AND month(created_at::date) = month(CURRENT_DATE) AND year(created_at::date) = year(CURRENT_DATE)) >= 10  THEN
+    IF (SELECT COUNT(*) FROM news_post WHERE author_id = NEW.author_id AND created_at::DATE = CURRENT_DATE) >= 10  THEN
         RAISE EXCEPTION 'User cannot create more than 10 posts per day.';
     END IF;
-    RETURN NULL;
+    RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
--- Create the trigger
 CREATE TRIGGER trigger_limit_daily_posts
 BEFORE INSERT ON news_post
 FOR EACH ROW
 EXECUTE FUNCTION limit_daily_posts();
 ```
 
-| **Trigger**      | TRIGGER12                              |
+<!-- | **Trigger**      | TRIGGER12                              |
 | ---              | ---                                    |
 | **Description**  |  Allows a user to like or dislike a post only once. |
 | **SQL code** ||
@@ -659,6 +550,7 @@ FOR EACH ROW
 EXECUTE FUNCTION enforce_unique_vote();
 ```
 
+<!-- TODO: ALLOW USER TO LIKE OR DISLIKE A POST ONCE --> 
 | **Trigger**      | TRIGGER13                              |
 | ---              | ---                                    |
 | **Description**  |  Omit posts from the news feed after receiving 10 reports. |
@@ -680,29 +572,6 @@ CREATE TRIGGER trigger_omit_post_after_reports
 AFTER INSERT ON report
 FOR EACH ROW
 EXECUTE FUNCTION omit_post_after_reports();
-```
-
-| **Trigger**      | TRIGGER14                              |
-| ---              | ---                                    |
-| **Description**  |  Ensures users are at least 13 years old upon registration. |
-| **SQL code** ||
-```sql 
--- Create the trigger function
-CREATE OR REPLACE FUNCTION check_user_age()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF (YEAR(CURRENT_DATE) - YEAR(NEW.birthDate) < 13) THEN
-        RAISE EXCEPTION 'User must be at least 13 years old.';
-    END IF;
-    RETURN NULL;
-END;
-$$ LANGUAGE plpgsql;
-
--- Create the trigger
-CREATE TRIGGER trigger_check_user_age
-BEFORE INSERT ON "user"
-FOR EACH ROW
-EXECUTE FUNCTION check_user_age();
 ```
 
 | **Trigger**      | TRIGGER15                              |
@@ -751,7 +620,7 @@ FOR EACH ROW
 EXECUTE FUNCTION limit_daily_reports();
 ```
 
-| **Trigger**      | TRIGGER17                              |
+<!-- | **Trigger**      | TRIGGER17                              |
 | ---              | ---                                    |
 | **Description**  |  Prevents users from reporting the same post multiple times. |
 | **SQL code** ||
@@ -773,7 +642,7 @@ CREATE TRIGGER trigger_enforce_unique_report_per_item
 BEFORE INSERT ON report
 FOR EACH ROW
 EXECUTE FUNCTION enforce_unique_report_per_item();
-```
+``` -->
 
 ### 4. Transactions
 

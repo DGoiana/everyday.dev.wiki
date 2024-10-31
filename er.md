@@ -209,14 +209,13 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | BR04 | Own Posts                  | Users can vote, comment and review their own posts. |
 | BR05 | Post  and Comments Date    | The timestamp displayed for posts and comments must always show a time that is greater than or equal to the actual time when the content was published. |
 | BR06 | Unique Username            | Each user must have a unique username across the platform to avoid identity confusion. | 
-| BR07 | Reputation Requirements    | A user has to have at least 10 votes for their reputation to be calculated and displayed. | 
-| BR08 | Posts Limit                | Each user cannot make more than 10 posts per day. | 
-| BR09 | Likes per Post             | A given user can only like or dislike a post once. | 
+| BR07 | Posts Limit                | Each user cannot make more than 10 posts per day. | 
+| BR08 | Likes per Post             | A given user can only like or dislike a post once. | 
+| BR09 | Unique Report per Item     | Users cannot report a post or comment more than once. |
 | BR10 | Omit Posts                 | After a post gets 10 reports, the post is omitted from the top news feed and user's feed. | 
 | BR11 | Minimum Age                | To use the platform, Users must be at least 13 years old. | 
 | BR12 | Unique News Items          | Users cannot have two identical posts on the platform at the same time. |
 | BR13 | Reports per day            | Users can only make 3 reports per day. |
-| BR14 | Unique Report per Item     | Users cannot report a post or comment more than once. |
 
 <figcaption style="text-align: center;">Table 9: Business Rules.</figcaption>
 
