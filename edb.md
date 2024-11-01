@@ -387,7 +387,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_update_changed_at
-AFTER UPDATE ON news_post
+BEFORE UPDATE ON news_post
 FOR EACH ROW
 EXECUTE FUNCTION update_changed_at();
 ```
@@ -525,15 +525,17 @@ BEGIN
 
     IF NEW.news_post_id IS NOT NULL THEN 
         SELECT author_id INTO author_id FROM news_post WHERE id = NEW.news_post_id;
-        
-        INSERT INTO notification (notification_type, user_id, comment_id)
-        VALUES ('CommentNotification', author_id, NEW.id);
+        IF author_id <> NEW.user_id THEN
+            INSERT INTO notification (notification_type, user_id, vote_id) 
+            VALUES ('VoteNotification', author_id, NEW.id);
+        END IF;
     
     ELSEIF NEW.parent_comment_id IS NOT NULL THEN
         SELECT author_id INTO author_id FROM comment WHERE id = NEW.parent_comment_id;
-        
-        INSERT INTO notification (notification_type, user_id, comment_id)
-        VALUES ('CommentNotification', author_id, NEW.id);
+        IF author_id <> NEW.user_id THEN
+            INSERT INTO notification (notification_type, user_id, vote_id) 
+            VALUES ('VoteNotification', author_id, NEW.id);
+        END IF;
     END IF;
 
     RETURN NEW;
@@ -742,14 +744,14 @@ EXECUTE FUNCTION adjust_reputation_on_successful_report();
 CREATE OR REPLACE FUNCTION adjust_post_votes()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF TG_OP = 'INSERT' THEN
+    IF TG_OP = 'INSERT' AND NEW.vote_type = 'PostVote' THEN
         IF NEW.is_upvote THEN
             UPDATE news_post SET upvotes = upvotes + 1 WHERE id = NEW.news_post_id;
         ELSE
             UPDATE news_post SET downvotes = downvotes + 1 WHERE id = NEW.news_post_id;
         END IF;
     
-    ELSIF TG_OP = 'DELETE' THEN
+    ELSIF TG_OP = 'DELETE' AND OLD.vote_type = 'PostVote' THEN
         IF OLD.is_upvote THEN
             UPDATE news_post SET upvotes = upvotes - 1 WHERE id = OLD.news_post_id;
         ELSE
