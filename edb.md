@@ -23,7 +23,7 @@
 | BR14 | Self-follow            | A user cannot follow themselves. |
 | BR15 | Private Posts          | Private posts can only be seen by users that follow its author. |
 | BR16 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
-| BR17 | Notification limit     | If a notification of vote/follow has been created, a new equal one can only be created after 24 hours. |
+| BR17 | Notification limit     | A user will only be notified once about a follow or a vote on their post or comment from each specific user. |
 | BR18 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li>(:999] - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li>[5000:) - "404 error evader"</li></ul></div>|
 | BR19 | Self-report            | A user cannot report themselves. |
 | BR20 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
@@ -379,7 +379,9 @@ CREATE INDEX idx_news_comment_search ON comment USING GIN (tsvectors);
 CREATE OR REPLACE FUNCTION update_changed_at()
 RETURNS TRIGGER AS $$
 BEGIN
-    NEW.changed_at := CURRENT_TIMESTAMP;
+    IF NEW.content <> OLD.content OR NEW.title <> OLD.title THEN
+        NEW.changed_at := CURRENT_TIMESTAMP;
+    END IF;
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
@@ -392,7 +394,7 @@ EXECUTE FUNCTION update_changed_at();
 
 | **Trigger**      | TRIGGER02                              |
 | ---              | ---                                    |
-| **Description**  |  Updates ranking based on reputation |
+| **Description**  |  Updates ranking based on reputation. |
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION update_user_ranking()
@@ -452,7 +454,7 @@ CREATE OR REPLACE FUNCTION omit_post_after_reports()
 RETURNS TRIGGER AS $$
 BEGIN
     IF (SELECT COUNT(*) FROM report WHERE news_post_id = NEW.news_post_id) >= 10 THEN
-        UPDATE news_post SET is_omitted = TRUE WHERE id = NEW.news_post_id;
+        UPDATE news_post SET is_omitted = TRUE WHERE id = NEW.news_post_id AND is_omitted = FALSE;
     END IF;
     RETURN NEW;
 END;
@@ -466,7 +468,7 @@ EXECUTE FUNCTION omit_post_after_reports();
 
 | **Trigger**      | TRIGGER05                              |
 | ---              | ---                                    |
-| **Description**  |  Limits users to only making 3 reports per day. |
+| **Description**  |  Limits users to making no more than 3 reports per day. |
 | **SQL code** ||
 ```sql 
 CREATE OR REPLACE FUNCTION limit_daily_reports()
@@ -513,25 +515,27 @@ EXECUTE FUNCTION prevent_post_deletion_with_references();
 
 | **Trigger**      | TRIGGER07                              |
 | ---              | ---                                    |
-| **Description**  | Notifies the author of a post or comment when a user has commented. |
+| **Description**  | Notifies the author of a post when a comment is made on their post. <br> Notifies the author of a comment when a reply is made to their comment. |
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION notify_on_comment() RETURN TRIGGER AS $$
 DECLARE 
-    post_author_id INTEGER;
-    comment_author_id INTEGER;
+    author_id INTEGER;
 BEGIN
+
     IF NEW.news_post_id IS NOT NULL THEN 
-        SELECT author_id INTO post_author_id FROM news_post WHERE id = NEW.news_post_id;
+        SELECT author_id INTO author_id FROM news_post WHERE id = NEW.news_post_id;
         
-        INSERT INTO notification (notification_type, user_id, news_post_id, comment_id)
-        VALUES ('CommentNotification', post_author_id, NEW.news_post_id, NULL);
+        INSERT INTO notification (notification_type, user_id, comment_id)
+        VALUES ('CommentNotification', author_id, NEW.id);
+    
     ELSEIF NEW.parent_comment_id IS NOT NULL THEN
-        SELECT comment_author_id INTO post_author_id FROM news_post WHERE id = NEW.parent_comment_id;
+        SELECT author_id INTO author_id FROM comment WHERE id = NEW.parent_comment_id;
         
-        INSERT INTO notification (notification_type, user_id, news_post_id, comment_id)
-        VALUES ('CommentNotification', comment_author_id,NULL, NEW.parent_comment_id);
+        INSERT INTO notification (notification_type, user_id, comment_id)
+        VALUES ('CommentNotification', author_id, NEW.id);
     END IF;
+
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
@@ -544,19 +548,17 @@ EXECUTE FUNCTION notify_on_comment();
 
 | **Trigger**      | TRIGGER08                              |
 | ---              | ---                                    |
-| **Description**  | Notifies the user's followers that he has made a post. |
+| **Description**  | Notifies all followers of a user when that user makes a new post. |
 | **SQL code** ||
 ```sql
-CREATE OR REPLACE FUNCTION notify_on_new_post() RETURNS TRIGGER AS $$
-DECLARE
-    follower_id INTEGER;
+CREATE OR REPLACE FUNCTION notify_on_new_post()
+RETURNS TRIGGER AS $$
 BEGIN
-    FOR follower_id IN
-        SELECT follower_id FROM follows WHERE followed_id = NEW.author_id
-    LOOP
-        INSERT INTO notification (notification_type, user_id, news_post_id) 
-        VALUES ('PostNotification', follower_id, NEW.id);
-    END LOOP;
+    -- Insert a notification for each follower of the post author
+    INSERT INTO notification (notification_type, user_id, news_post_id)
+    SELECT 'PostNotification', follower_id, NEW.id
+    FROM follows
+    WHERE followed_id = NEW.author_id;
 
     RETURN NEW;
 END;
@@ -595,20 +597,20 @@ EXECUTE FUNCTION notify_on_follow();
 ```sql
 CREATE OR REPLACE FUNCTION notify_on_vote() RETURNS TRIGGER AS $$
 DECLARE
-    post_author_id INTEGER;
-    comment_author_id INTEGER;
+    author_id INTEGER;
 BEGIN
-    IF NEW.vote_type = 'PostVote' AND NEW.news_post_id IS NOT NULL THEN
-        SELECT author_id INTO post_author_id FROM news_post WHERE id = NEW.news_post_id;
-        
-        INSERT INTO notification (notification_type, user_id, vote_id) 
-        VALUES ('VoteNotification', post_author_id, NEW.id);
 
-    ELSIF NEW.vote_type = 'CommentVote' AND NEW.comment_id IS NOT NULL THEN
-        SELECT author_id INTO comment_author_id FROM comment WHERE id = NEW.comment_id;
+    IF NEW.vote_type = 'PostVote' THEN
+        SELECT author_id INTO author_id FROM news_post WHERE id = NEW.news_post_id;
         
         INSERT INTO notification (notification_type, user_id, vote_id) 
-        VALUES ('VoteNotification', comment_author_id, NEW.id);
+        VALUES ('VoteNotification', author_id, NEW.id);
+
+    ELSIF NEW.vote_type = 'CommentVote' THEN
+        SELECT author_id INTO author_id FROM comment WHERE id = NEW.comment_id;
+        
+        INSERT INTO notification (notification_type, user_id, vote_id) 
+        VALUES ('VoteNotification', author_id, NEW.id);
     END IF;
 
     RETURN NEW;
@@ -623,7 +625,7 @@ EXECUTE FUNCTION notify_on_vote();
 
 | **Trigger**      | TRIGGER11                              |
 | ---              | ---                                    |
-| **Description**  | Determines a new reputation when a user receives a vote on a post.|
+| **Description**  | Adjusts the reputation of a post's author when the post receives a vote. <br> Increases reputation by 10 for upvotes and decreases by 10 for downvotes.|
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION adjust_reputation_on_post_vote() RETURNS TRIGGER AS $$
@@ -650,12 +652,11 @@ AFTER INSERT ON vote
 FOR EACH ROW
 WHEN (NEW.vote_type = 'PostVote')
 EXECUTE FUNCTION adjust_reputation_on_post_vote();
-
 ```
 
 | **Trigger**      | TRIGGER12                              |
 | ---              | ---                                    |
-| **Description**  | Determines a new reputation when a user receives a vote on a comment.  |
+| **Description**  | Adjusts the reputation of a comment's author when the comment receives a vote. <br> Increases reputation by 50 for upvotes and decreases by 50 for downvotes.  |
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION adjust_reputation_on_comment_vote() RETURNS TRIGGER AS $$
@@ -686,13 +687,14 @@ EXECUTE FUNCTION adjust_reputation_on_comment_vote();
 
 | **Trigger**      | TRIGGER13                              |
 | ---              | ---                                    |
-| **Description**  |  Automatically calculates and updates a user's reputation when a post is omitted. |
+| **Description**  |  Reduces the author's reputation by 100 points when their post is omitted. |
 | **SQL code** ||
 ```sql 
 CREATE OR REPLACE FUNCTION update_reputation_on_post_removal()
 RETURNS TRIGGER AS $$
 BEGIN
     UPDATE "user" SET reputation = reputation - 100 WHERE id = OLD.author_id;
+    
     RETURN OLD;
 END;
 $$ LANGUAGE plpgsql;
@@ -700,25 +702,26 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trigger_reputation_post_removal
 AFTER UPDATE ON news_post
 FOR EACH ROW
-WHEN (NEW.is_omitted = TRUE)
+WHEN (NEW.is_omitted = TRUE AND OLD.is_omitted = FALSE)
 EXECUTE FUNCTION update_reputation_on_post_removal();
 ```
 
 | **Trigger**      | TRIGGER14                              |
 | ---              | ---                                    |
-| **Description**  | Determine new reputation when a post reported by the user is omitted. |
+| **Description**  | Rewards each unique user who reported a post by 100 points on reputation if the post is omitted. |
 | **SQL code** ||
 ```sql
-CREATE OR REPLACE FUNCTION adjust_reputation_on_successful_report() RETURNS TRIGGER AS $$
-DECLARE
-    reporter_id INTEGER;
+CREATE OR REPLACE FUNCTION adjust_reputation_on_successful_report()
+RETURNS TRIGGER AS $$
 BEGIN
-    SELECT reporter_id INTO reporter_id FROM report
-    WHERE news_post_id = NEW.id AND report_type = 'PostReport';
-
-    IF reporter_id IS NOT NULL THEN
-        UPDATE "user" SET reputation = reputation + 100 WHERE id = reporter_id;
-    END IF;
+    UPDATE "user"
+    SET reputation = reputation + 100
+    FROM (
+        SELECT reporter_id
+        FROM report
+        WHERE news_post_id = NEW.id AND report_type = 'PostReport'
+    ) AS unique_reporters
+    WHERE "user".id = unique_reporters.reporter_id;
 
     RETURN NEW;
 END;
@@ -729,6 +732,39 @@ AFTER UPDATE OF is_omitted ON news_post
 FOR EACH ROW
 WHEN (NEW.is_omitted = TRUE AND OLD.is_omitted = FALSE)
 EXECUTE FUNCTION adjust_reputation_on_successful_report();
+```
+
+| **Trigger**      | TRIGGER15                              |
+| ---              | ---                                    |
+| **Description**  | Updates the `upvotes` and `downvotes` counts on a `news_post` whenever a vote is added or removed. |
+| **SQL code** ||
+```sql
+CREATE OR REPLACE FUNCTION adjust_post_votes()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.is_upvote THEN
+            UPDATE news_post SET upvotes = upvotes + 1 WHERE id = NEW.news_post_id;
+        ELSE
+            UPDATE news_post SET downvotes = downvotes + 1 WHERE id = NEW.news_post_id;
+        END IF;
+    
+    ELSIF TG_OP = 'DELETE' THEN
+        IF OLD.is_upvote THEN
+            UPDATE news_post SET upvotes = upvotes - 1 WHERE id = OLD.news_post_id;
+        ELSE
+            UPDATE news_post SET downvotes = downvotes - 1 WHERE id = OLD.news_post_id;
+        END IF;
+    END IF;
+
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_adjust_post_votes
+AFTER INSERT OR DELETE ON vote
+FOR EACH ROW
+EXECUTE FUNCTION adjust_post_votes();
 ```
 
 
@@ -1000,6 +1036,25 @@ CREATE UNIQUE INDEX unique_report_user
 ON report (reporter_id, reported_user_id)
 WHERE report_type = 'UserReport';
 
+CREATE UNIQUE INDEX unique_user_post_vote
+ON vote (user_id, news_post_id)
+WHERE vote_type = 'PostVote';
+
+CREATE UNIQUE INDEX unique_user_comment_vote
+ON vote (user_id, comment_id)
+WHERE vote_type = 'CommentVote';
+
+CREATE UNIQUE INDEX unique_follow_notification 
+ON notification (notification_type, user_id, follower_id)
+WHERE notification_type = 'FollowNotification';
+
+CREATE UNIQUE INDEX unique_post_vote_notification
+ON notification (notification_type, user_id, vote_id)
+WHERE notification_type = 'VoteNotification';
+
+CREATE UNIQUE INDEX unique_user_post_content 
+ON news_post (author_id, title, content);
+
 --
 -- Performance Indexes
 --
@@ -1066,199 +1121,6 @@ CREATE TRIGGER news_comment_search_update
     EXECUTE FUNCTION news_comment_search_update();
 
 CREATE INDEX idx_news_comment_search ON comment USING GIN (tsvectors);
-
-
-
--- 
--- Triggers
---
-CREATE OR REPLACE FUNCTION update_changed_at()
-RETURNS TRIGGER AS $$
-BEGIN
-    NEW.changed_at := CURRENT_TIMESTAMP;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_update_changed_at
-AFTER UPDATE ON news_post
-FOR EACH ROW
-EXECUTE FUNCTION update_changed_at();
-
---
-CREATE OR REPLACE FUNCTION anonymize_user_data()
-RETURNS TRIGGER AS $$
-BEGIN
-    UPDATE "user"
-    SET username = 'deleted_user_' || OLD.id,
-        public_name = 'Anonymous',
-        email = 'deleted_' || OLD.id || '@example.com',
-        password = '',
-        status = 'deleted'
-    WHERE id = OLD.id;
-    
-    DELETE FROM bookmarks WHERE user_id = OLD.id;
-    DELETE FROM user_tag_subscribes WHERE user_id = OLD.id;
-    DELETE FROM notification WHERE user_id = OLD.id;
-    DELETE FROM follows WHERE follower_id = OLD.id;
-
-    RETURN NULL;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_anonymize_user_data
-BEFORE DELETE ON "user"
-FOR EACH ROW
-EXECUTE FUNCTION anonymize_user_data();
-
---
-CREATE OR REPLACE FUNCTION update_reputation_on_post_removal()
-RETURNS TRIGGER AS $$
-BEGIN
-    UPDATE "user" SET reputation = reputation - 100 WHERE id = OLD.author_id;
-    RETURN OLD;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_reputation_post_removal
-AFTER UPDATE ON news_post
-FOR EACH ROW
-WHEN (NEW.is_omitted = TRUE)
-EXECUTE FUNCTION update_reputation_on_post_removal();
-
---
-CREATE OR REPLACE FUNCTION limit_daily_posts()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF (SELECT COUNT(*) FROM news_post WHERE author_id = NEW.author_id AND created_at::DATE = CURRENT_DATE) >= 10  THEN
-        RAISE EXCEPTION 'User cannot create more than 10 posts per day.';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_limit_daily_posts
-BEFORE INSERT ON news_post
-FOR EACH ROW
-EXECUTE FUNCTION limit_daily_posts();
-
-
---
-CREATE OR REPLACE FUNCTION enforce_unique_vote()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM vote WHERE user_id = NEW.user_id AND news_post_id = NEW.news_post_id) THEN
-        RAISE EXCEPTION 'User can only like or dislike a post once.';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_enforce_unique_vote
-BEFORE INSERT ON vote
-FOR EACH ROW
-EXECUTE FUNCTION enforce_unique_vote();
-
---
-CREATE OR REPLACE FUNCTION omit_post_after_reports()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF (SELECT COUNT(*) FROM report WHERE news_post_id = NEW.news_post_id) >= 10 THEN
-        UPDATE news_post SET is_omitted = TRUE WHERE id = NEW.news_post_id;
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_omit_post_after_reports
-AFTER INSERT ON report
-FOR EACH ROW
-EXECUTE FUNCTION omit_post_after_reports();
-
---
-CREATE OR REPLACE FUNCTION prevent_duplicate_posts()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM news_post WHERE title = NEW.title AND content = NEW.content AND author_id = NEW.author_id) THEN
-        RAISE EXCEPTION 'Duplicate posts are not allowed.';
-    END IF;
-    
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_prevent_duplicate_posts
-BEFORE INSERT ON news_post
-FOR EACH ROW
-EXECUTE FUNCTION prevent_duplicate_posts();
-
-
---
-CREATE OR REPLACE FUNCTION limit_daily_reports()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF (SELECT COUNT(*) FROM report WHERE reporter_id = NEW.reporter_id AND created_at::DATE = CURRENT_DATE) >= 3 THEN
-        RAISE EXCEPTION 'User cannot make more than 3 reports per day.';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_limit_daily_reports
-BEFORE INSERT ON report
-FOR EACH ROW
-EXECUTE FUNCTION limit_daily_reports();
-
-
---
-CREATE OR REPLACE FUNCTION prevent_post_deletion_with_references()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM comment WHERE news_post_id = OLD.id) THEN
-        RAISE EXCEPTION 'Cannot delete post: It has associated comments.';
-    END IF;
-
-    IF EXISTS (SELECT 1 FROM vote WHERE news_post_id = OLD.id) THEN
-        RAISE EXCEPTION 'Cannot delete post: It has associated votes.';
-    END IF;
-
-    RETURN OLD;  
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_prevent_post_deletion_with_references
-BEFORE DELETE ON news_post
-FOR EACH ROW
-EXECUTE FUNCTION prevent_post_deletion_with_references();
-
-
---
-CREATE OR REPLACE FUNCTION update_user_ranking()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF NEW.reputation <= 999 THEN
-        NEW.rank := 'noobie';
-    ELSIF NEW.reputation BETWEEN 1000 AND 1999 THEN
-        NEW.rank := 'code monkey';
-    ELSIF NEW.reputation BETWEEN 2000 AND 2999 THEN
-        NEW.rank := 'spaghetti code chef';
-    ELSIF NEW.reputation BETWEEN 3000 AND 3999 THEN
-        NEW.rank := 'rock star';
-    ELSIF NEW.reputation BETWEEN 4000 AND 4999 THEN
-        NEW.rank := '10x developer';
-    ELSE
-        NEW.rank := '404 error evader';
-    END IF;
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_update_user_ranking
-BEFORE UPDATE OF reputation ON "user"
-FOR EACH ROW
-EXECUTE FUNCTION update_user_ranking();
-
 ```
 
 ### A.2. Database population
@@ -1286,7 +1148,6 @@ VALUES
 ('davidjohnson', 'David Johnson', 'davidpass', 'davidjohnson@example.com', 'noobie', 'active', 80, FALSE),
 ('sarahlee', 'Sarah Lee', 'sarahpassword', 'sarahlee@example.com', 'noobie', 'active', 30, FALSE),
 ('alexmartin', 'Alex Martin', 'alexpass', 'alexmartin@example.com', 'noobie', 'pending', 200, FALSE);
-
 ```
 
 
