@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-<img src="" alt="UML Model">
+<img src="uploads/02b9724203c11532cb774fb21b5eb097/UML.png" alt="UML Model">
 <figcaption style="text-align: center;">Figure 1: Class diagram.</figcaption>
 
 ### 2. Additional Business Rules
@@ -55,7 +55,7 @@
 | R8 | news_post_tag(<ins>news_post_id</ins> -> news_post, <ins>tag_id</ins> -> tag ) |
 | R9 | tag_proposal(<ins>id</ins>, description **NN**, is_resolved **NN** **DF** False, proposer_id -> user **NN**) |
 | R10 | unblock_appeal(<ins>id</ins>, description **NN**, is_resolved **NN** **DF** False, user_id -> user **NN** ) |
-| R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id != followed_id ) |
+| R11 | follows(<ins>follower_id</ins> -> user **NN**, <ins>followed_id</ins> -> user **NN**, <br> **CK** follower_id <> followed_id ) |
 | R12 | user_tag_subscribes( <ins>user_id</ins> -> user, <ins>tag_id</ins> -> tag )
 | R13 | bookmarks( <ins>user_id</ins> -> user, <ins>news_post_id</ins> -> news_post ) |
 | R14 | image(<ins>id</ins>, path **NN** **UK**, type **NN** **CK** image_type in ImageType, news_post_id -> news_post, user_id -> user, <br> **CK** ( (image_type = 'Profile' AND user_id **NN**) <br> OR (image_type = 'PostTitle' AND news_post_id **NN**) <br> OR (image_type = 'PostContent' AND news_post_id **NN**) ) ) |
