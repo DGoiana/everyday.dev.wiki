@@ -23,7 +23,7 @@
 | BR14 | Self-follow            | A user cannot follow themselves. |
 | BR15 | Private Posts          | Private posts can only be seen by users that follow its author. |
 | BR16 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
-| BR17 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li>(:999] - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li>[5000:) - "404 error evader"</li></ul></div>|
+| BR17 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li> <= 999 - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li> >= 5000 - "404 error evader"</li></ul></div>|
 | BR18 | Self-report            | A user cannot report themselves. |
 | BR19 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
 | BR20 | Title image            | Each news post can have at **most one image** designated as the title image. | 
@@ -44,8 +44,8 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, /rank **NN** **DF** 'noobie' **CK** /rank IN Ranking, status **NN** **DF** 'active '**CK** status IN UserStatus, /reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
-| R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, /upvotes **NN** **DF** 0 **CK** /upvotes >= 0, /downvotes **NN** **DF** 0 **CK** /downvotes >= 0, is_omitted **NN** **DF** False,  author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
+| R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **DF** 'active' **CK** status IN UserStatus, reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
+| R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, upvotes **NN** **DF** 0 **CK** upvotes >= 0, downvotes **NN** **DF** 0 **CK** downvotes >= 0, is_omitted **NN** **DF** False,  author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
 | R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, vote_type **NN** **CK** vote_type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (vote_type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (vote_type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
 | R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, comment_id -> comment, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND comment_id NN) ) ) |
@@ -97,7 +97,7 @@ Legend:
 | **Functional Dependencies:** |                   |
 | FD0101          | { id } → {username, public_name, password, email, created_at, rank, status, reputation, is_admin}           |
 | FD0102          | { email } → {id, username, public_name, password, email, created_at, rank, status, reputation, is_admin}    |
-| FD0103          | { username } -> {id, public_name, password, email, created_at, rank, status, reputation, is_admin}          |
+| FD0103          | { username } → {id, public_name, password, email, created_at, rank, status, reputation, is_admin}          |
 | **NORMAL FORM** | BCNF                           |
 
 <!-- TODO: check FD {title, author_id, content} -> {...} -->
@@ -269,7 +269,7 @@ CLUSTER news_post USING idx_news_post_author_id;
 | **Type**            | B-Tree                                  |
 | **Cardinality**     | High                                    |
 | **Clustering**      | No                                      |
-| **Justification**   | To quickly retrieve the most recent news items, improving the performance of recent news feeds. B-Tree type will be used, because queries are ranged-based with comparation (`<`) by time. |
+| **Justification**   | To quickly retrieve the most recent news items, improving the performance of recent news feeds. B-Tree type will be used, because queries are ranged-based with comparison (`<`) by time. |
 | `SQL code`          ||
 
 ```sql
@@ -301,7 +301,7 @@ CREATE INDEX idx_comments_news_post_id ON comment USING hash (news_post_id);
 | **Attribute**       | title, content                         |
 | **Type**            | GIN                                    |
 | **Clustering**      | No                                     |
-| **Justification**   | Enable efficient full-text search of the posts based on title and content. The index type is GIN because the indexed fields are not expected to change often and it faster then GiST. |
+| **Justification**   | Enable efficient full-text search of the posts based on title and content. The index type is GIN because the indexed fields are not expected to change often and it faster than GiST. |
 | `SQL code`                                                  ||
 
 ```sql
@@ -341,7 +341,7 @@ CREATE INDEX idx_news_post_search ON news_post USING GIN (tsvectors);
 | **Attribute**       | content                                 |
 | **Type**            | GIN                                     |
 | **Clustering**      | No                                      |
-| **Justification**   | Enable efficient full-text search of the post's comments based its content. The index type is GIN because the indexed fields are not expected to change often and it faster then GiST. |
+| **Justification**   | Enable efficient full-text search of the post's comments based on its content. The index type is GIN because the indexed fields are not expected to change often and it faster then GiST. |
 | `SQL code`                                                  ||
 
 ```sql
@@ -522,21 +522,20 @@ EXECUTE FUNCTION prevent_post_deletion_with_references();
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION notify_on_comment() RETURNS TRIGGER AS $$
-DECLARE 
-    authorid INTEGER;
+DECLARE authorid INTEGER;
 BEGIN
 
     IF NEW.news_post_id IS NOT NULL THEN 
         SELECT author_id INTO authorid FROM news_post WHERE id = NEW.news_post_id;
-        IF authorid <> NEW.user_id THEN
-            INSERT INTO notification (notification_type, user_id, vote_id) 
+        IF authorid <> NEW.author_id THEN
+            INSERT INTO notification (notification_type, user_id, comment_id) 
             VALUES ('CommentNotification', authorid, NEW.id);
         END IF;
     
-    ELSEIF NEW.parent_comment_id IS NOT NULL THEN
+    ELSIF NEW.parent_comment_id IS NOT NULL THEN
         SELECT author_id INTO authorid FROM comment WHERE id = NEW.parent_comment_id;
-        IF authorid <> NEW.user_id THEN
-            INSERT INTO notification (notification_type, user_id, vote_id) 
+        IF authorid <> NEW.author_id THEN
+            INSERT INTO notification (notification_type, user_id, comment_id) 
             VALUES ('CommentNotification', authorid, NEW.id);
         END IF;
     END IF;
@@ -577,7 +576,7 @@ EXECUTE FUNCTION notify_on_new_post();
 
 | **Trigger**      | TRIGGER09                              |
 | ---              | ---                                    |
-| **Description**  | Notifies a user when someones follows them. |
+| **Description**  | Notifies a user when someone follows them. |
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION notify_on_follow() RETURNS TRIGGER AS $$
@@ -597,7 +596,7 @@ EXECUTE FUNCTION notify_on_follow();
 
 | **Trigger**      | TRIGGER10                              |
 | ---              | ---                                    |
-| **Description**  | Notifies a user when someones votes on their comment or post. |
+| **Description**  | Notifies a user when someone votes on their comment or post. |
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION notify_on_vote() RETURNS TRIGGER AS $$
@@ -719,7 +718,7 @@ RETURNS TRIGGER AS $$
 BEGIN
     IF (NEW.is_omitted = TRUE AND OLD.is_omitted = FALSE) THEN
         UPDATE "user" SET reputation = reputation - 100 WHERE id = OLD.author_id;
-    ELSEIF (NEW.is_omitted = TRUE AND OLD.is_omitted = FALSE) THEN
+    ELSIF (NEW.is_omitted = FALSE AND OLD.is_omitted = TRUE) THEN
         UPDATE "user" SET reputation = reputation + 100 WHERE id = OLD.author_id;
     END IF;
     RETURN OLD;
@@ -734,7 +733,7 @@ EXECUTE FUNCTION update_reputation_on_post_removal();
 
 | **Trigger**      | TRIGGER14                              |
 | ---              | ---                                    |
-| **Description**  | Rewards each unique user who reported a post by 100 points on reputation if the post is omitted. |
+| **Description**  | Rewards each unique user who reported a post with 100 points in reputation if the post is omitted. |
 | **SQL code** ||
 ```sql
 CREATE OR REPLACE FUNCTION adjust_reputation_on_successful_report()
@@ -826,7 +825,7 @@ END TRANSACTION;
 | --------------- | ----------------------------------- |
 | Transaction     | TRAN02                              |
 | Description  |  Anonymizes user-shared information upon account deletion. |
-| Justification   | It is important when a user deletes their account that all of the actions necessary are done safely and all at once. The isolation level is Serializable to avoid another transactions from accessing data from a deleted user. |
+| Justification   | It is important when a user deletes their account that all of the actions necessary are done safely and all at once. The isolation level is Serializable to avoid other transactions from accessing data from a deleted user. |
 | Isolation level | Serializable READ WRITE. |
 | `Complete SQL Code`                                   ||
 ```sql 
@@ -854,16 +853,10 @@ END TRANSACTION;
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
-> 
-> The database creation script and the population script should be presented as separate elements.
-> The creation script includes the code necessary to build (and rebuild) the database.
-> The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> The complete code of each script must be included in the group's git repository and links added here.
 
 ### A.1. Database schema
 
-> The complete database creation must be included here and also as a script in the repository.
+> The complete database creation script is presented below and through this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/create.sql?ref_type=heads).
 
 ```sql
 --
@@ -1270,7 +1263,7 @@ BEGIN
             VALUES ('CommentNotification', authorid, NEW.id);
         END IF;
     
-    ELSEIF NEW.parent_comment_id IS NOT NULL THEN
+    ELSIF NEW.parent_comment_id IS NOT NULL THEN
         SELECT author_id INTO authorid FROM comment WHERE id = NEW.parent_comment_id;
         IF authorid <> NEW.author_id THEN
             INSERT INTO notification (notification_type, user_id, comment_id) 
@@ -1429,7 +1422,7 @@ RETURNS TRIGGER AS $$
 BEGIN
     IF (NEW.is_omitted = TRUE AND OLD.is_omitted = FALSE) THEN
         UPDATE "user" SET reputation = reputation - 100 WHERE id = OLD.author_id;
-    ELSEIF (NEW.is_omitted = TRUE AND OLD.is_omitted = FALSE) THEN
+    ELSIF (NEW.is_omitted = TRUE AND OLD.is_omitted = FALSE) THEN
         UPDATE "user" SET reputation = reputation + 100 WHERE id = OLD.author_id;
     END IF;
     RETURN OLD;
@@ -1495,7 +1488,7 @@ EXECUTE FUNCTION adjust_post_votes();
 
 ### A.2. Database population
 
-> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+> A sample of the database population script is included below. The full script is available in this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/populate.sql?ref_type=heads).
 
 ```sql
 --
