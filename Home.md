@@ -6,7 +6,7 @@
 
 * [ER: Requirements Specification](er)
 * [EBD: Database Specification](edb)
-* EAP: Architecture Specification and Prototype
+* [EAP: Architecture Specification and Prototype](eap)
 * PA: Product and Presentation
 * [Feedback](feedback)
 
