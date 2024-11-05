@@ -46,7 +46,7 @@
 | ------------------ | ------------------------------------------------ |
 | R1 | user(<ins>id</ins>, username **UK** **NN**, public_name **NN**, password **NN**, email **UK** **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, rank **NN** **DF** 'noobie' **CK** rank IN Ranking, status **NN** **DF** 'active' **CK** status IN UserStatus, reputation **NN** **DF** 0, is_admin **NN** **DF** False ) |
 | R2 | news_post(<ins>id</ins>, title **NN**, created_at **NN** **DF** Today **CK** created_at <= Today, changed_at **CK** changed_at <= Today **DF** NULL, content **NN**, for_followers **NN** **DF** True, upvotes **NN** **DF** 0 **CK** upvotes >= 0, downvotes **NN** **DF** 0 **CK** downvotes >= 0, is_omitted **NN** **DF** False,  author_id -> user **NN** ) <br> **CK** (changed_at NULL OR created_at < changed_at) |
-| R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, is_omitted **NN** **DF** False, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
+| R3 | comment(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, content **NN**, upvotes **NN** **DF** 0 **CK** upvotes >= 0, downvotes **NN** **DF** 0 **CK** downvotes >= 0, is_omitted **NN** **DF** False, author_id -> user **NN**, news_post_id -> news_post, parent_comment_id -> comment, <br> **CK** ( (news_post_id **NN** AND parent_comment_id NULL) OR (parent_comment_id **NN** AND news_post_id NULL) ) ) |
 | R4 | vote(<ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, is_upvote **NN**, vote_type **NN** **CK** vote_type in VoteType, user_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, <br> **CK** ( (vote_type = 'PostVote' AND news_post_id **NN** AND comment_id NULL) <br> OR (vote_type = 'CommentVote' AND comment_id **NN** AND news_post_id NULL) ) ) |
 | R5 | notification( <ins>id</ins>, is_viewed **NN** **DF** False, created_at **NN** **DF** Today **CK** created_at <= Today, notification_type **NN** **CK** notification_type IN NotificationType, user_id -> user **NN**, news_post_id -> news_post, vote_id -> vote, follower_id -> user, comment_id -> comment, <br> **CK** ( (notification_type = 'PostNotification' AND news_post_id NN) <br> OR (notification_type = 'VoteNotification' AND vote_id NN) <br> OR (notification_type = 'FollowNotification' AND follower_id NN) <br> OR (notification_type = 'CommentNotification' AND comment_id NN) ) ) |
 | R6 | report( <ins>id</ins>, created_at **NN** **DF** Today **CK** created_at <= Today, description, report_type **NN** **CK** report_type IN ReportType, reporter_id -> user **NN**, news_post_id -> news_post, comment_id -> comment, reported_user_id -> user, <br> **CK** ( (report_type = 'PostReport' AND news_post_id NN) <br> OR (report_type = 'CommentReport' AND comment_id NN) <br> OR (report_type = 'UserReport' AND reported_user_id NN) ) <br> AND (reporter_id <> reported_user_id) ) |
@@ -113,7 +113,7 @@ Legend:
 | --------------  | ---                             |
 | **Keys**        | { id }                          |
 | **Functional Dependencies:** |                    |
-| FD0301          | { id } → {created_at, content, is_omitted, author_id, news_post_id, parent_comment_id}             |
+| FD0301          | { id } → {created_at, content, upvotes, downvotes, is_omitted, author_id, news_post_id, parent_comment_id}             |
 | **NORMAL FORM** | BCNF                            |
 
 
@@ -818,6 +818,7 @@ FOR EACH ROW
 EXECUTE FUNCTION adjust_post_votes();
 ```
 
+<!-- TODO: add trigger para /upvotes e /downvotes para comment -->
 
 ### 4. Transactions
 
