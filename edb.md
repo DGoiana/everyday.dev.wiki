@@ -830,30 +830,24 @@ END TRANSACTION;
 | Isolation level | Serializable READ WRITE. |
 | `Complete SQL Code`                                   ||
 ```sql 
-CREATE PROCEDURE anonymize_user(user_id INT)
-LANGUAGE plpgsql AS $$
-BEGIN
-    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
-    
-    UPDATE "user"
-    SET username = 'deleted_user_' || user_id,
-        public_name = 'Anonymous',
-        email = 'deleted_' || user_id || '@example.com',
-        password = '',
-        status = 'deleted'
-    WHERE id = user_id;
-    
-    DELETE FROM bookmarks WHERE user_id = user_id;
-    DELETE FROM user_tag_subscribes WHERE user_id = user_id;
-    DELETE FROM notification WHERE user_id = user_id;
-    DELETE FROM follows WHERE follower_id = user_id;
-END;
-$$;
+BEGIN TRANSACTION;
 
-CREATE TRIGGER trigger_anonymize_user
-BEFORE DELETE ON "user"
-FOR EACH ROW
-EXECUTE PROCEDURE anonymize_user(OLD.id);
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
+
+UPDATE "user"
+SET username = 'deleted_user_' || user_id,
+    public_name = 'Anonymous',
+    email = 'deleted_' || user_id || '@example.com',
+    password = '',
+    status = 'deleted'
+WHERE id = user_id;
+
+DELETE FROM bookmarks WHERE user_id = user_id;
+DELETE FROM user_tag_subscribes WHERE user_id = user_id;
+DELETE FROM notification WHERE user_id = user_id;
+DELETE FROM follows WHERE follower_id = user_id;
+
+END TRANSACTION;
 ```
 
 
@@ -1497,11 +1491,6 @@ CREATE TRIGGER trigger_adjust_post_votes
 AFTER INSERT OR DELETE ON vote
 FOR EACH ROW
 EXECUTE FUNCTION adjust_post_votes();
-
---
--- Transaction
---
--- TODO
 ```
 
 ### A.2. Database population
