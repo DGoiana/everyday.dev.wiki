@@ -88,7 +88,7 @@ Legend:
 
 ### 3. Schema validation
 
-> To validate the Relational Schema derived from the Conceptual Model, all functional dependencies are identified, and each relation schema is normalized.
+> To validate the relational schema derived from the conceptual model, all functional dependencies are identified, and each relation schema is normalized. If any schema does not meet the requirements of Boyce–Codd Normal Form (BCNF), the schema is further refined through normalization.
 
 
 | **TABLE R01**   | user                           |
@@ -212,7 +212,11 @@ Legend:
 
 ## A6: Indexes, triggers, transactions and database population
 
-> This artifact defines physical schema of the database, the proposed indices, information about the triggers and the transactions. Also, it contains the database workload, the complete database creation script, including the necessary constraints, index and triggers. Finally, a script to populate the database.
+> This artifact provides a comprehensive definition of the physical schema of the database, detailing the proposed indices, along with specific information about the triggers designed to enforce data integrity and the transactions required to manage data consistency during concurrent access.
+>
+> It also outlines the expected workload the database will handle and a complete database creation script, with all necessary SQL commands to define tables, constraints, indexes, and triggers, ensuring data integrity and efficient data retrieval.
+>
+> Finally, it provides a separate script with INSERT statements to populate the database with initial data, allowing for a fully operational setup from scratch.
 
 ### 1. Database Workload
  
@@ -368,7 +372,7 @@ CREATE INDEX idx_news_comment_search ON comment USING GIN (tsvectors);
 
 ### 3. Triggers
  
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
+> User-defined functions and trigger procedures, which introduce control structures to SQL or carry out complex computations, are identified and described to ensure they are trusted by the database server. Each type of function—whether an SQL function, stored procedure, or trigger procedure—can accept parameters of base types, composite types, or a combination of these. Additionally, functions can return either a base type or a composite type and can be defined to return sets of base or composite values as well.  
 
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
