@@ -23,11 +23,10 @@
 | BR14 | Self-follow            | A user cannot follow themselves. |
 | BR15 | Private Posts          | Private posts can only be seen by users that follow its author. |
 | BR16 | Upvotes and Downvotes  | Upvotes and downvotes are calculated by the sum of upvotes and downvotes associated to the post. |
-| BR17 | Notification limit     | A user will only be notified once about a follow or a vote on their post or comment from each specific user. |
-| BR18 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li>(:999] - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li>[5000:) - "404 error evader"</li></ul></div>|
-| BR19 | Self-report            | A user cannot report themselves. |
-| BR20 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
-| BR21 | Title image            | Each news post can have at **most one image** designated as the title image. | 
+| BR17 | Ranking Calculation    | Rankings will be calculated based on the user's reputation, based on the following rules: <div><ul><li>(:999] - "noobie"</li><li>[1000:1999] - "code monkey"</li><li>[2000:2999] - "spaghetti code chef"</li><li>[3000:3999] - "rock star"</li><li>[4000:4999] - "10x developer"</li><li>[5000:) - "404 error evader"</li></ul></div>|
+| BR18 | Self-report            | A user cannot report themselves. |
+| BR19 | Type of comment        | A comment can be either a comment on a post (parent_comment_id NULL and news_post_id NOT NULL) or a comment on another comment (news_post_id NULL and parent_comment_id NOT NULL). |
+| BR20 | Title image            | Each news post can have at **most one image** designated as the title image. | 
 
 ---
 
@@ -630,29 +629,38 @@ EXECUTE FUNCTION notify_on_vote();
 | **Description**  | Adjusts the reputation of a post's author when the post receives a vote. <br> Increases reputation by 10 for upvotes and decreases by 10 for downvotes.|
 | **SQL code** ||
 ```sql
-CREATE OR REPLACE FUNCTION adjust_reputation_on_post_vote() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION adjust_reputation_on_post_vote()
+RETURNS TRIGGER AS $$
 DECLARE
     post_author_id INTEGER;
     reputation_change INTEGER;
 BEGIN
-    IF NEW.is_upvote THEN
-        reputation_change := 10;  
-    ELSE
-        reputation_change := -10; 
+    IF TG_OP = 'INSERT' AND NEW.vote_type = 'PostVote' THEN
+        IF NEW.is_upvote THEN
+            reputation_change := 10;
+        ELSE
+            reputation_change := -10;
+        END IF;
+        SELECT author_id INTO post_author_id FROM news_post WHERE id = NEW.news_post_id;
+        UPDATE "user" SET reputation = reputation + reputation_change WHERE id = post_author_id;
+
+    ELSIF TG_OP = 'DELETE' AND OLD.vote_type = 'PostVote' THEN
+        IF OLD.is_upvote THEN
+            reputation_change := -10;
+        ELSE
+            reputation_change := 10;
+        END IF;
+        SELECT author_id INTO post_author_id FROM news_post WHERE id = OLD.news_post_id;
+        UPDATE "user" SET reputation = reputation + reputation_change WHERE id = post_author_id;
     END IF;
 
-    SELECT author_id INTO post_author_id FROM news_post WHERE id = NEW.news_post_id;
-
-    UPDATE "user" SET reputation = reputation + reputation_change WHERE id = post_author_id;
-
-    RETURN NEW;
+    RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_adjust_reputation_on_post_vote
-AFTER INSERT ON vote
+AFTER INSERT OR DELETE ON vote
 FOR EACH ROW
-WHEN (NEW.vote_type = 'PostVote')
 EXECUTE FUNCTION adjust_reputation_on_post_vote();
 ```
 
@@ -661,30 +669,40 @@ EXECUTE FUNCTION adjust_reputation_on_post_vote();
 | **Description**  | Adjusts the reputation of a comment's author when the comment receives a vote. <br> Increases reputation by 50 for upvotes and decreases by 50 for downvotes.  |
 | **SQL code** ||
 ```sql
-CREATE OR REPLACE FUNCTION adjust_reputation_on_comment_vote() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION adjust_reputation_on_comment_vote()
+RETURNS TRIGGER AS $$
 DECLARE
     comment_author_id INTEGER;
     reputation_change INTEGER;
 BEGIN
-    IF NEW.is_upvote THEN
-        reputation_change := 50;  
-    ELSE
-        reputation_change := -50; 
+    IF TG_OP = 'INSERT' AND NEW.vote_type = 'CommentVote' THEN
+        IF NEW.is_upvote THEN
+            reputation_change := 50;
+        ELSE
+            reputation_change := -50;
+        END IF;
+        SELECT author_id INTO comment_author_id FROM comment WHERE id = NEW.comment_id;
+        UPDATE "user" SET reputation = reputation + reputation_change WHERE id = comment_author_id;
+
+    ELSIF TG_OP = 'DELETE' AND OLD.vote_type = 'CommentVote' THEN
+        IF OLD.is_upvote THEN
+            reputation_change := -50;
+        ELSE
+            reputation_change := 50;
+        END IF;
+        SELECT author_id INTO comment_author_id FROM comment WHERE id = OLD.comment_id;
+        UPDATE "user" SET reputation = reputation + reputation_change WHERE id = comment_author_id;
     END IF;
 
-    SELECT author_id INTO comment_author_id FROM comment WHERE id = NEW.comment_id;
-
-    UPDATE "user" SET reputation = reputation + reputation_change WHERE id = comment_author_id;
-
-    RETURN NEW;
+    RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_adjust_reputation_on_comment_vote
-AFTER INSERT ON vote
+AFTER INSERT OR DELETE ON vote
 FOR EACH ROW
-WHEN (NEW.vote_type = 'CommentVote')
 EXECUTE FUNCTION adjust_reputation_on_comment_vote();
+
 ```
 
 | **Trigger**      | TRIGGER13                              |
