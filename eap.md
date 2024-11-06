@@ -1,6 +1,6 @@
 # EAP: Architecture Specification and Prototype
 
-> Project vision.
+> everyday.dev is a community-driven platform designed to revolutionize how developers and tech enthusiasts share, discuss, and curate industry news. It will empower developers to stay updated with industry trends, enhance their skills, and streamline their learning.
 
 ## A7: Web Resources Specification
 
@@ -10,9 +10,20 @@
 
 > Identify and overview the modules that will be part of the application.  
 
+| Module Identifier and Name                     | Description |
+| ---------------------------------------------- | ----------- |       
+| **M01: Authentication and Individual Profile** | This module handles user authentication, including registration, login, logout, password recovery, and management of individual user profiles: view and edit their own profiles, upload profile pictures, delete their accounts, follow/unfollow other users, and view other users' profiles. |
+
+
 ### 2. Permissions
 
 > Define the permissions used by each module, necessary to access its data and features.  
+
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |
+| **PUB** | Public          | Users without privileges. |
+| **USR** | User            | Authenticated user.       |
+| **ADM** | Administrator   | Administrator.            |
 
 ### 3. OpenAPI Specification
 
@@ -24,7 +35,154 @@
 ```yaml
 openapi: 3.0.0
 
-...
+info:
+  version: '1.0'
+  title: 'everyday.dev API'
+  description: 'Web Resources Specification (A7) for everyday.dev web application.'
+
+servers:
+- url: http://lbaw.fe.up.pt
+  description: Production server
+
+externalDocs:
+  description: Find more info here.
+  url: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/wikis/eap
+
+tags:
+  - name: M01
+    description: Operations related to user authentication and their profiles.
+
+paths:
+  /register:
+    get:
+      operationId: R101
+      summary: 'R101: Register Form.' 
+      description: 'Display the registration form. Access: PUB'
+      tags:
+        - M01
+      responses:
+        '200':
+          description: Ok. Returns registration form HTML.
+
+    post:
+      operationId: R102
+      summary: 'R102: Register Action.' 
+      description: 'Register a new user. Access: PUB'
+      tags:
+        - M01
+      requestBody:
+        description: User registration data.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                public_name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                  format: password
+                password_confirmation:
+                  type: string
+                  format: password
+                picture:
+                  type: string
+                  format: binary
+                age:
+                  type: integer
+              required:
+                - username
+                - email
+                - password 
+                - password_confirmation
+                - age 
+      responses:
+        '302':
+          description: 'Redirect after processing the new user information.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful registration. Redirect to home page.'
+                  value: '/home'
+                302Failure:
+                  description: 'Failed registration. Redirect to register form.'
+                  value: '/register'
+  
+  /login:
+    get:
+      operationId: R103
+      summary: 'R103: Login Form.'
+      description: 'Display the login form. Access: PUB'
+      tags:
+        - M01
+      
+      responses:
+        '200':
+          description: Ok. Returns login form HTML.
+    
+    post:
+      operationId: R104
+      summary: 'R104: Login Action.' 
+      description: 'Authenticate a user and start a session. Access: PUB'
+      tags:
+        - M01
+      requestBody:
+        description: User login credentials.
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                  format: password
+              required:
+                - username
+                - password
+      responses:
+        '302':
+          description: 'Redirect after processing login credentials.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful authentication. Redirect to home page.'
+                  value: '/home'
+                302Failure:
+                  description: 'Failed authentication. Redirect to login form.'
+                  value: '/login'
+
+  /logout:
+    operationId: R104
+      summary: 'R104: Logout Action.' 
+      description: 'Logout the current user. Access: USR, ADM'
+      tags:
+        - M01
+      responses:
+        '302':
+          description: 'Redirect after processing logout.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful logout. Redirect to home page.'
+                  value: '/home'
+
 ```
 
 ---
