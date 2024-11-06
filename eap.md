@@ -166,7 +166,8 @@ paths:
                   value: '/login'
 
   /logout:
-    operationId: R104
+    post:
+      operationId: R104
       summary: 'R104: Logout Action.' 
       description: 'Logout the current user. Access: USR, ADM'
       tags:
