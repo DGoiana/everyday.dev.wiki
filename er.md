@@ -65,7 +65,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | News Author           | An authenticated user who creates news items, can edit and delete their own news items, subject to business rules. |
 | Comment Author        | An authenticated user who comments on news items, can edit and delete their own comments, subject to business rules. |
 | Administrator         | An authenticated user with elevated privileges responsible for managing and moderating the platform, including user accounts, content administration, and handling reports on users or content. |
-| OAuth API             | An external API that allows users to register and log in using existing accounts, simplifying the authentication process. |
+| OAuth API             | Google external API that allows users to register and log in using existing accounts, simplifying the authentication process. |
 | Cloud Vision API      | Google Cloud Vision API can be used to automatically detect and handle inappropriate images or text in user-generated content. |
 
 <figcaption style="text-align: center;">Table 1: Descriptions of everyday.dev Actors</figcaption>
@@ -88,7 +88,7 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US004   | News Item Comments        | high | Mansur Mustafin | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
 | US005   | Top News Feed             | high | Rubem Neto | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
 | US006   | Recent News Feed                  | medium    | Rubem Neto | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. |
-| US007   | Search over Multiple Attributes   | medium | Rubem Neto | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields (e.g., title, tags, author, and content). |
+| US007   | Search over Multiple Attributes   | medium | Rubem Neto | As a *User*, I want to search over multiple attributes, so that I can efficiently find related news by filtering across different fields: title, tags, author, and content. |
 | US008   | Contextual Error Messages | medium | Afonso Moura | As a *User*, I want to have Contextual Error Messages, so that I can see if there were any errors and why they happened. |
 | US009   | Placeholders in Form Inputs       | medium | Rubem Neto | As a *User*, I want to have placeholders in form input, so that I can be certain on how to fill out a given form input. |
 | US010   | Search Filters            | medium | Afonso Moura | As a *User*, I want to search using filters, so that I can see all posts related to my selected filters. |
@@ -183,15 +183,15 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US601   | Create User Accounts  | high | Rubem Neto | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
 | US602   | Edit User Accounts    | high | Afonso Moura | As an *Administrator*, I want to edit user account information, so that I can maintain records. |
 | US603   | Search User Accounts  | high | Diogo Goiana | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
-| US604   | View Unblock Appeals  | high | Mansur Mustafin | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
-| US605   | Delete User Accounts  | medium | Mansur Mustafin | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
-| US606   | Block User Accounts   | medium | Afonso Moura | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
-| US607   | Unblock User Accounts | medium | Diogo Goiana |  As an *Administrator*, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
-| US608   | Manage Tag Proposals  | medium | Mansur Mustafin | As an *Administrator*, I want to view all proposals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
-| US609   | View All Reports      | low | Afonso Moura | As an *Administrator*, I want to view all reports submitted by users, so that I can review users' reported content and take appropriate action. |
-| US610   | Take Action on Reports| low | Diogo Goiana | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
-| US611   | Create Tag            | low | Rubem Neto | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
-| US612   | Elevate User          | low | Mansur Mustafin | As an *Administrator*, I want to elevate a user up to admin privileges, so that I can add more admins to the platform. |
+| US604   | Delete User Accounts  | medium | Mansur Mustafin | As an *Administrator*, I want to delete user accounts, so that I can remove fraudulent content. |
+| US605   | Block User Accounts   | medium | Afonso Moura | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
+| US606   | Unblock User Accounts | medium | Diogo Goiana |  As an *Administrator*, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
+| US607   | Manage Tag Proposals  | medium | Mansur Mustafin | As an *Administrator*, I want to view all proposals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
+| US608   | View All Reports      | low | Afonso Moura | As an *Administrator*, I want to view all reports submitted by users, so that I can review users' reported content and take appropriate action. |
+| US609   | Take Action on Reports| low | Diogo Goiana | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
+| US610   | Create Tag            | low | Rubem Neto | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
+| US611   | Elevate User          | low | Mansur Mustafin | As an *Administrator*, I want to elevate a user up to admin privileges, so that I can add more admins to the platform. |
+| US612   | View Unblock Appeals  | low | Mansur Mustafin | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
 
@@ -298,6 +298,10 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 
 Changes made to the first submission:
 1. BR02 -> updated the reputation calculation rules
+2. Actors diagram -> Updated the diagram to show that *Blocked User* is now an extension of *User*.
+3. US604 (View Unblock Appeals) -> Renamed to US612 and assigned a priority of `low`.
+4. US007 -> Specified the attributes that will be used in the search functionality.
+5. OAuth API Specification
 
 ***
 GROUP24041, 03/10/2024
