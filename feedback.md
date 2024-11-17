@@ -14,3 +14,20 @@ US604 unlock appeal não deve ser prioridade alta se criar o appeal é prioridad
 ## A3
 Uso de espaço nos wireframes não é consistente entre páginas. 
 Tamanho relativo dos elementos pode não estar proporcional
+
+# EBD
+—
+
+## A4
+Diagrama UML muito completo, bom trabalho. 
+
+## A5
+—
+
+## A6
+No workload, items que crescem com diferentes orders de grandeza não podem ter uma dimensão estimada igual. 
+Sugerem clustering sobre tabela de posts. Como está constantemente a crescer e tem alta cardinalidade, não é uma boa opção. 
+Indice FTS poderia permitir pesquisar também sobre comentários, com menor peso.
+Relevancia do trigger04 podia estar mais bem explicado.
+Trigger para não permitir apagar dados relacionados com outros podia ser conseguido com ON DELETE RESTRICT. 
+Ficheiro de populate não incluido e link no PDF já não existe no repo. 
