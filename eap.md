@@ -236,8 +236,8 @@ After starting the Docker container, open your web browser and navigate to: http
 
 | Email | Passoword | Role |
 | ----- | --------- | ---- |
-| johndoe@example.com | 1234 | User |
-| ... | ... | Administrator |
+| johndoe@example.com | 1234 | Administrator |
+| ... | ... | User |
 
 #### Source Code Repository
 
