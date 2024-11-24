@@ -223,13 +223,27 @@ paths:
 
 ### 2. Prototype
 
-> Command to start the Docker image from the group's Container Registry.
-> User credentials necessary to test all features.
-> Link to the source code in the group's Git repository.
+#### Docker Image 
+To start the Docker image, execute the following command:
+```bash
+docker run -d --name lbaw2441 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24041
+```
+> **Note** Ensure you are connected to the FEUP VPN or using the eduroam Wi-Fi to access the Container Registry. Or you may need to login using this command: `docker login gitlab.up.pt:5050`
 
+After starting the Docker container, open your web browser and navigate to: http://localhost:8001/home
+
+#### User Credentials
+
+| Email | Passoword | Role |
+| ----- | --------- | ---- |
+| johndoe@example.com | 1234 | User |
+| ... | ... | Administrator |
+
+#### Source Code Repository
+
+The source code is available in the group's Git repository: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041
 
 ---
-
 
 ## Revision history
 
