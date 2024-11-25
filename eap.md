@@ -201,7 +201,35 @@ paths:
 
 | User Story reference | Name      | Priority    | Responsible        | Description                                           |
 | -------------------- | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-| US01                 | Name of the user story | Priority of the user story | Main responsible by the implementation | Description of the user story |
+| US001 | Exact Match Search    | high | Rubem Neto | As a *User*, I want to perform an exact match search, so that I can find results that match my search query precisely. |
+| US002 | Full-text Search      | high | Rubem Neto | As a *User*, I want to perform a full-text search, so that I can find items that contain my search query within its content.|
+| US003 | News Item             | high | Afonso Moura, Diogo Goiana, Mansur Mustafin | As a *User*, I want to be able to access a single news item page, so that I can read a given news item's content. | 
+| US004 | News Item Comments    | high | Diogo Goiana | As a *User*, I want to be able to see the comments of an individual news item, so that I can know other's opinions about the article. | 
+| US005 | Top News Feed         | high | Rubem Neto | As a *User*, I want to be able to see the top news feed, so that I can see the most relevant news easily. |
+| US302 | View Profile          | high | Mansur Mustafin | As an *Authenticated User*, I want to view my profile, so that I can review my personal information. |
+| US303 | Edit Profile          | high | Mansur Mustafin | As an *Authenticated User*, I want to access a profile editing page, so that I can update my personal information. |
+| US305 | News Item Details     | high | Afonso Moura, Diogo Goiana, Mansur Mustafin | As an *Authenticated User*, I want to see author, publication date, votes for each news, so that I can evaluate the credibility and relevance of the content. |
+| US306 | News Comment Details  | high | Diogo Goiana | As an *Authenticated User*, I want to see author, publication date, votes for each comment in a news item, so that I can assess the relevance and trustworthiness of the comments. |
+| US307 | Create News Item      | high | Afonso Moura, Diogo Goiana, Mansur Mustafin | As an *Authenticated User*, I want to post news, so that I can share information with other people and contribute to the dev's news community. |
+| US308 | Vote on News Item     | high | Mansur Mustafin | As an *Authenticated User*, I want to vote on a specific news item, so that I can express my opinion on its relevance or quality. |
+| US309 | Comment News Item     | high | Diogo Goiana | As an *Authenticated User*, I want to comment on a news item, so that I can express my opinion on it or add more information to it. |
+| US310 | View Other Profiles   | high | Mansur Mustafin | As an *Authenticated User*, I want to see other users' profiles, so that I can know more about the user (e.g. posts, email, etc...). |
+| US312 | Profile Picture       | medium | Mansur Mustafin | As an *Authenticated User*, I want to upload and manage my profile picture, so that I can personalize my account with a visual representation of myself. |
+| US316 | View News' Tags       | medium | Mansur Mustafin | As an *Authenticated User*, I want to see the tags of each individual news, so that I can quickly understand its main topics. |
+| US401 | Edit News Item        | high | Afonso Moura | As a *News Author*, I want to edit an already existing news item, so that I can update the information being displayed to users. |
+| US402 | Delete News Item      | high | Mansur Mustafin | As a *News Author*, I want to delete a news item, so that I can remove outdated or incorrect information from the platform. |
+| US501 | Edit Comment          | high | Diogo Goiana | As a *Comment Author*, I want to edit a comment I previously posted, so that I can correct mistakes or update the content of my comment. |
+| US502 | Delete Comment        | high | Diogo Goiana | As a *Comment Author*, I want to remove a comment I previously posted, so that I can delete unwanted content from the platform. |
+| US601 | Create User Accounts  | high | Rubem Neto | As an *Administrator*, I want to manually create new user accounts, so that I can onboard users who need assistance. |
+| US602 | Edit User Accounts    | high | Rubem Neto | As an *Administrator*, I want to edit user account information, so that I can maintain records. |
+| US603 | Search User Accounts  | high | Rubem Neto | As an *Administrator*, I want to search for user accounts by criteria such as username, email, so that I can quickly find specific users for management purposes. |
+
+<!-- | US006 | Recent News Feed      | medium | Rubem Neto | As a *User*, I want to be able to see the most recent news, so that I can see most recent news. | -->
+<!-- | US101 | Login                 | high    | Mansur Mustafin, Afonso Moura | As a *Visitor*, I want to log in to the platform, so that I can access personalized features and interact with the content. | -->
+<!-- | US102 | Registration          | high    | Mansur Mustafin, Afonso Moura | As a *Visitor*, I want to register for an account, so that I can become an authenticated user and gain user privileges. | -->
+<!-- | US301 | Logout                | high | Mansur Mustafin | As an *Authenticated User*, I want to log out of my account, so that I can ensure my account's security when I'm done using the platform. | -->
+<!-- | US304 | User News Feed        | high | Rubem Neto | As a *Authenticated User*, I want to have a personalized news feed tailored for me, so that I can have easy access to news that interests me. | -->
+
 
 ...
 
