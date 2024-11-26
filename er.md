@@ -187,10 +187,10 @@ The platform's design will be responsive, ensuring users enjoy a seamless browsi
 | US605   | Block User Accounts   | medium | Afonso Moura | As an *Administrator*, I want to block user accounts, so that I can restrict access to users and maintain a safe platform. | 
 | US606   | Unblock User Accounts | medium | Diogo Goiana |  As an *Administrator*, I want to unblock user accounts, so that users who have been blocked can regain access to the platform. |
 | US607   | Manage Tag Proposals  | medium | Mansur Mustafin | As an *Administrator*, I want to view all proposals for a tag creation, so that I can decide if it will contribute to a better diversity in the news feed. | 
+| US611   | Elevate User          | medium | Mansur Mustafin | As an *Administrator*, I want to elevate a user up to admin privileges, so that I can add more admins to the platform. |
 | US608   | View All Reports      | low | Afonso Moura | As an *Administrator*, I want to view all reports submitted by users, so that I can review users' reported content and take appropriate action. |
 | US609   | Take Action on Reports| low | Diogo Goiana | As an *Administrator*, I want to take actions like deleting content, blocking users, or deleting reports, so that I can resolve reports fast. |
 | US610   | Create Tag            | low | Rubem Neto | As an *Administrator*, I want to create new tags, so that I can improve the discoverability of content on the platform. |
-| US611   | Elevate User          | low | Mansur Mustafin | As an *Administrator*, I want to elevate a user up to admin privileges, so that I can add more admins to the platform. |
 | US612   | View Unblock Appeals  | low | Mansur Mustafin | As an *Administrator*, I want to view all appeals for unblock, so that I can review them and decide on appropriate actions. | 
 
 <figcaption style="text-align: center;">Table 8: Administrator user stories.</figcaption>
@@ -302,6 +302,7 @@ Changes made to the first submission:
 3. US604 (View Unblock Appeals) -> Renamed to US612 and assigned a priority of `low`.
 4. US007 -> Specified the attributes that will be used in the search functionality.
 5. OAuth API Specification
+6. US611 -> medium priority
 
 ***
 GROUP24041, 03/10/2024
