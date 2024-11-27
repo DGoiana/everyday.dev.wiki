@@ -11,7 +11,7 @@ This artifact consists of the architecture of the web application to be develope
 | Module Identifier and Name                     | Description |
 | ---------------------------------------------- | ----------- |
 | **M01: Authentication** | This module handles user authentication, including registration, login, logout. |
-| **M02: User** | This module handles user management of individual user profiles: view and edit their own profiles, upload profile pictures, and view other users' profiles, allows users to follow/unfollow other users, view followers/following lists. |
+| **M02: User** | This module handles user management of individual user profiles: viewing and editing their own profiles, upload profile pictures, and view other users' profiles, allows users to follow/unfollow other users, view followers/following lists. |
 | **M03: News Feed and News Item Management**    | This module manages news feeds and news items, including displaying top and recent news feeds, personalized user feeds, creating, editing, and deleting news items, and viewing detailed news content. |
 | **M04: Comments and Comment Management**       | This module allows users to view, create, edit, and delete comments on news items, as well as view comment details. |
 | **M05: Voting System**                         | This module handles the voting mechanism for news items and comments, enabling users to upvote or downvote content. |
@@ -30,7 +30,7 @@ This artifact consists of the architecture of the web application to be develope
 
 ### 3. OpenAPI Specification
 
-> OpenAPI specification in YAML format to describe the vertical prototype's web resources. Also avaliable at this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/openapi.yaml?ref_type=heads)
+> OpenAPI specification in YAML format to describe the vertical prototype's web resources. Also available at this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/openapi.yaml?ref_type=heads)
 
 ```yaml
 openapi: 3.0.0
@@ -499,7 +499,7 @@ paths:
   /home:
     get:
       operationId: R301
-      summary: 'R301: View Recent News Feed.'
+      summary: 'R301: View All News Feed.'
       description: 'Display the recent news feed. **Access:** PUB'
       tags:
         - M03
@@ -1610,14 +1610,14 @@ The prototype encompasses the application with all high-priority features, ident
 | R206: Unfollow User               | DELETE /user/{user}/unfollow  |
 | R207: View User's Followers       | GET /user/{user}/followers    |
 | R208: View User's Following       | GET /user/{user}/following    |
-| R209: Get User's Followers (API)  | GET /api/user/{user}/followers |
-| R210: Get User's Following (API)	| GET /api/user/{user}/following |
+| R209: Get Users' Followers (API)  | GET /api/user/{user}/followers |
+| R210: Get Users' Following (API)	| GET /api/user/{user}/following |
 
 > Module M03: News Feed and News Item
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R301: View Recent News Feed     | GET /home |
+| R301: View All News Feed        | GET /home |
 | R302: View My News Feed         | GET /news/my-feed |
 | R303: View Top News Feed        | GET /news/top-feed |
 | R304: View Recent News Feed     | GET /news/recent-feed |
@@ -1670,13 +1670,18 @@ To start the Docker image, execute the following command:
 ```bash
 docker run -d --name lbaw2441 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24041
 ```
-> **Note** Ensure you are connected to the FEUP VPN or using the eduroam Wi-Fi to access the Container Registry. Or you may need to login using this command: `docker login gitlab.up.pt:5050`
+> **Note** Ensure you are connected to the FEUP VPN or using the eduroam Wi-Fi to access the Container Registry. Alternatively, you may need to log in using this command: `docker login gitlab.up.pt:5050`
+
+If your machine is Apple Silicon, use this command to start Image:
+```bash
+docker run -d --name lbaw2441 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24041:latest-arm
+```
 
 After starting the Docker container, open your web browser and navigate to: http://localhost:8001/home
 
 #### User Credentials
 
-| Email | Passoword | Role |
+| Email | Password | Role |
 | ----- | --------- | ---- |
 | johndoe@example.com | 1234   | Administrator |
 | rubem@example.com   | 123123 | User |
