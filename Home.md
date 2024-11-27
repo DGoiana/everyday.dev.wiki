@@ -7,7 +7,7 @@
 * [ER: Requirements Specification](er)
 * [EBD: Database Specification](edb)
 * [EAP: Architecture Specification and Prototype](eap)
-* PA: Product and Presentation
+* [PA: Product and Presentation](pa)
 * [Feedback](feedback)
 
 ## Artefacts Checklist
