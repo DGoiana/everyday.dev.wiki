@@ -25,7 +25,7 @@ This artifact consists of the architecture of the web application to be develope
 | **PUB** | Public          | Users without an account or not logged in.    |
 | **USR** | User            | Users who are logged in.                      |
 | **ADM** | Administrator   | Users with administrative privileges.         |
-| **AUT** | Auhor           | Authenticated users who have authored content.|
+| **AUT** | Author           | Authenticated users who have authored content.|
 
 
 ### 3. OpenAPI Specification
