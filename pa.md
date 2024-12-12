@@ -28,6 +28,12 @@
 | basic account | user 1    | password |
 | news editor   | user 1    | password |
 
+#### 2.3. Mailtrap Credentials
+
+| Login              | Password |
+| ------------------ | -------- |
+| lbaw2441@gmail.com | lbaw2441 |
+
 ### 3. Application Help
 
 > Describe where help has been implemented, pointing to working examples.  
