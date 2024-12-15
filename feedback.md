@@ -31,3 +31,13 @@ Indice FTS poderia permitir pesquisar também sobre comentários, com menor peso
 Relevancia do trigger04 podia estar mais bem explicado.
 Trigger para não permitir apagar dados relacionados com outros podia ser conseguido com ON DELETE RESTRICT. 
 Ficheiro de populate não incluido e link no PDF já não existe no repo. 
+
+# EAP
+—
+
+## A7
+vários endpoints não têm interface html (get), só são usados via JS, podiam ter sido prefixados com /api/
+
+## A8
+svg no html torna o html mais dificil de ler e não permite usar a cache do browser de ficheiros. Seria melhor como link. 
+código do pusher comentado. Se não é usado, não deve chegar à branch main. 
