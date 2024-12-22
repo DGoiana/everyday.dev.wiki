@@ -13,19 +13,13 @@
 
 The release is available at this [link](TODO).
 
-To start the Docker image, execute the following command:
+To start the Docker image, execute the following command (supports both amd and arm architectures):
 
 ```bash
 docker run -d --name lbaw2441 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24041
 ```
 
 > **Note** Ensure you are connected to the FEUP VPN or using the eduroam Wi-Fi to access the Container Registry. Alternatively, you may need to log in using this command: `docker login gitlab.up.pt:5050`
-
-If your machine is Apple Silicon, use this command to start Image:
-
-```bash
-docker run -d --name lbaw2441 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24041:latest-arm
-```
 
 After starting the Docker container, open your web browser and navigate to: http://localhost:8001/home
 
@@ -188,7 +182,7 @@ Used Libraries:
 | **Description**        | Used to create news post with text formating, e.g. make text bold                                      |
 | **Example in product** | [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/resources/js/editor.js?ref_type=heads) |
 
-TODO: image resize,
+TODO: image resize, chart.js
 
 #### 8.2 User Stories
 
@@ -257,25 +251,27 @@ TODO: image resize,
 | US606         | Unblock User Accounts           | M07    | medium   | **Rubem Neto**                    | 100%  |
 | US607         | Manage Tag Proposals            | M07    | medium   | **Rubem Neto**                    | 100%  |
 | US611         | Elevate User                    | M07    | medium   | **Rubem Neto**                    | 100%  |
-| US614         | Omit Comment                    | M07    | medium   | **Rubem Neto**                    | 0%    |
-| US615         | Omit Post                       | M07    | medium   | **Rubem Neto**                    | 0%    |
+| US614         | Omit Comment                    | M07    | medium   | **Rubem Neto**                    | 100%  |
+| US615         | Omit Post                       | M07    | medium   | **Rubem Neto**                    | 100%  |
 
-<!-- | US201         | Appeal for Unblock              | M01    | low      | **Rubem Neto**                    | 100%  | -->
+<!--
+| US201         | Appeal for Unblock              | M01    | low      | **Rubem Neto**                    | 100%  |
 
-<!-- | US322         | Propose New Tag                 | M02    | low      | **Rubem Neto**                    | 100%  |
+| US322         | Propose New Tag                 | M02    | low      | **Rubem Neto**                    | 100%  |
 | US323         | Bookmarks                       | M03    | low      | **Mansur Mustafin**               | 100%  |
 | US324         | See Bookmarks                   | M03    | low      | **Mansur Mustafin**               | 100%  |
-| US325         | Toggle notifications            | M02    | low      | **Mansur Mustafin**               | 100%  | -->
+| US325         | Toggle notifications            | M02    | low      | **Mansur Mustafin**               | 100%  |
 
-<!-- | US406         | Set News Item for Followers     | M03    | low      | **Mansur Mustafin**, Diogo Goiana | 100%  | -->
+| US406         | Set News Item for Followers     | M03    | low      | **Mansur Mustafin**, Diogo Goiana | 100%  |
 
-<!-- | US608         | View All Reports                | M07    | low      | **Afonso Moura**                  | TODO  |
+| US608         | View All Reports                | M07    | low      | **Afonso Moura**                  | TODO  |
 | US609         | Take Action on Reports          | M07    | low      | **Afonso Moura**                  | TODO  |
 | US610         | Create Tag                      | M07    | low      | **Rubem Neto**                    | 100%  |
 | US612         | View Unblock Appeals            | M07    | low      | **Rubem Neto**                    | 100%  |
 | US104         | Authenticate via OAuth          | M01    | low      | **Mansur Mustafin**               | 100%  |
 | US011         | Zen Mode                        | M02    | low      | **TODO**                          | 0%    |
-| US321         | Report User                     | M07    | low      | **Afonso Moura**                  | 0%    | -->
+| US321         | Report User                     | M07    | low      | **Afonso Moura**                  | 0%    |
+-->
 
 ---
 
