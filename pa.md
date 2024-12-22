@@ -17,7 +17,7 @@ Profiles let you show off your interests and connect with others. With tools to 
 <!-- > Link to the release with the final version of the source code in the group's Git repository.
 > Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database. -->
 
-The release is available at this [link](TODO).
+The release is available at this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/tree/PA?ref_type=tags).
 
 To start the Docker image, execute the following command (supports both amd and arm architectures):
 
