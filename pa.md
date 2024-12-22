@@ -77,7 +77,7 @@ For all necessary actions, after completion it appears a message signaling succe
 Sometimes an icon or an image don't pass enough information to the user, thats why there are tooltips which help users understand what the buttons and links do.
 
 <img src="uploads/6ee2177365e42bb2e4cf9bec9db5c162/Screenshot_from_2024-12-22_16-17-04.png" alt="">
-<figcaption style="text-align: center;">Figure 3: Descriptin of Notiication icon.</figcaption>
+<figcaption style="text-align: center;">Figure 3: Description of Notification icon.</figcaption>
 
 ### 3.3 Contextual Help
 
@@ -165,7 +165,7 @@ The report is available at this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24
 > HTML(https://validator.w3.org/nu/) \
 > The only warning/error showing in the report is injected by a dependency.
 
-The report is avaliable at this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/reports/Html_Checker.pdf?ref_type=heads)
+The report is available at this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/reports/Html_Checker.pdf?ref_type=heads)
 
 > CSS (https://jigsaw.w3.org/css-validator/): \
 > In the project, all the CSS is done using TailwindCSS, aside from the Quill style and the style for emails.
@@ -223,7 +223,7 @@ Used Libraries:
 | **Reach Text Editor**  |                                                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Name & Reference**   | [**Quill**](https://quilljs.com/)                                                                      |
-| **Description**        | Used to create news post with text formating, e.g. make text bold                                      |
+| **Description**        | Used to create news post with text formatting, e.g. make text bold                                      |
 | **Example in product** | [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/resources/js/editor.js?ref_type=heads) |
 
 | **Admin Dashboard**    |                                                                                                                          |
@@ -332,9 +332,9 @@ This artifact contains the product's presentation and a short video to present t
 
 **Everyday.dev** is a community-driven platform designed in order to empower developers to stay updated with industry trends, enhance their skills, and streamline their learning.
 
-Our app offers a comprehensive suite of features designed to enhance the experience of developers and tech entusiasts. From powerful search tools like exact match and full-text search to staying engaged with recent news feeds and interactive comments, the platform ensures users find and discuss the most relevant content. With strong moderation and tools to create, share, vote and comment, Everyday.dev fosters a safe and vibrant community. Customizable profiles and bookmarking features allow users to tailor their experience, while rich text support and the option to follow users and tags help developers connecting and sharing ideas professionally. Lastly, it has a seamless account management, offering quick and secure login, registration, password recovery, and easy profile updates.
+Our app offers a comprehensive suite of features designed to enhance the experience of developers and tech enthusiasts. From powerful search tools like exact match and full-text search to staying engaged with recent news feeds and interactive comments, the platform ensures users find and discuss the most relevant content. With strong moderation and tools to create, share, vote and comment, Everyday.dev fosters a safe and vibrant community. Customizable profiles and bookmarking features allow users to tailor their experience, while rich text support and the option to follow users and tags help developers connecting and sharing ideas professionally. Lastly, it has a seamless account management, offering quick and secure login, registration, password recovery, and easy profile updates.
 
-<!-- > Brief presentation of the product and its main features (2 paragraphs max).
+<!-- > Brief presentation of the product and it's main features (2 paragraphs max).
 >
 > Groups are expected to present the product using the delivered version.
 > No presentation slides are required. -->
