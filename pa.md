@@ -339,14 +339,15 @@ Our app offers a comprehensive suite of features designed to enhance the experie
 > Groups are expected to present the product using the delivered version.
 > No presentation slides are required. -->
 
-<!-- ### 2. Video presentation
+### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
+* The demo is available through this [YouTube link](https://www.youtube.com/watch?v=xIJnOZA8t3E) 
+* MP4 file can be accessed through this [link](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24041/-/blob/main/reports/LBAW2441.mp4)
 
-> - Upload the lbawYYgg.mp4 file to Moodle.
-> - The video must not exceed 2 minutes.
+![image](uploads/bb2684d1114d80ac20c19fa6ddeaa5cd/image.png){width=909 height=392}
 
---- -->
+
+--- 
 
 ## Revision history
 
