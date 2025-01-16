@@ -41,3 +41,15 @@ vários endpoints não têm interface html (get), só são usados via JS, podiam
 ## A8
 svg no html torna o html mais dificil de ler e não permite usar a cache do browser de ficheiros. Seria melhor como link. 
 código do pusher comentado. Se não é usado, não deve chegar à branch main. 
+
+# PA
+—
+
+## A9
+editar utilizadores como admin não volta para lista de users, vai para página do user. 
+zonas protegidas não têm página de 403, redirecionam sem feedback ao utilizador. 
+sem comentários no código
+
+
+## A10
+—
